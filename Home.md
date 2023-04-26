@@ -14,7 +14,7 @@ A mesh is composed of a list of triangles, and has it's own x, y, and z
 ### Camera(x, y, z, width, height, fov, nearClip, farClip)
 Camera object for defining information about the scene.
 
-<a>Functions</a>
+<a href="https://github.com/ZackWilde27/pythonRasterizer/wiki/Functions">Functions</a>
 
 
 
