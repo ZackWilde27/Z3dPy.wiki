@@ -1,81 +1,83 @@
-# Functions
-
-### RasterTriangles(meshList, camera) -> list
+## RasterTriangles(meshList, camera) -> list
 returns a list of triangles to draw to the screen. Ignore the z and just draw the x and y points.
+<br>
+# Vector Functions
+<br>
 
-## Vector Functions
-
-### VectorAdd(vector1, vector2) -> vector
+## VectorAdd(vector1, vector2) -> vector
 returns the sum of the vectors
 
-### VectorSub(vector1, vector2) -> vector
+## VectorSub(vector1, vector2) -> vector
 returns the first vector subtract by the second vector
 
-### VectorMul(vector1, vector2) -> vector
+## VectorMul(vector1, vector2) -> vector
 returns the first vector multiplied by the second
 
-### VectorMulF(vector, float) -> vector
+## VectorMulF(vector, float) -> vector
 returns the vector multiplied by the float
 
-### VectorDiv(vector1, vector2) -> vector
+## VectorDiv(vector1, vector2) -> vector
 returns the first vector divided by the second
 
-### VectorDivF(vector, float) -> vector
+## VectorDivF(vector, float) -> vector
 returns the vector, divided by the float
 
-### VectorCrP(vector1, vector2) -> vector
+## VectorCrP(vector1, vector2) -> vector
 returns the cross product of 2 vectors
 
-### VectorDoP(vector1, vector2) -> vector
+## VectorDoP(vector1, vector2) -> vector
 returns the dot product of 2 vectors
 
-### VectorGetLength(vector) -> float
+## VectorGetLength(vector) -> float
 returns the length of a vector
 
-### VectorToList(vector) -> list
+## VectorToList(vector) -> list
 returns the vector as a list
 
-### VectorNormalize(vector) -> vector
+## VectorNormalize(vector) -> vector
 returns the normalized vector
+<br>
+# Triangle Functions
+<br>
 
-## Triangle Functions
-
-### TriangleAdd(triangle, vector) -> triangle
+## TriangleAdd(triangle, vector) -> triangle
 Shortcut instead of VectorAdd-ing each point
 
-### GetNormal(triangle) -> vector
+## GetNormal(triangle) -> vector
 returns the normal vector of a given triangle
 
-### DrawTriangleRGB(triangle, surface, colour, pygame) -> void
+## DrawTriangleRGB(triangle, surface, colour, pygame) -> void
 Shortcut for drawing a triangle to a pygame screen, with the colour given as a vector
 
-### DrawTriangleF(triangle, surface, float, pygame) -> void
+## DrawTriangleF(triangle, surface, float, pygame) -> void
 Same shortcut, except instead of colour, brightness as a float (0-1)
+<br>
+# Matrix Functions
+<br>
 
-## Matrix Functions
-
-### GetTranslationMatrix(x, y, z) -> numpy.matrix
+## GetTranslationMatrix(x, y, z) -> numpy.matrix
 returns a translation matrix given a camera x, y, and z
 
-### MatrixMul(vector, matrix) -> vector
+## MatrixMul(vector, matrix) -> vector
 returns the vector multiplied by the matrix, using NumPy.
 
-### MatrixMult(vector, matrix) -> vector
+## MatrixMult(vector, matrix) -> vector
 returns the vector multiplied by the matrix, using my own matrix multiplier
 
-### TriMatrixMul(triangle, matrix) -> triangle
+## TriMatrixMul(triangle, matrix) -> triangle
 Shortcut for multiplying a matrix by each point of a triangle (uses the NumPy method)
 
-### PointAtMatrix(position, target, up) -> numpy.matrix
+## PointAtMatrix(position, target, up) -> numpy.matrix
 returns a rotation matrix given a start position, target direction, and up direction
 
-### LookAtMatrix(position, target, up) -> numpy.matrix
+## LookAtMatrix(position, target, up) -> numpy.matrix
 returns a rotation matrix given a start position, target direction, and up direction
 
-### MatrixMakeRotX(angle) -> numpy.matrix
+## MatrixMakeRotX(angle) -> numpy.matrix
 returns an X rotation matrix given an angle value
+<br>
+# Misc Functions
+<br>
 
-## Misc Functions
-
-### LoadMesh(filename, x, y, z) -> mesh
+## LoadMesh(filename, x, y, z) -> mesh
 returns a mesh, using the filename
