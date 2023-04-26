@@ -1,5 +1,3 @@
-# Classes
-
 ### Vector(x, y, z)
 Standard 3 point vector, could also be used as RGB
 
