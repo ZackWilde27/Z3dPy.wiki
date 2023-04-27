@@ -85,7 +85,7 @@ returns a rotation matrix given a start position, target direction, and up direc
 ## MatrixMakeRotX(angle) -> numpy.matrix
 returns an X rotation matrix given an angle value
 <br>
-# Misc Functions
+# Mesh Functions
 <br>
 
 ## LoadMesh(filename, x, y, z) -> mesh
