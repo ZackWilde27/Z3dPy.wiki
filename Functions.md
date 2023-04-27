@@ -46,6 +46,9 @@ Shortcut instead of VectorAdd-ing each point
 ## GetNormal(triangle) -> vector
 returns the normal vector of a given triangle
 
+## triSort(triangle) -> float
+returns the inverse of the distance from the camera, after averaging each point of the triangle. Used when sorting triangles but you might have some other use for it
+
 ## DrawTriangleRGB(triangle, surface, colour, pygame) -> void
 Shortcut for drawing a triangle to a pygame screen, with the colour given as a vector
 
@@ -68,9 +71,6 @@ returns the vector multiplied by the matrix, using my own matrix multiplier
 Shortcut for multiplying a matrix by each point of a triangle (uses the NumPy method)
 
 ## PointAtMatrix(position, target, up) -> numpy.matrix
-returns a rotation matrix given a start position, target direction, and up direction
-
-## LookAtMatrix(position, target, up) -> numpy.matrix
 returns a rotation matrix given a start position, target direction, and up direction
 
 ## MatrixMakeRotX(angle) -> numpy.matrix
