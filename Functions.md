@@ -1,3 +1,5 @@
+# Main Function
+
 ## RasterTriangles(meshList, camera) -> list
 returns a list of triangles to draw to the screen, given a list of meshes, and a camera object. Ignore the z and just draw the x and y points.
 <br>
@@ -15,9 +17,6 @@ returns the first vector multiplied by the second
 
 ## VectorMulF(vector, float) -> vector
 returns the vector multiplied by the float
-
-## VectorDiv(vector1, vector2) -> vector
-returns the first vector divided by the second
 
 ## VectorDivF(vector, float) -> vector
 returns the vector, divided by the float
