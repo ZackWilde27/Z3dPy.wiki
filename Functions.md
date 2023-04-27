@@ -1,7 +1,19 @@
-# Main Function
+# Main Functions
 
-## RasterTriangles(meshList, camera) -> list
+## RasterTriangles(meshList, camera) -> triangle list
 returns a list of triangles to draw to the screen, given a list of meshes, and a camera object. Ignore the z and just draw the x and y points.
+<br> <br>
+This one does pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, then projects them to the camera coordinates. But what if you want more control?
+
+## TranslateTriangles(triangleList, vector) -> triangle list
+returns the list of translated triangles, given the list of triangles, and a position. Used to move an object independently from the camera, the vector can be thought of as the position of the object.
+
+## TransformTriangles(triangleList, rotation, camera) -> triangle list
+returns the list of transformed triangles, given a list of triangles, a rotation vector, and a camera object. The rotation vector is the rotation of the object, not the camera.
+
+## ProjectTriangles(triangleList, camera) -> triangle list
+returns the list of projected triangles, given a list of triangles, and a camera object.
+
 <br>
 # Vector Functions
 <br>
@@ -30,7 +42,7 @@ returns the dot product of 2 vectors
 ## VectorGetLength(vector) -> float
 returns the length of a vector
 
-## VectorToList(vector) -> list
+## VectorToList(vector) -> vector list
 returns the vector as a list
 
 ## VectorNormalize(vector) -> vector
@@ -73,8 +85,8 @@ returns a translation matrix given a camera x, y, and z
 ## MatrixMul(vector, matrix) -> vector
 returns the vector multiplied by the matrix, using NumPy.
 
-## MatrixMult(vector, matrix) -> vector
-returns the vector multiplied by the matrix, using my own matrix multiplier
+## MatrixMult(vector, matrix) -> vector4
+returns the vector4 resulting from my own matrix multiplier
 
 ## TriMatrixMul(triangle, matrix) -> triangle
 Shortcut for multiplying a matrix by each point of a triangle (uses the NumPy method)
