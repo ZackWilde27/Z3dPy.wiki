@@ -11,8 +11,8 @@ This one does pretty much everything in one function. Does all the matrix math f
 ## TransformTriangles(triangleList, rotation, camera) -> triangle list
 returns the list of transformed triangles, given a list of triangles, a rotation vector, and a camera object. The rotation vector is the rotation of the object, not the camera.
 
-## TranslateTriangles(triangleList, vector) -> triangle list
-returns the list of translated triangles, given the list of triangles, and a position. Used to move an object independently from the camera, the vector can be thought of as the position of the object.
+## TranslateTriangles(triangleList, position, camera) -> triangle list
+returns the list of translated triangles, given the list of triangles, new position, and camera object. Used to move an object independently from the camera.
 
 ## ProjectTriangles(triangleList, camera) -> triangle list
 returns the list of projected triangles, given a list of triangles, and a camera object.
