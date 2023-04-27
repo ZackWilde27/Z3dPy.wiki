@@ -81,3 +81,6 @@ returns an X rotation matrix given an angle value
 
 ## LoadMesh(filename, x, y, z) -> mesh
 returns a mesh, using the filename
+
+## NewCube(scale, x, y, z) -> mesh
+returns a basic cube mesh, used for debugging
