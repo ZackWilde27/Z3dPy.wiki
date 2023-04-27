@@ -1,20 +1,28 @@
+<br>
+
 # Main Functions
+<br>
 
 ## RasterTriangles(meshList, camera) -> triangle list
 returns a list of triangles to draw to the screen, given a list of meshes, and a camera object. Ignore the z and just draw the x and y points.
 <br> <br>
 This one does pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, then projects them to the camera coordinates. But what if you want more control?
 
-## TranslateTriangles(triangleList, vector) -> triangle list
-returns the list of translated triangles, given the list of triangles, and a position. Used to move an object independently from the camera, the vector can be thought of as the position of the object.
-
 ## TransformTriangles(triangleList, rotation, camera) -> triangle list
 returns the list of transformed triangles, given a list of triangles, a rotation vector, and a camera object. The rotation vector is the rotation of the object, not the camera.
+
+## TranslateTriangles(triangleList, vector) -> triangle list
+returns the list of translated triangles, given the list of triangles, and a position. Used to move an object independently from the camera, the vector can be thought of as the position of the object.
 
 ## ProjectTriangles(triangleList, camera) -> triangle list
 returns the list of projected triangles, given a list of triangles, and a camera object.
 
 <br>
+
+These functions should be done in order, so first Transform, then Translate, then Project
+
+<br>
+
 # Vector Functions
 <br>
 
@@ -47,7 +55,9 @@ returns the vector as a list
 
 ## VectorNormalize(vector) -> vector
 returns the normalized vector
+
 <br>
+
 # Triangle Functions
 <br>
 
@@ -75,7 +85,9 @@ Shortcut for drawing a triangle to a pygame screen, with the colour given as a v
 
 ## DrawTriangleF(triangle, surface, float, pygame) -> void
 Same shortcut, except instead of colour, brightness as a float (0-1)
+
 <br>
+
 # Matrix Functions
 <br>
 
@@ -96,7 +108,9 @@ returns a rotation matrix given a start position, target direction, and up direc
 
 ## MatrixMakeRotX(angle) -> numpy.matrix
 returns an X rotation matrix given an angle value
+
 <br>
+
 # Mesh Functions
 <br>
 
