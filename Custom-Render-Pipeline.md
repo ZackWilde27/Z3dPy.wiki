@@ -87,16 +87,16 @@ The master function does a dot product check to make sure that triangles are onl
 ```python
 for mesh in myMeshList:
 
-transformed = TransformTriangles(mesh.tris, mesh.rot, myCamera)
+    transformed = TransformTriangles(mesh.tris, mesh.rot, myCamera)
 
-for r in TranslateTriangles(transformed, mesh.pos, myCamera):
-if VectorDoP(r.normal, Vector(0, 0, 1) >= -0.3):
-translated.append(r)
+    for r in TranslateTriangles(transformed, mesh.pos, myCamera):
+        if VectorDoP(r.normal, Vector(0, 0, 1) >= -0.3):
+            translated.append(r)
 
-projected = ProjectTriangles(translated, myCamera)
+    projected = ProjectTriangles(translated, myCamera)
         
-for i in projected:
+    for i in projected:
             
-# Draw the projected triangle to the screen, using the Z as our light direction
-pygame.draw.polygon(screen, (max(i.normal.z, 0) * 255, max(i.normal.z, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
+        # Draw the projected triangle to the screen, using the Z as our light direction
+        pygame.draw.polygon(screen, (max(i.normal.z, 0) * 255, max(i.normal.z, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
 ```
