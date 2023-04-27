@@ -9,7 +9,7 @@ Still in very early development.
 
 ## Examples
 
-<a>Getting Started</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started</a>
 
 
 
