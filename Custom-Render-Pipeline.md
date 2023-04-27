@@ -56,9 +56,9 @@ while not done:
 
     transformed = []
     translated = []
-    toProject = []
     projected = []
     for mesh in myMeshList:
+        # Code that runs for each mesh
 
         transformed = z3dpy.TransformTriangles(mesh.tris, mesh.rot, myCamera)
         for t in transformed:
@@ -72,7 +72,7 @@ while not done:
         for i in projected:
             # Code that runs for each projected triangle
 
-            # Draw the projected triangle to the screen, using the Z as our light direction
+            # Draw the projected triangle to the screen, colouring with normal
             pygame.draw.polygon(screen, (max(i.normal.x, 0) * 255, max(i.normal.y, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
 
     # Update display
