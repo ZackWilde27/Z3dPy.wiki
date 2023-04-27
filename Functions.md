@@ -1,5 +1,5 @@
 ## RasterTriangles(meshList, camera) -> list
-returns a list of triangles to draw to the screen. Ignore the z and just draw the x and y points.
+returns a list of triangles to draw to the screen, given a list of meshes, and a camera object. Ignore the z and just draw the x and y points.
 <br>
 # Vector Functions
 <br>
