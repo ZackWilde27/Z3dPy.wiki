@@ -6,7 +6,7 @@
 ## RasterTriangles(meshList, camera) -> triangle list
 returns a list of triangles to draw to the screen, given a list of meshes, and a camera object. Ignore the z and just draw the x and y points.
 <br> <br>
-This one does pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, then projects them to the camera coordinates. But what if you want more control?
+This one does pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
 
 ## TransformTriangles(triangleList, rotation, camera) -> triangle list
 returns the list of transformed triangles, given a list of triangles, a rotation vector, and a camera object. The rotation vector is the rotation of the object, not the camera.
