@@ -83,7 +83,7 @@ while not done:
 ```
 <br>
 
-The master function does a dot product check to make sure that triangles are only drawn when they should be, the code would look like this:
+The master function does a dot product and Cull check to make sure that triangles are only drawn when they should be, as well as sorting the list of triangles based on depth afterwards. The code would look like this:
 <br>
 
 ```python
@@ -96,7 +96,8 @@ for mesh in myMeshList:
             translated.append(r)
 
     projected = z3dpy.ProjectTriangles(translated, myCamera)
-    z3dpy.intCam = myCamera
+
+    # Sorting triangles based on depth to camera
     projected.sort(key = z3dpy.triSort)
         
     for i in projected:
