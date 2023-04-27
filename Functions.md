@@ -8,7 +8,7 @@ returns a list of triangles to draw to the screen, given a list of meshes, and a
 returns the sum of the vectors
 
 ## VectorSub(vector1, vector2) -> vector
-returns the first vector subtract by the second vector
+returns the first vector subtracted by the second vector
 
 ## VectorMul(vector1, vector2) -> vector
 returns the first vector multiplied by the second
