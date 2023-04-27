@@ -42,6 +42,16 @@ returns the normalized vector
 ## TriangleAdd(triangle, vector) -> triangle
 Shortcut instead of VectorAdd-ing each point
 
+## TriangleSub(triangle, vector) -> triangle
+Shortcut instead of VectorSub-ing each point
+
+## TriangleMul(triangle, vector) -> triangle
+You probably get the point
+
+## TriangleMulF(triangle, float) -> triangle
+
+## TriangleDivF(triangle, float) -> triangle
+
 ## GetNormal(triangle) -> vector
 returns the normal vector of a given triangle
 
