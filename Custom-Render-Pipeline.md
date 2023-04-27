@@ -56,28 +56,30 @@ while not done:
 
     transformed = []
     translated = []
+    toProject = []
     projected = []
-
     for mesh in myMeshList:
-        # Code that happens for each mesh
 
-        transformed = TransformTriangles(mesh.tris, mesh.rot, myCamera)
+        transformed = z3dpy.TransformTriangles(mesh.tris, mesh.rot, myCamera)
         for t in transformed:
             # Code that runs for each transformed triangle
 
-        translated = TranslateTriangles(transformed, mesh.pos, myCamera)
+        translated = z3dpy.TranslateTriangles(transformed, mesh.pos, myCamera)
         for r in translated:
-            #Code that runs for each translated triangle
+            # Code that runs for each translated triangle
 
-        projected = ProjectTriangles(translated, myCamera)
+        projected = z3dpy.ProjectTriangles(translated, myCamera)
         for i in projected:
-            #Code that runs for each projected triangle
-            
+            # Code that runs for each projected triangle
+
             # Draw the projected triangle to the screen, using the Z as our light direction
-            pygame.draw.polygon(screen, (max(i.normal.z, 0) * 255, max(i.normal.z, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
+            pygame.draw.polygon(screen, (max(i.normal.x, 0) * 255, max(i.normal.y, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
 
     # Update display
     pygame.display.flip()
+    myMeshList[0].rot.x += 0.2
+    myMeshList[0].rot.y += 0.4
+    myMeshList[0].rot.z += 0.14
 ```
 <br>
 
@@ -87,16 +89,18 @@ The master function does a dot product check to make sure that triangles are onl
 ```python
 for mesh in myMeshList:
 
-    transformed = TransformTriangles(mesh.tris, mesh.rot, myCamera)
+    transformed = z3dpy.TransformTriangles(mesh.tris, mesh.rot, myCamera)
 
-    for r in TranslateTriangles(transformed, mesh.pos, myCamera):
-        if VectorDoP(r.normal, Vector(0, 0, 1) >= -0.3):
+    for r in z3dpy.TranslateTriangles(transformed, mesh.pos, myCamera):
+        if z3dpy.VectorDoP(r.normal, z3dpy.Vector(0, 0, 1)) <= 0.3 and z3dpy.TriangleCullTest(r):
             translated.append(r)
 
-    projected = ProjectTriangles(translated, myCamera)
+    projected = z3dpy.ProjectTriangles(translated, myCamera)
+    z3dpy.intCam = myCamera
+    projected.sort(key = z3dpy.triSort)
         
     for i in projected:
             
         # Draw the projected triangle to the screen, using the Z as our light direction
-        pygame.draw.polygon(screen, (max(i.normal.z, 0) * 255, max(i.normal.z, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
+        pygame.draw.polygon(screen, (max(i.normal.x, 0) * 255, max(i.normal.y, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
 ```
