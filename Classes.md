@@ -1,11 +1,23 @@
-### Vector(x, y, z)
+## Vector(x, y, z)
 Standard 3 point vector, could also be used as RGB
+### Components: x, y, z
+<br>
 
-### Triangle(point1, point2, point3)
+## Vector4(x, y, z, w)
+Vector with a W component for matrix math. I didn't end up using it but you might.
+### Components: x, y, z, w
+<br>
+
+## Triangle(point1, point2, point3)
 A triangle is made up of 3 vectors
+### Components: p1, p2, p3, lighting, normal
+<br>
 
-### Mesh(triangles, x, y, z)
+## Mesh(triangles, x, y, z)
 A mesh is composed of a list of triangles, and has it's own x, y, and z
+### Components: tris, pos, rot
+<br>
 
-### Camera(x, y, z, width, height, fov, nearClip, farClip)
+## Camera(x, y, z, width, height, fov, nearClip, farClip)
 Camera object for defining information about the scene.
+### Components: loc, fov, scrH, scrW, nc, fc, theta, tan, a
