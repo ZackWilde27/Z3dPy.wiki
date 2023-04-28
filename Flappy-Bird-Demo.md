@@ -1,5 +1,6 @@
 I wrote a flappy bird game as a test of the engine, so I'll go through the code here. All the OBJs for this can be downloaded from the repo's example folder
 
+
 First we need to import z3dpy, pygame, and random. then initialize some stuff
 
 ```python
@@ -45,7 +46,7 @@ Now we create our camera, fairly usual
 myCamera = z3dpy.Camera(0, 0, 3, 1280, 720, 90, 0.1, 1500)
 ```
 
-Now for the game loop, just using the standard RasterTriangles()
+Now for the draw loop, just using the standard RasterTriangles()
 
 ```python
 # Raster Loops
@@ -156,3 +157,5 @@ while not done:
 ```
 
 That's everything, the engine is basic right now, so it's mostly a starting point.
+
+![bird](https://user-images.githubusercontent.com/115175938/235061670-09c9c458-cecc-457f-8ff2-cdd33f3a8b11.gif)
