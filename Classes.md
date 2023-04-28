@@ -20,4 +20,5 @@ A mesh is composed of a list of triangles, and has it's own x, y, and z
 
 ## z3dpy.Camera(x, y, z, width, height, fov, nearClip, farClip)
 Camera object for defining information about the scene.
-### Components: loc, fov, scrH, scrW, nc, fc, theta, tan, a
+### Components: x, y, z, roll, pitch, yaw, fov, scrH, scrW, nc, fc, GetVector()
+GetVector() returns the x y and z as a vector
