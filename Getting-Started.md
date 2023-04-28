@@ -34,7 +34,7 @@ Now we need to define a list of meshes to draw, we could do this manually but th
 myMeshList = []
 
 # Use the LoadMesh function to load an OBJ file (filename, x, y, z)
-myMesh = z3dpy.LoadMesh("example.obj", 0, 0, 2)
+myMesh = z3dpy.LoadMesh("engine/mesh/susanne.obj", 0, 0, 2)
 myMeshList.append(myMesh)
 ```
 
