@@ -1,6 +1,6 @@
 I wrote a flappy bird game as a test of the engine, so I'll go through the code here. All the OBJs for this can be downloaded from the repo's example folder
 
-First we need to import z3dpy, pygame, and random
+First we need to import z3dpy, pygame, and random. then initialize some stuff
 
 ```python
 import z3dpy
@@ -11,11 +11,7 @@ import random as rand
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
-```
 
-We'll also need a variable for the bird's velocity
-
-```python
 birdVelocity = 0
 ```
 
@@ -159,4 +155,4 @@ while not done:
     pygame.display.flip()
 ```
 
-That's the code for flappy bird, there's no built-in functions for collision just yet, but I have ideas for how it could be implemented.
+That's everything, the engine is basic right now, so it's mostly a starting point.
