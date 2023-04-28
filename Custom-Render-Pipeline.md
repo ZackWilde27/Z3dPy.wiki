@@ -105,9 +105,10 @@ for mesh in myMeshList:
             translated.append(r)
 
     for i in z3dpy.ViewTriangles(translated, myCamera):
-        if z3dpy.TriangleCullTest(r, 0.5)
-    
-    projected = z3dpy.ProjectTriangles(translated, myCamera)
+        if z3dpy.TriangleCullTest(i, 0.5)
+            viewed.append(i)
+
+    projected = z3dpy.ProjectTriangles(viewed, myCamera)
 
     # Sorting triangles based on depth to camera
     projected.sort(key = z3dpy.triSort)
