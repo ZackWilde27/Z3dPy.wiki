@@ -156,6 +156,4 @@ while not done:
     pygame.display.flip()
 ```
 
-That's everything, the engine is basic right now, so it's mostly a starting point.
-
 ![bird](https://user-images.githubusercontent.com/115175938/235061670-09c9c458-cecc-457f-8ff2-cdd33f3a8b11.gif)
