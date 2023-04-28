@@ -95,5 +95,8 @@ while not done:
                 
             # Draw the projected triangle to the screen, using the Z as our light direction
             pygame.draw.polygon(screen, (max(i.normal.x, 0) * 255, max(i.normal.y, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
+
+    # Update Display
+    pygame.display.flip()
 ```
-Thanks to the new SetInternalCamera() function, there's no performance hit to the custom pipeline
+Thanks to the 0.0.2's SetInternalCamera() function, there's no performance hit to the custom pipeline
