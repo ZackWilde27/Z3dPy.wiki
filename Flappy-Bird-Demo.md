@@ -1,4 +1,4 @@
-I wrote a flappy bird game as a test of the engine, so I'll go through the code here
+I wrote a flappy bird game as a test of the engine, so I'll go through the code here. All the OBJs for this can be downloaded from the repo's example folder
 
 First we need to import z3dpy, pygame, and random
 
@@ -19,7 +19,7 @@ We'll also need a variable for the bird's velocity
 birdVelocity = 0
 ```
 
-Next we load our objects into the scene, I'm going to put pipes in a function so we can delete and spawn new ones whenever we want.
+Next we load our objects into the scene, putting the pipes in a function for spawning more later.
 
 ```python
 myMeshList = []
@@ -30,8 +30,8 @@ myMeshList.append(z3dpy.LoadMesh("plane.obj", 0, 5, 0))
 # These last two are going to be replaced by the pipe pair
 myMeshList.append(z3dpy.LoadMesh("plane.obj", 0, 5, 0))
 myMeshList.append(z3dpy.LoadMesh("plane.obj", 0, 5, 0))
-# Pipe Pair
 
+# Pipe Pair
 def SpawnPipePair(z):
     myMeshList.pop()
     myMeshList.pop()
