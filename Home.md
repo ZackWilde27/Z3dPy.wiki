@@ -1,4 +1,4 @@
-# Zack's Python Rasterizer Wiki
+# Z3dPy Wiki
 Still in very early development.
 
 ## Documentation
