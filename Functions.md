@@ -9,17 +9,20 @@ returns a list of triangles to draw to the screen, given a list of meshes, and a
 This one does pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
 
 ## TransformTriangles(triangleList, rotation, camera) -> triangle list
-returns the list of transformed triangles, given a list of triangles, a rotation vector, and a camera object. The rotation vector is the rotation of the object, not the camera.
+returns a list of rotated triangles. given a list of triangles, the new rotation, and camera object.
 
 ## TranslateTriangles(triangleList, position, camera) -> triangle list
-returns the list of translated triangles, given the list of triangles, new position, and camera object. Used to move an object independently from the camera.
+returns a list of translated triangles, given a list of triangles, the new position, and camera object.
+
+## ViewTriangles(triangleList, camera) -> triangle list
+returns the list of viewed triangles, given a list of triangles, and camera object.
 
 ## ProjectTriangles(triangleList, camera) -> triangle list
-returns the list of projected triangles, given a list of triangles, and a camera object.
+returns the list of projected triangles, given a list of triangles, and camera object.
 
 <br>
 
-These functions should be done in order, so first Transform, then Translate, then Project
+These functions should be done in order, so first Transform, then Translate, then View, then Project.
 
 <br>
 
