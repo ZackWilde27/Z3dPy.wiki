@@ -1,5 +1,6 @@
-# Z3dPy Wiki
-Still in very early development.
+# Z3dPy 0.0.2 Wiki
+
+I'm new to writing documentation, so bear with me
 
 ## Documentation
 
@@ -14,6 +15,11 @@ Still in very early development.
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flappy-Bird-Demo">Flappy Bird Demo</a>
+
+## Quirks
+
+* X and Y normals are flipped, so use VectorMul(normal, Vector(-1, -1, 1)) to get the corrected vector. For flat shading you can simply max(-normal.y, 0)
+* Simple clipping function, so if any point of a triangle goes behind the player, the whole triangle gets clipped. Fixing this soon.
 
 
 
