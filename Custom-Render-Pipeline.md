@@ -59,6 +59,42 @@ ProjectTriangles() converts 3D into 2D for drawing to our screen.
 <br>
 
 ```python
+
+    transformed = []
+    translated = []
+    viewed = []
+    projected = []
+
+    z3dpy.SetInternalCamera(myCamera)
+
+    for mesh in myMestList:
+        # Code that runs for each mesh
+
+        transformed = z3dpy.TransformTriangles(mesh.tris, mesh.rot)
+        for t in transformed:
+            # Code that runs for each transformed triangle
+
+        translated = z3dpy.TranslateTriangles(transformed, mesh.pos)
+
+        for r in translated:
+            # Code that runs for each translated triangle
+
+        viewed = z3dpy.ViewTriangles(translated)
+
+        for i in viewed:
+            # Code that runs for each viewed triangle
+
+        projected = z3dpy.ProjectTriangles(viewed)
+            
+        for s in projected:
+            # Code that runs for each projected triangle
+
+            # Draw the projected triangle to the screen, using the Z as our light direction
+            pygame.draw.polygon(screen, (max(i.normal.x, 0) * 255, max(i.normal.y, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
+```
+The RasterTriangles() function does a dot product and clipping check, as well as sorting by depth. The custom render pipeline version looks like this:
+
+```python
 while not done:
     # PyGame Stuff
     for event in pygame.event.get():
