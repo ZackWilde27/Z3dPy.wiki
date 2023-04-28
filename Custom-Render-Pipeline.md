@@ -42,9 +42,19 @@ while not done:
 <br>
 
 Now, instead of rastering all the triangles at once, we can split it up into the various stages:
+
+SetInternalCamera() sets the current camera, and does all the matrix stuff so we don't need to calculate it again.
+<br>
+
 TransformTriangles() rotates the mesh, so I would recommend putting in the mesh rotation
+<br>
+
 TranslateTriangles() moves the mesh, so I would recommend putting in the mesh position
+<br>
+
 ViewTriangles() converts world space into camera space, so all vectors are between -1 and 1
+<br>
+
 ProjectTriangles() converts 3D into 2D for drawing to our screen.
 <br>
 
@@ -62,59 +72,28 @@ while not done:
     translated = []
     viewed = []
     projected = []
-    for mesh in myMeshList:
-        # Code that runs for each mesh
 
-        transformed = z3dpy.TransformTriangles(mesh.tris, mesh.rot, myCamera)
-        for t in transformed:
-            # Code that runs for each transformed triangle
+    z3dpy.SetInternalCamera(myCamera)
 
-        translated = z3dpy.TranslateTriangles(transformed, mesh.pos, myCamera)
-        for r in translated:
-            # Code that runs for each translated triangle
+    for mesh in myMestList:
+        transformed = z3dpy.TransformTriangles(mesh.tris, mesh.rot)
 
-        viewed = z3dpy.ViewTriangles(translated, myCamera)
-        for i in viewed:
-            # Code that runs for each viewed triangle
+        for r in z3dpy.TranslateTriangles(transformed, mesh.pos):
+            if z3dpy.VectorDoP(r.normal, z3dpy.Vector(0, 0, 1)) <= 0.3:
+                translated.append(r)
 
-        projected = z3dpy.ProjectTriangles(viewed, myCamera)
-        for i in projected:
-            # Code that runs for each projected triangle
+        for i in z3dpy.ViewTriangles(translated):
+            if z3dpy.TriangleCullTest(i, 0.5):
+                viewed.append(i)
 
-            # Draw the projected triangle to the screen, colouring with normal
-            pygame.draw.polygon(screen, (max(i.normal.x, 0) * 255, max(i.normal.y, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
+        projected = z3dpy.ProjectTriangles(viewed)
 
-    # Update display
-    pygame.display.flip()
-    myMeshList[0].rot.x += 0.2
-    myMeshList[0].rot.y += 0.4
-    myMeshList[0].rot.z += 0.14
-```
-<br>
-
-The master function does a dot product and Cull check to make sure that triangles are only drawn when they should be, as well as sorting the list of triangles based on depth afterwards. The code would look like this:
-<br>
-
-```python
-for mesh in myMeshList:
-
-    transformed = z3dpy.TransformTriangles(mesh.tris, mesh.rot, myCamera)
-
-    for r in z3dpy.TranslateTriangles(transformed, mesh.pos, myCamera):
-        if z3dpy.VectorDoP(r.normal, z3dpy.Vector(0, 0, 1)) <= 0.3:
-            translated.append(r)
-
-    for i in z3dpy.ViewTriangles(translated, myCamera):
-        if z3dpy.TriangleCullTest(i, 0.5)
-            viewed.append(i)
-
-    projected = z3dpy.ProjectTriangles(viewed, myCamera)
-
-    # Sorting triangles based on depth to camera
-    projected.sort(key = z3dpy.triSort)
-        
-    for i in projected:
+        # Sorting triangles based on depth to camera
+        projected.sort(key = z3dpy.triSort)
             
-        # Draw the projected triangle to the screen, using the Z as our light direction
-        pygame.draw.polygon(screen, (max(i.normal.x, 0) * 255, max(i.normal.y, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
+        for i in projected:
+                
+            # Draw the projected triangle to the screen, using the Z as our light direction
+            pygame.draw.polygon(screen, (max(i.normal.x, 0) * 255, max(i.normal.y, 0) * 255, max(i.normal.z, 0) * 255), [(i.p1.x, i.p1.y), (i.p2.x, i.p2.y), (i.p3.x, i.p3.y)])
 ```
+Thanks to the new SetInternalCamera() function, there's no performance hit to the custom pipeline
