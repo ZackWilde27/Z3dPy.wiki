@@ -42,6 +42,10 @@ while not done:
 <br>
 
 Now, instead of rastering all the triangles at once, we can split it up into the various stages:
+TransformTriangles() rotates the mesh, so I would recommend putting in the mesh rotation
+TranslateTriangles() moves the mesh, so I would recommend putting in the mesh position
+ViewTriangles() converts world space into camera space, so all vectors are between -1 and 1
+ProjectTriangles() converts 3D into 2D for drawing to our screen.
 <br>
 
 ```python
@@ -56,6 +60,7 @@ while not done:
 
     transformed = []
     translated = []
+    viewed = []
     projected = []
     for mesh in myMeshList:
         # Code that runs for each mesh
@@ -68,7 +73,11 @@ while not done:
         for r in translated:
             # Code that runs for each translated triangle
 
-        projected = z3dpy.ProjectTriangles(translated, myCamera)
+        viewed = z3dpy.ViewTriangles(translated, myCamera)
+        for i in viewed:
+            # Code that runs for each viewed triangle
+
+        projected = z3dpy.ProjectTriangles(viewed, myCamera)
         for i in projected:
             # Code that runs for each projected triangle
 
@@ -92,9 +101,12 @@ for mesh in myMeshList:
     transformed = z3dpy.TransformTriangles(mesh.tris, mesh.rot, myCamera)
 
     for r in z3dpy.TranslateTriangles(transformed, mesh.pos, myCamera):
-        if z3dpy.VectorDoP(r.normal, z3dpy.Vector(0, 0, 1)) <= 0.3 and z3dpy.TriangleCullTest(r):
+        if z3dpy.VectorDoP(r.normal, z3dpy.Vector(0, 0, 1)) <= 0.3:
             translated.append(r)
 
+    for i in z3dpy.ViewTriangles(translated, myCamera):
+        if z3dpy.TriangleCullTest(r, 0.5)
+    
     projected = z3dpy.ProjectTriangles(translated, myCamera)
 
     # Sorting triangles based on depth to camera
