@@ -27,6 +27,7 @@ Next we create our camera object. width and height should match the output scree
 ```python
 # Create our camera (x, y, z, width, height, fov, nearClip, farClip)
 myCamera = z3dpy.Camera(0, 0, 0, 1280, 720, 90, 0.1, 1500)
+# Components you may want to modify later: x, y, z, roll, pitch, yaw
 ```
 
 Now we need to define a list of meshes to draw, we could do this manually but there's a function to load a mesh from a file
@@ -70,3 +71,5 @@ while not done:
     myMeshList[0].pitch += 0.14
     myMeshList[0].yaw += 0.07
 ```
+and that's all you need, now you should have a spinning monkey in front of you. This GIF doesn't have enough colours, so you'll have to see it for yourself.
+![example](https://user-images.githubusercontent.com/115175938/235257884-063d22ae-835d-45e8-8036-5a4bb22a548c.gif)
