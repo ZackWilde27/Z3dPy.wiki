@@ -71,5 +71,5 @@ while not done:
     myMeshList[0].pitch += 0.14
     myMeshList[0].yaw += 0.07
 ```
-and that's all you need, now you should have a spinning monkey in front of you. This GIF doesn't have enough colours, so you'll have to see it for yourself.
+and that's all you need, now you should have a spinning monkey in front of you. This is the best quality GIF I could get.
 ![example](https://user-images.githubusercontent.com/115175938/235257884-063d22ae-835d-45e8-8036-5a4bb22a548c.gif)
