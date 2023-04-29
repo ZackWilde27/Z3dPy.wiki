@@ -39,7 +39,7 @@ def SpawnPipePair(z):
 SpawnPipePair(-1)
 ```
 
-Now we create our camera, fairly usual
+Now, because our game is third person we need to set our camera to look at our character, this can be done by setting the camera's target to our character's location
 
 ```python
 # Create our camera (x, y, z, width, height, fov, nearClip, farClip)
