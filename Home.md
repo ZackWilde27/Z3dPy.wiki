@@ -6,7 +6,7 @@ also, 0.0.4 has a lot of new stuff, so I'm still updating the wiki
 
 ## Documentation
 
-<a>Camera Object</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object">Camera Object</a>
 
 <a>Rasterization</a>
 
