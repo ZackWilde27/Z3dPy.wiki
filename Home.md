@@ -26,8 +26,7 @@ I'm new to writing documentation, so bear with me
 
 ## Quirks
 
-* X and Y normals are flipped, so use VectorMul(normal, Vector(-1, -1, 1)) to get the corrected vector. For flat shading you can simply max(-normal.y, 0)
-* Simple clipping function, so if any point of a triangle goes behind the player, the whole triangle gets clipped. Fixing this soon.
+* X and Y normals are flipped, so use VectorMul(normal, Vector(-1, -1, 1)) to get the corrected vector.
 
 
 
