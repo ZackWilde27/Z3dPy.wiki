@@ -7,7 +7,7 @@ import z3dpy
 
 Next, you'll need some kind of screen to draw to, I recommend PyGame.
 
-# Getting Started
+# Spinning Demo
 We'll import the engine and use PyGame for our screen.
 
 ```python
