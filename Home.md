@@ -1,8 +1,8 @@
-# Z3dPy 0.0.4 Wiki
+# Z3dPy 0.0.5 Wiki
+
+This Wiki is outdated, stay tuned.
 
 I'm new to writing documentation, so bear with me
-
-also, 0.0.4 has a lot of new stuff, so I'm still updating the wiki
 
 ## Documentation
 
