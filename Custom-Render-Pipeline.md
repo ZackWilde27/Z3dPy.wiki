@@ -43,21 +43,6 @@ while not done:
 
 Now, instead of rastering all the triangles at once, we can split it up into the various stages:
 
-SetInternalCamera() sets the current camera, and does all the matrix stuff so we don't need to calculate it again.
-<br>
-
-TransformTriangles() rotates the mesh, so I would recommend putting in the mesh rotation
-<br>
-
-TranslateTriangles() moves the mesh, so I would recommend putting in the mesh position
-<br>
-
-ViewTriangles() converts world space into camera space, so all vectors are between -1 and 1
-<br>
-
-ProjectTriangles() converts 3D into 2D for drawing to our screen.
-<br>
-
 ```python
 
     transformed = []
