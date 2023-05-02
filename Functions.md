@@ -3,10 +3,21 @@
 # Main Functions
 <br>
 
+## RasterMesh(mesh, camera) -> triangle list
+returns a list of triangles to draw to the screen, given a mesh, and camera object
+
+## RasterMeshList(meshList, camera) -> triangle list
+returns a list of triangles to draw to the screen, given a list of meshes, and a camera object.
+
 ## RasterTriangles(meshList, camera) -> triangle list
-returns a list of triangles to draw to the screen, given a list of meshes, and a camera object. Ignore the z and just draw the x and y points.
-<br> <br>
-This one does pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
+Backwards compatibility, so it's the same as RasterMeshList()
+
+<br>
+<br>
+
+Ignore the z and just draw the x and y points.
+
+These ones do pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
 
 ## TransformTriangles(triangleList, rotation, camera) -> triangle list
 returns a list of rotated triangles. given a list of triangles, the new rotation, and camera object.
@@ -92,25 +103,30 @@ Same shortcut, except instead of colour, brightness as a float (0-1)
 <br>
 
 # Matrix Functions
+My version of a matrix is just a list of lists, so to set or retrive a value it's myMatrix[x][y]
 <br>
 
-## GetTranslationMatrix(x, y, z) -> numpy.matrix
+## GetTranslationMatrix(x, y, z) -> matrix
 returns a translation matrix given a camera x, y, and z
 
-## MatrixMul(vector, matrix) -> vector
-returns the vector multiplied by the matrix, using NumPy.
-
-## MatrixMult(vector, matrix) -> vector4
-returns the vector4 resulting from my own matrix multiplier
+## MatrixMul(vector, matrix) -> vector4
+multiplies the vector by the matrix and returns the vector4
 
 ## TriMatrixMul(triangle, matrix) -> triangle
-Shortcut for multiplying a matrix by each point of a triangle (uses the NumPy method)
+Shortcut for multiplying a matrix by each point of a triangle
 
-## PointAtMatrix(position, target, up) -> numpy.matrix
+## PointAtMatrix(position, target, up) -> matrix
 returns a rotation matrix given a start position, target direction, and up direction
 
-## MatrixMakeRotX(angle) -> numpy.matrix
-returns an X rotation matrix given an angle value
+## MatrixMakeRotX(angle) -> matrix
+returns an X rotation matrix given an angle value in degrees
+
+## MatrixMakeRotY(angle) -> matrix
+returns an Y rotation matrix given an angle value in degrees
+
+## MatrixMakeRotZ(angle) -> matrix
+returns an Z rotation matrix given an angle value in degrees
+
 
 <br>
 
