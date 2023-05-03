@@ -1,6 +1,6 @@
 <br>
 
-# Main Functions
+# Raster Functions
 <br>
 
 ## RasterThings(thingList, camera) -> triangle list
@@ -33,13 +33,16 @@ returns a list of triangles to draw on the screen, given a mesh, and a camera to
 
 <br>
 
+<br>
+
+<br>
 
 **If you are using PyGame, here are some convenient functions for drawing triangles**
 
 <br>
 
 ## DrawTriangleS(triangle, surface, float, pygame) -> void
-Draws a flat shaded triangle, using the originating thing's colour.
+Draws a flat shaded triangle, using the originating mesh's colour.
 
 <br>
 
@@ -54,9 +57,13 @@ Draws a triangle with the colour supplied.
 <br>
 
 <br>
-<br>
 
 If you aren't using PyGame, ignore the z and just draw the x and y points.
+
+<br>
+
+<br>
+
 
 These ones do pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
 
