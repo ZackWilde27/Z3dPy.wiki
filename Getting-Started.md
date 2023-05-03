@@ -2,7 +2,7 @@
 
 First, copy the z3dpy.py file into your script's directory and import it with
 ```python
-import z3dpy
+import z3dpy as z
 ```
 
 Next, you'll need some kind of screen to draw to, I recommend PyGame.
@@ -11,7 +11,7 @@ Next, you'll need some kind of screen to draw to, I recommend PyGame.
 We'll import the engine and use PyGame for our screen.
 
 ```python
-import z3dpy
+import z3dpy as z
 import pygame
 
 # Just some PyGame stuff
@@ -23,23 +23,26 @@ clock = pygame.time.Clock()
 Next we create our camera object. width and height should match the output screen
 
 ```python
-# Create our camera (x, y, z, width, height, fov, nearClip, farClip)
-myCamera = z3dpy.Camera(0, 0, 0, 1280, 720, 90, 0.1, 1500)
+# Create our camera (x, y, z, width, height)
+myCamera = z.Camera(0, 0, 0, 1280, 720)
 ```
 
 There are many different functions to raster triangles, since there is only one object, we can use RasterMesh()
 
 ```python
 # Use the LoadMesh function to load an OBJ file (filename, x, y, z)
-myMesh = z3dpy.LoadMesh("engine/mesh/susanne.obj", 0, 0, 2)
+myMesh = z.LoadMesh("engine/mesh/susanne.obj", 0, 0, 2)
 
-for tri in z3dpy.RasterMesh(myMesh, myCamera):
+# This is done automatically with RasterThings() and RasterMeshList(), but not when rastering individual items
+z.SetInternalCamera(myCamera)
+
+for tri in z.RasterMesh(myMesh, myCamera):
     # My library has handy functions for drawing to a PyGame screen
     # This will colour the triangle with it's normal value
-    z3dpy.DrawTriangleRGB(tri, screen, tri.normal, pygame)
+    z.DrawTriangleRGB(tri, screen, z.TriangleGetNormal(tri), pygame)
 
     # Flat shading instead
-    #z3dpy.DrawTriangleF(tri, screen, tri.normal.z, pygame)
+    #z.DrawTriangleF(tri, screen, z.TriangleGetNormal(tri)[2], pygame)
 
 # Update display afterwards
 pygame.display.flip()
@@ -58,17 +61,17 @@ while not done:
             done = True    
     clock.tick(30)
     screen.fill("black")
-    
-    for tri in z3dpy.RasterMeshList(myMeshList, myCamera):
 
-        z3dpy.DrawTriangleRGB(tri, screen, tri.normal, pygame)
+    z.SetInternalCamera(myCamera)
+    
+    for tri in z.RasterMesh(myMesh, myCamera):
+
+        z.DrawTriangleRGB(tri, screen, z.TriangleGetNormal(tri), pygame)
 
     pygame.display.flip()
     
     # Rotate mesh
-    myMeshList[0].roll += 0.1
-    myMeshList[0].pitch += 0.14
-    myMeshList[0].yaw += 0.07
+    z.MeshAddRot(myMesh, 1, 4, 3)
 ```
 and that's all you need, now you should have a spinning monkey in front of you. This is the best quality GIF I could get.
 ![example](https://user-images.githubusercontent.com/115175938/235257884-063d22ae-835d-45e8-8036-5a4bb22a548c.gif)
