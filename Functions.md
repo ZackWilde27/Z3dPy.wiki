@@ -1,5 +1,175 @@
 <br>
 
+# Object Functions
+Accessing lists manually is great and all, but here's some functions to make it easier
+
+<br>
+
+## TriangleGetNormal(tri) -> vector
+returns the current normal of the triangle. GetNormal() will calculate a new normal, which after viewing/projecting may not be accurate.
+
+<br>
+
+## TriangleGetColour(tri) -> vector
+returns the colour of the triangle.
+
+<br>
+
+## TriangleGetWPos(tri) -> vector
+returns the world position of the triangle
+
+<br>
+
+## TriangleGetId(tri) -> int
+returns the id of the triangle
+
+<br>
+
+## MeshSetTris(mesh, tris) -> void
+Sets the tris of the given mesh
+
+<br>
+
+## MeshGetTris(mesh)
+returns the mesh's list of triangles
+
+<br>
+
+## MeshSetPos(mesh, x, y, z) -> void
+Sets the position of the given mesh
+
+<br>
+
+## MeshSetPosV(mesh, vector) -> void
+Sets the position of the given mesh, using a vector
+
+<br>
+
+## MeshGetPos(mesh) -> vector
+returns the position of the given mesh
+
+<br>
+
+## MeshSetRot(mesh, x, y, z) -> void
+Sets the rotation of the mesh
+
+<br>
+
+## MeshAddRot(mesh, x, y, z) -> void
+Adds rotation to the mesh by the x, y, and z separately
+
+<br>
+
+## MeshSubRot(mesh, x, y, z) -> void
+Subtracts the rotation of the mesh by the x, y, and z separately
+
+<br>
+
+## MeshMulRot(mesh, x, y, z) -> void
+Multiplies the rotation of the mesh by the x, y, and z separately
+
+<br>
+
+## MeshDivRot(mesh, x, y, z) -> void
+Divides mesh rotation by the x, y and z separately
+
+<br>
+
+## MeshGetRot(mesh) -> vector
+returns the rotation of the mesh
+
+<br>
+
+## MeshSetColour(mesh, r, g, b) -> void
+sets the colour of the mesh
+
+<br>
+
+## MeshGetColour(mesh) -> vector
+returns the colour of the mesh
+
+<br>
+
+## MeshSetId(mesh, id) -> void
+sets the id of the mesh
+
+<br>
+
+## MeshGetId(mesh) -> int
+returns the id of the mesh
+
+<br>
+
+## ThingSetPos(thing, x, y, z) -> void
+sets the position of a thing
+
+<br>
+
+## ThingSetPosV(thing, vector) -> void
+sets the position of a thing, using a vector
+
+<br>
+
+## ThingGetPos(thing) -> vector
+returns the position of the mesh
+
+<br>
+
+## ThingSetRot(thing, x, y, z) -> void
+sets the rotation of a thing
+
+<br>
+
+## ThingSetRotV(thing, vector) -> void
+sets the rotation of a thing, using a vector
+
+<br>
+
+## ThingSetPitch(thing, deg) -> void
+sets the pitch of a thing
+
+<br>
+
+## ThingSetRoll(thing, deg) -> void
+sets the roll of a thing
+
+<br>
+
+## ThingSetYaw(thing, deg) -> void
+sets the yaw of a thing
+
+<br>
+
+## ThingGetRot(thing) -> vector
+returns the rotation of a thing
+
+<br>
+
+## ThingGetPitch(thing) -> float
+returns the pitch of a thing
+
+<br>
+
+## ThingGetRoll(thing) -> float
+returns the roll of a thing
+
+<br>
+
+## ThingGetYaw(thing) -> float
+returns the yaw of a thing
+
+<br>
+
+## ThingSetId(thing, id) -> void
+sets the id of a thing
+
+<br>
+
+## ThingGetId(thing) -> int
+returns the id of a thing
+
+<br>
+
 # Raster Functions
 <br>
 
@@ -18,8 +188,7 @@ Backwards compatibility, so it's the same as RasterMeshList()
 
 <br>
 
-## SetInternalCamera(camera) -> void
-sets the internal camera, and computes a bunch of constants needed for rendering. This is done automatically with RasterMeshList() and RasterThings()
+
 
 <br>
 
@@ -64,25 +233,33 @@ If you aren't using PyGame, ignore the z and just draw the x and y points.
 
 <br>
 
+# Custom Render Pipeline Functions
 
-These ones do pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
+The above functions do pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
 
-## TransformTriangles(triangleList, rotation, camera) -> triangle list
+<br>
+
+## SetInternalCamera(camera) -> void
+sets the internal camera, and computes a bunch of constants needed for rendering. Do this before everything else
+
+<br>
+
+## TransformTriangles(triangleList, rotation) -> triangle list
 returns a list of rotated triangles. given a list of triangles, the new rotation, and camera object.
 
 <br>
 
-## TranslateTriangles(triangleList, position, camera) -> triangle list
+## TranslateTriangles(triangleList, position) -> triangle list
 returns a list of translated triangles, given a list of triangles, the new position, and camera object.
 
 <br>
 
-## ViewTriangles(triangleList, camera) -> triangle list
+## ViewTriangles(triangleList) -> triangle list
 returns the list of viewed triangles, given a list of triangles, and camera object.
 
 <br>
 
-## ProjectTriangles(triangleList, camera) -> triangle list
+## ProjectTriangles(triangleList) -> triangle list
 returns the list of projected triangles, given a list of triangles, and camera object.
 
 <br>
