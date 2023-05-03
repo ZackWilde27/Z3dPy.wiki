@@ -1,6 +1,6 @@
 <br>
 
-**Everything is a list for the sake of speed, so most of the time there are two ways to retrieve variables: Functions, and accessing the lists directly. To see the list of functions, see the functions section**
+**Everything is a list for the sake of speed, so most of the time there are two ways to retrieve variables: Functions, and accessing the lists directly. To see the object functions, see the functions section**
 
 <br>
 
@@ -112,7 +112,9 @@ Camera object for rendering triangles.
 <br>
 [4] is screenWidth
 <br>
-[5] and [6] are half.
+[5] is screenHeight / 2
+<br>
+[6] is screenWidth / 2
 <br>
 [7] is near clip
 <br>
