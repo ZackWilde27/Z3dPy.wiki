@@ -1,31 +1,35 @@
 I'll be explaining the various stages of the custom render pipeline:
 
 ```python
-def RasterTriangles(meshList, camera):
-    SetInternalCamera(camera)
+import z3dpy as z
+
+def MyRenderPipeline(meshList, camera):
+    z.SetInternalCamera(camera)
     projected = []
     for m in meshList:
-        translated = []
-        for c in ViewTriangles(TranslateTriangles(TransformTriangles(m, m.rot), m.pos)):
-            for r in TriangleClipAgainstPlane(Vector(0, 0, camera.nc), Vector(0, 0, 1), c):
-                translated.append(r)
+        transformed = z.TransformTriangles(m[0], z.GetMeshRot(m))
+        for t in transformed:
+            # Code that runs for each transformed triangle
 
-        for i in ProjectTriangles(translated):
-            for p in TriangleClipAgainstPlane(Vector(0, 0, 0), Vector(0, 1, 0), i):
-                for s in TriangleClipAgainstPlane(Vector(0, intCam.scrH - 1, 0), Vector(0, -1, 0), p):
-                    for z in TriangleClipAgainstPlane(Vector(0, 0, 0), Vector(1, 0, 0), s):
-                        for y in TriangleClipAgainstPlane(Vector(intCam.scrW - 1, 0, 0), Vector(-1, 0, 0), z):
-                            y.colour = m.colour
-                            y.id = m.id
-                            projected.append(y)
+        translated = z.TranslateTriangles(transformed, z.GetMeshPos(m))
+        for r in translated:
+            # Code that runs for each translated triangle
 
-    projected.sort(key = triSort)
+        viewed = z.ViewTriangles(translated)
+        for i in viewed:
+            # Code that runs for each viewed triangle
+        
+        projected = z.ProjectTriangles(viewed)
+        for s in projected:
+            # Code that runs for each projected triangle
+
+    projected.sort(key = z.triSort)
     return projected
 ```
 
 Transform rotates the mesh, given it's angles. This is done first while it's still at 0, 0, 0 so we can rotate around the origin.
 
-Translate moves the rotated mesh in world space to wherever it's supposed to be located.
+Translate moves the rotated mesh in world space, given it's coordinates.
 
 View will move all triangles so that they appear in front of our camera, like they would if the camera was actually the one moving.
 
