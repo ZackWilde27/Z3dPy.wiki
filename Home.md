@@ -1,7 +1,5 @@
 # Z3dPy 0.0.6 Wiki
 
-wiki is outdated, I can't guarantee everything is accurate until this message is gone
-
 I'm new to writing documentation, so bear with me
 
 ## Documentation
