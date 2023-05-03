@@ -1,7 +1,5 @@
 # Z3dPy 0.0.5 Wiki
 
-This Wiki is outdated, stay tuned.
-
 I'm new to writing documentation, so bear with me
 
 ## Documentation
