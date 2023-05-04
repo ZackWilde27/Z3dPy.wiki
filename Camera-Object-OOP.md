@@ -17,7 +17,7 @@ myCamera.target = myCharacter.pos
 myCamera.target = z3dpy.Vector(0, 0, 1)
 ```
 
-By default, FOV is 90, the near clip is 0.1, and the farClip is 1500, but these can all be changed with these functions:
+By default, FOV is 90, the near clip is 0.1, and the farClip is 1500, but these can all be changed.
 ```python
 myCamera.fov = 70
 
