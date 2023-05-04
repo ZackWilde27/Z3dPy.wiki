@@ -1,6 +1,6 @@
-0.0.5 Classes
+OOP Objects
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Classes">Docs for 0.0.6+ can be found here</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Classes">Docs for function version can be found here</a>
 
 ## z3dpy.Vector(x, y, z)
 Standard 3 point vector, could also be used as RGB
