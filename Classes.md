@@ -1,6 +1,6 @@
 <br>
 
-**Everything is a list for the sake of speed, so most of the time there are two ways to retrieve variables: Functions, and accessing the lists directly. To see the object functions, see the functions section**
+**Everything is a list for the sake of speed, so most of the time there are two ways to retrieve variables: Functions, and accessing the lists directly. To see the object functions, see the functions page**
 
 <br>
 
