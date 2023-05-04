@@ -1,7 +1,7 @@
 <br>
 
 # Object Functions
-Accessing lists manually is great and all, but here's some functions to make it easier
+These functions are for setting and accessing variables inside "objects"
 
 <br>
 
