@@ -1,6 +1,6 @@
-# 0.0.5 Functions
+# OOP Functions
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Functions">Docs for 0.0.6+ can be found here</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Functions">Docs for function version can be found here</a>
 <br>
 
 # Raster Functions
