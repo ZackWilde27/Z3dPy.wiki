@@ -1,4 +1,7 @@
-# Z3dPy 0.0.6 Wiki
+# Z3dPy Wiki
+Function Version
+
+<a href="">Object-Oriented Version</a>
 
 I'm new to writing documentation, so bear with me
 
