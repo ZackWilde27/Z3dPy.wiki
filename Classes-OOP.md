@@ -73,6 +73,8 @@ bbR is hitbox radius, bbH is hitbox height.
 Only things with the same collisionId will check for collisions
 <br>
 For collisionType: 0 = sphere, 1 = cylinder, 2 = cube.
+<br>
+hitbox is part of a wip debug mode that draws the hitboxes to the screen, so it's not used
 
 ```python
 myThing = z3dpy.Thing([myMesh, myOtherMesh], 3, 8, 7)
