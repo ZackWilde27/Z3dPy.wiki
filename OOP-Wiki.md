@@ -2,7 +2,7 @@ I've decided I'll maintain both versions, so you can choose between speed or eas
 
 # Z3dPy Object-Oriented Wiki
 
-The pages that aren't listed are pretty much the same as Non-OOP
+The pages that aren't listed are pretty much the same as the function version
 
 ## Documentation
 
