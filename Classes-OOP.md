@@ -50,7 +50,7 @@ A mesh is composed of a list of triangles, and has it's own x, y, and z
 ### Components: tris, pos, rot, colour, id
 
 ```python
-# For your sake and mine, I wouldn't write it out manually, just use the LoadMesh() function
+# Ain't nobody got time to write it manually, just use the LoadMesh() function
 # LoadMesh(filename, x, y, z)
 myMesh = z3dpy.LoadMesh("engine/mesh/plane.obj", 0, 0, 0)
 myMesh.rot.x += 5
@@ -78,7 +78,7 @@ For collisionType: 0 = sphere, 1 = cylinder, 2 = cube.
 myThing = z3dpy.Thing([myMesh, myOtherMesh], 3, 8, 7)
 myThing.rot.y = 90
 print(myThing.pos.x)
-# result: 8
+# result: 3
 ```
 
 <br>
