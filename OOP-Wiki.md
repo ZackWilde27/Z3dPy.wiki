@@ -1,8 +1,8 @@
-Since things changed so much between 0.0.5 and 0.0.6, I'm creating a second wiki for the OOP version
+I've decided I'll maintain both versions, so you can choose between speed or ease of programming.
 
-# Z3dPy 0.0.5 Wiki
+# Z3dPy Object-Oriented Wiki
 
-The pages that aren't listed are pretty much the same as 0.0.6
+The pages that aren't listed are pretty much the same as Non-OOP
 
 ## Documentation
 
