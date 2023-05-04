@@ -264,7 +264,7 @@ returns the list of projected triangles, given a list of triangles, and camera o
 
 <br>
 
-These functions should be done in order, so first Transform, then Translate, then View, then Project.
+**These functions should be done in order, so first Transform, then Translate, then View, then Project.**
 
 <br>
 
