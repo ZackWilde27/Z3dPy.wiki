@@ -10,6 +10,7 @@ Standard 3 point vector, could also be used as RGB
 
 [0] - [2] are the x y and z
 ```python
+# Vector(x, y, z)
 myVector = [22, 34, 58]
 # is the same as myVector = z3dpy.Vector(22, 34, 58)
 
@@ -25,6 +26,7 @@ Vector with a W component for matrix math.
 [0] - [2] are the x y and z, [3] is the w
 
 ```python
+# Vector4(x, y, z, w)
 myVector4 = [0, 1, 2, 3]
 
 print(myVector4[2] + myVector4[3])
@@ -39,6 +41,7 @@ A triangle is made up of 3 vectors
 [0] - [2] are the 3 points, [3] is the normal, [4] is a user variable, [5] is colour, [6] is world position, and [7] is Id
 
 ```python
+# Triangle(v1, v2, v3)
 myTriangle = z3dpy.Triangle([0, 0, 1], [0, 2, 0], [3, 0, 0])
 
 print(myTriangle[0][2])
@@ -54,9 +57,11 @@ A mesh is composed of a list of triangles, and has it's own x, y, and z
 [0] is the list of triangles, [1] is the position, [2] is the rotation, [3] is the colour, and [4] is the id
 
 ```python
+# Mesh(triangleList, x, y, z)
 # For your sake and mine, I wouldn't write it out manually, just use the LoadMesh() function
 # LoadMesh(filename, x, y, z)
 myMesh = z3dpy.LoadMesh("engine/mesh/plane.obj", 0, 0, 0)
+
 myMesh[2][0] += 5
 myMesh[3] = [255, 0, 0]
 ```
@@ -89,8 +94,11 @@ Since meshes have their own pos and rot, think of it like a global and relative 
 [8] is collision type
 
 ```python
+# Thing(meshList, x, y, z)
 myThing = z3dpy.Thing([myMesh, myOtherMesh], 3, 8, 7)
+
 myThing[2][2] = 90
+
 print(myThing[1][1])
 # result: 8
 ```
@@ -135,6 +143,7 @@ Camera object for rendering triangles.
 ```python
 switch = True
 
+# Camera(x, y, z, screenWidth, screenHeight)
 myCamera = z3dpy.Camera(0, 0, 0, 1280, 720)
 myOtherCamera = z3dpy.Camera(15, 5, 0, 1280, 720)
 
