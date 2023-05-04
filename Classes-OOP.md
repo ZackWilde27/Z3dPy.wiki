@@ -8,6 +8,7 @@ Standard 3 point vector, could also be used as RGB
 
 ### Components: x, y, z
 ```python
+# Vector(x, y, z)
 myVector = z3dpy.Vector(22, 34, 58)
 
 print(myVector.y)
@@ -22,6 +23,7 @@ Vector with a W component for matrix math.
 ### Components: x, y, z, w
 
 ```python
+# Vector4(x, y, z, w)
 myVector4 = z3dpy.Vector4(0, 1, 2, 3)
 
 print(myVector4.z + myVector4.w)
@@ -36,6 +38,7 @@ A triangle is made up of 3 vectors
 ### Components: p1, p2, p3, normal, lighting, colour, wpos, id
 
 ```python
+# Triangle(v1, v2, v3)
 myTriangle = z3dpy.Triangle(myVector, myOtherVector, myThirdVector)
 
 print(myTriangle.normal.x)
@@ -50,6 +53,7 @@ A mesh is composed of a list of triangles, and has it's own x, y, and z
 ### Components: tris, pos, rot, colour, id
 
 ```python
+# Mesh(triangleList, x, y, z)
 # Ain't nobody got time to write it manually, just use the LoadMesh() function
 # LoadMesh(filename, x, y, z)
 myMesh = z3dpy.LoadMesh("engine/mesh/plane.obj", 0, 0, 0)
@@ -77,6 +81,7 @@ For collisionType: 0 = sphere, 1 = cylinder, 2 = cube.
 hitbox is part of a wip debug mode that draws the hitboxes to the screen, so it's not used
 
 ```python
+# Thing(meshList, x, y, z)
 myThing = z3dpy.Thing([myMesh, myOtherMesh], 3, 8, 7)
 myThing.rot.y = 90
 print(myThing.pos.x)
@@ -95,7 +100,7 @@ Camera object for rendering triangles.
 
 ```python
 switch = True
-
+# Camera(x, y, z, screenWidth, screenHeight)
 myCamera = z3dpy.Camera(0, 0, 0, 1280, 720)
 myOtherCamera = z3dpy.Camera(15, 5, 0, 1280, 720)
 
