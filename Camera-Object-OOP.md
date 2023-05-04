@@ -10,7 +10,7 @@ For the most flexibility, the camera direction is determined by it's Target and 
 
 By default, the Up Vector is up along the y axis, and the target is forward along the Z axis.
 
-In order to have a first person camera, the target should be set to the look direction + camera position
+If you want a first person camera, the target should be set to the look direction + camera position
 
 If you want a third person camera, the target should be set to your character's location
 
