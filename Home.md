@@ -1,7 +1,7 @@
 # Z3dPy Wiki
-Function Version
+This is for the Function Version
 
-<a href="">Object-Oriented Version</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/OOP-Wiki">Object-Oriented Version</a>
 
 I'm new to writing documentation, so bear with me
 
