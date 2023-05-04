@@ -6,17 +6,17 @@ The pages that aren't listed are pretty much the same as the function version
 
 ## Documentation
 
-<a>Camera Object</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object-OOP">Camera Object</a>
 
 ### Reference
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Classes-0.0.5">Classes</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Classes-OOP">Classes</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Functions-0.0.5">Functions</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Functions-OOP">Functions</a>
 
 ## Examples
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-0.0.5">Getting Started</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-OOP">Getting Started</a>
 
 ## Quirks
 
