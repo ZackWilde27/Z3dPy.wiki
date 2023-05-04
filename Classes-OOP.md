@@ -96,8 +96,8 @@ Camera object for rendering triangles.
 ```python
 switch = True
 
-myCamera = z3dpy.Camera(0, 0, 0, 1280, 720, 90, 0.1, 1500)
-myOtherCamera = z3dpy.Camera(15, 5, 0, 1280, 720, 90, 0.1, 1500)
+myCamera = z3dpy.Camera(0, 0, 0, 1280, 720)
+myOtherCamera = z3dpy.Camera(15, 5, 0, 1280, 720)
 
 myCamera.target = myOtherCamera.pos
 myOtherCamera.target = myCamera.pos
