@@ -1,0 +1,37 @@
+My Library comes with functions for drawing triangles to a pygame screen.
+
+```python
+# Greyscale, using the same float for each colour channel
+z3dpy.DrawTriangleF(tri, screen, 0.6, pygame)
+
+# RGB, using the supplied colour
+z3dpy.DrawTriangleRGB(tri, screen, [255, 212, 104], pygame)
+
+# RGB, but converts 0-1 to 0-255
+z3dpy.DrawTriangleRGBF(tri, screen, [1, 0.7, 0.5], pygame)
+
+# Shading, multiplies the triangle's colour with a float
+z3dpy.DrawTriangleS(tri, screen, 0.8, pygame)
+```
+
+But, you may need to draw them manually, in which case:
+
+## PyGame
+```python
+white = (255, 255, 255)
+
+# Function Version:
+pygame.draw.polygon(screen, white, [(tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1])])
+
+# OOP Version:
+pygame.draw.polygon(screen, white, [(tri.p1.x, tri.p1.y), (tri.p2.x, tri.p2.y), (tri.p3.x, tri.p3.y)])
+```
+
+## Tkinter
+```python
+# Function version:
+canvas.create_polygon([tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]], fill='white')
+
+# OOP Version:
+canvas.create_polygon([tri.p1.x, tri.p1.y, tri.p2.x, tri.p2.y, tri.p3.x, tri.p3.y], fill='white')
+```
