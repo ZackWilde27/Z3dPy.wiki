@@ -4,11 +4,24 @@ My Library comes with functions for drawing triangles to a pygame screen.
 # Greyscale, using the same float for each colour channel
 z3dpy.DrawTriangleF(tri, screen, 0.6, pygame)
 
+
 # RGB, using the supplied colour
+
+# Function Version:
 z3dpy.DrawTriangleRGB(tri, screen, [255, 212, 104], pygame)
 
+# OOP Version:
+z3dpy.DrawTriangleRGB(tri, screen, z3dpy.Vector(255, 212, 104), pygame)
+
+
 # RGB, but converts 0-1 to 0-255
+
+# Function Version:
 z3dpy.DrawTriangleRGBF(tri, screen, [1, 0.7, 0.5], pygame)
+
+# OOP Version:
+z3dpy.DrawTriangleRGBF(tri, screen, z3dpy.Vector(1, 0.7, 0.5), pygame)
+
 
 # Shading, multiplies the triangle's colour with a float
 z3dpy.DrawTriangleS(tri, screen, 0.8, pygame)
