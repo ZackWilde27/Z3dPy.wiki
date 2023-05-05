@@ -3,48 +3,18 @@ OOP Version
 
 <br>
 
-This page goes over how to code the render pipeline, if you want a better understanding of what each stage does, check the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rasterization">Rasterization</a> page
+This page goes over how to code the render pipeline. An explanation of what each stage does can be found on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rasterization">Rasterization</a> page
 
-This example will borrow from Getting Started, so here's the code so far:
+The typical pipeline is easy to use, and by using RasterThing() and RasterMesh() you can sort-of split up the pipeline, but if you wanted to get under the hood, it doesn't offer much.
 
 ```python
-import z3dpy
-import pygame
-
-pygame.init()
-screen = pygame.display.set_mode((1280, 720))
-clock = pygame.time.Clock()
-
-# Create our camera (x, y, z, width, height, fov, nearClip, farClip)
-myCamera = z3dpy.Camera(0, 0, 0, 1280, 720, 90, 0.1, 1500)
-
-myList = []
-
-# Use the LoadMesh function to load an OBJ file
-myList.append(z3dpy.Thing([z3dpy.LoadMesh("engine/mesh/susanne.obj", 0, 0, 0)], 0, 0, 2)
-
-# Raster Loop
-done = False
-
-while not done:
-    # PyGame Stuff
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            done = True
-            
-    clock.tick(30)
-    screen.fill("black")
-    
-    for tri in z3dpy.RasterThings(myList, myCamera):
+for tri in z3dpy.RasterThings(myList, myCamera):
         
-        # Draw the triangle to the screen, using the Z as our light direction
-        z3dpy.DrawTriangleS(tri, screen, (tri.normal.z + -tri.normal.y) / 2, pygame)
-
-    pygame.display.flip()
+    z3dpy.DrawTriangleS(tri, screen, (tri.normal.z + -tri.normal.y) / 2, pygame)
 ```
 <br>
 
-Now, instead of rastering all the triangles at once, we can split it up into the various stages:
+Instead of rastering all the triangles at once, we can split it up into the various stages:
 
 ```python
 
@@ -101,7 +71,6 @@ for thing in myList:
     for mesh in thing.meshes
 
         viewed = []
-        transformed = z3dpy.TransformTriangles(mesh.tris, mesh.rot)
         for t in z3dpy.ViewTriangles(z3dpy.TranslateTriangles(z3dpy.TransformTriangles(mesh.tris, mesh.rot), mesh.pos)):
 
             if z3dpy.VectorDoP(tri.normal, myCamera.forward) < 0.1:
