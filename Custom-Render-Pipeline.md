@@ -3,7 +3,7 @@ Function Version
 
 <br>
 
-This page goes over how to code the render pipeline, if you want a better understanding of what each stage does, check the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rasterization">Rasterization</a> page
+This page goes over how to code the render pipeline. An explanation of what each stage does can be found on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rasterization">Rasterization</a> page
 
 This example will borrow from Getting Started, so here's the code so far:
 
