@@ -5,7 +5,7 @@ The pages that aren't listed are pretty much the same as the function version, o
 
 ## Documentation
 
-<a>Custom Render Pipeline</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline-OOP">Custom Render Pipeline</a>
 
 ### Reference
 
