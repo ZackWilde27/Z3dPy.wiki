@@ -36,6 +36,6 @@ View will move all triangles so that they appear in front of our camera, like th
 Projected takes the View triangles, and flattens them to produce a 2D version.
 
 
-Some tasks are best suited for specific stages of the pipeline. For example, depth calculations should be done after View, and before Project so we can simply test it's Z value.
+Some tasks are best suited for specific stages of the pipeline. For example, depth calculations should be done after View, and before Project so we can simply test the Z value.
 
 You may have noticed already that the projected triangles are being sorted by their depth, which doesn't make any sense, but it's the only way that works for some reason.
