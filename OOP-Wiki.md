@@ -5,8 +5,6 @@ The pages that aren't listed are pretty much the same as the function version, o
 
 ## Documentation
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline-OOP">Custom Render Pipeline</a>
-
 ### Reference
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Classes-OOP">Classes</a>
@@ -16,6 +14,8 @@ The pages that aren't listed are pretty much the same as the function version, o
 ## Examples
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-OOP">Getting Started</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline-OOP">Custom Render Pipeline</a>
 
 ## Quirks
 
