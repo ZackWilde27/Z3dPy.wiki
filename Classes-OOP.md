@@ -1,4 +1,4 @@
-OOP Objects
+# OOP Objects
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Classes">Docs for function version can be found here</a>
 
