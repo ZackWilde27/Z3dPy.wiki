@@ -116,7 +116,7 @@ if birdVelocity < 1:
     birdVelocity += 0.04
 
 # Tilting Bird
-z.ThingSetRot(bird, [0, 0, min(max(birdVelocity, -1), 1)])
+z.ThingSetRot(bird, 0, 0, birdVelocity * 50)
 
 # Moving Pipe Pairs
 z.ThingSubPos(myList[2], [0.2, 0, 0])
