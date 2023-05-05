@@ -1,9 +1,11 @@
 # z3dpy.Camera(x, y, z, screenWidth, screenHeight)
+### Components: x, y, z, roll, pitch, yaw, fov, scrH, scrW, scrHh, scrWh, nc, fc, target, up, theta, tan, a
+### Functions: GetPos(), SetPos(x, y, z), SetPosV(vector)
 
 ```python
 myCamera = z3dpy.Camera(0, 0, 0, 1280, 720)
 ```
-### Components: x, y, z, roll, pitch, yaw, fov, scrH, scrW, scrHh, scrWh, nc, fc, target, up, theta, tan, a
+
 
 For the most flexibility, the camera direction is determined by it's Target and Up Vector.
 
@@ -21,7 +23,7 @@ myCamera.target = myCharacter.pos
 
 # First Person Camera
 # Set to forward along the Z axis
-myCamera.target = z3dpy.VectorAdd(myCamera.pos, z3dpy.Vector(0, 0, 1))
+myCamera.target = z3dpy.VectorAdd(myCamera.GetPos(), z3dpy.Vector(0, 0, 1))
 ```
 
 By default, FOV is 90, the near clip is 0.1, and the farClip is 1500, but these can all be changed.
@@ -31,7 +33,7 @@ myCamera.fov = 70
 myCamera.nc = 0.2
 myCamera.fc = 1200
 
-print(myCamera.pos.x)
+print(myCamera.x)
 
 ```
 
