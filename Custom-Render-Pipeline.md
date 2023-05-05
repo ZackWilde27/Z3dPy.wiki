@@ -1,4 +1,9 @@
 # Custom Render Pipeline
+OOP Version
+
+<br>
+
+This page goes over how to code the render pipeline, if you want a better understanding of what's going on, check the <a>raster stages</a> page
 
 This example will borrow from Getting Started, so here's the code so far:
 
@@ -34,8 +39,6 @@ while not done:
         
         # Draw the triangle to the screen, using the Z as our light direction
         z3dpy.DrawTriangleS(tri, screen, (tri.normal.z + -tri.normal.y) / 2, pygame)
-        # Drawing it manually in case you were wondering
-        #pygame.draw.polygon(screen, (max(tri.normal.z, 0) * 255, max(tri.normal.z, 0) * 255, max(tri.normal.z, 0) * 255), [(tri.p1.x, tri.p1.y), (tri.p2.x, tri.p2.y), (tri.p3.x, tri.p3.y)])
 
     pygame.display.flip()
 ```
@@ -80,7 +83,7 @@ for s in projected:
     # Draw the projected triangle to the screen, placing the light direction in the middle of Z and -Y
     z3dpy.DrawTriangleS(tri, screen, (tri.normal.z + -tri.normal.y) / 2, pygame)
 ```
-The RasterTriangles() function does a dot product check, clips triangles, as well as sorts by depth. The custom render pipeline version looks like this:
+The built-in raster functions do a dot product check, clips triangles, as well as sorts by depth. The custom render pipeline version looks like this:
 
 ```python
 transformed = []
@@ -113,7 +116,8 @@ projected.sort(key = z3dpy.triSort)
 for i in projected:
 
     for s in TriangleClipAgainstScreenEdges(i):
+        # Here's where the raster function would output the triangles
+
         # Draw the projected triangle to the screen, placing the light direction in the middle of Z and -Y
         z3dpy.DrawTriangleS(tri, screen, (tri.normal.z + -tri.normal.y) / 2, pygame)
 ```
-Thanks to the 0.0.2's SetInternalCamera() function, there's no performance hit to the custom pipeline
