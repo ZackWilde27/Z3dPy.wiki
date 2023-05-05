@@ -1,6 +1,5 @@
-I've decided I'll maintain both versions, so you can choose between speed or ease of programming.
-
-# Z3dPy Object-Oriented Wiki
+# Z3dPy v0.0.7 Wiki
+This is for the object-oriented version
 
 The pages that aren't listed are pretty much the same as the function version
 
