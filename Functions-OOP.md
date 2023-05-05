@@ -39,32 +39,7 @@ returns a list of triangles to draw on the screen, given a mesh, and a camera to
 
 <br>
 
-**If you are using PyGame, here are some convenient functions for drawing triangles**
-
-<br>
-
-## DrawTriangleS(triangle, surface, float, pygame) -> void
-Draws a flat shaded triangle, using the originating mesh's colour.
-
-<br>
-
-## DrawTriangleF(triangle, surface, float, pygame) -> void
-Draws a flat shaded triangle, simple grayscale.
-
-<br>
-
-## DrawTriangleRGB(triangle, surface, colour, pygame) -> void
-Draws a triangle with the colour supplied.
-
-<br>
-
-<br>
-
-If you aren't using PyGame, ignore the z and just draw the x and y points.
-
-<br>
-
-<br>
+**Drawing Functions can be found <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">here</a>**
 
 # Custom Render Pipeline Functions
 
