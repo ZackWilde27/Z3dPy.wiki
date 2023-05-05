@@ -5,8 +5,6 @@ The pages that aren't listed are pretty much the same as the function version, o
 
 ## Documentation
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object-OOP">Camera Object</a>
-
 ### Reference
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Classes-OOP">Classes</a>
