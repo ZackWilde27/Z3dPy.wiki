@@ -16,24 +16,46 @@ If you want a third person camera, the target should be set to your character's 
 
 ```python
 # Third person camera
+
+# Function Version:
 z3dpy.CameraSetTarget(myCamera, z3dpy.ThingGetPos(myCharacter))
 
+# OOP Version:
+myCamera.target = myCharacter.pos
+
+
 # First person camera
-#z3dpy.CameraSetTarget(myCamera, z3dpy.VectorAdd(z3dpy.CameraGetPos(myCamera), [0, 0, 1]))
+
+# Function Version:
+z3dpy.CameraSetTarget(myCamera, z3dpy.VectorAdd(z3dpy.CameraGetPos(myCamera), [0, 0, 1]))
+
+# OOP Version:
+myCamera.target = z3dpy.VectorAdd(myCamera.pos, z3dpy.Vector(0, 0, 1))
 ```
 
-By default, FOV is 90, the near clip is 0.1, and the farClip is 1500, but these can all be changed with these functions:
+By default, FOV is 90, the near clip is 0.1, and the farClip is 1500, but these can all be changed:
 ```python
-z3dpy.CameraSetFOV(myCamera, 75)
+# Function Version:
 
+z3dpy.CameraSetFOV(myCamera, 75)
 z3dpy.CameraSetNCl(myCamera, 0.5)
 z3dpy.CameraSetFCl(myCamera, 1200)
 
 # They can also be retrieved with similarly named functions:
 
-z3dpy.CameraGetFOV(myCamera)
+print(z3dpy.CameraGetFOV(myCamera))
+print(z3dpy.CameraGetNCl(myCamera))
 
-z3dpy.CameraGetNCl(myCamera)
+
+# OOP Version:
+
+myCamera.fov = 75
+myCamera.nc = 0.5
+myCamera.fc = 1200
+
+print(myCamera.fov)
+
+print(myCamera.nc)
 
 ```
 
