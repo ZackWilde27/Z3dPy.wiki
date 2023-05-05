@@ -3,6 +3,7 @@
 ```python
 myCamera = z3dpy.Camera(0, 0, 0, 1280, 720)
 ```
+### Components: x, y, z, roll, pitch, yaw, fov, scrH, scrW, scrHh, scrWh, nc, fc, target, up, theta, tan, a
 
 For the most flexibility, the camera direction is determined by it's Target and Up Vector.
 
