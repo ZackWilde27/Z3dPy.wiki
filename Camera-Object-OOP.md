@@ -22,8 +22,8 @@ If you want a third person camera, the target should be set to your character's 
 myCamera.target = myCharacter.pos
 
 # First Person Camera
-# Set to forward along the Z axis
-myCamera.target = z3dpy.VectorAdd(myCamera.GetPos(), z3dpy.Vector(0, 0, 1))
+lookDir = z3dpy.Vector(0, 0, 1)
+myCamera.target = z3dpy.VectorAdd(myCamera.GetPos(), lookDir)
 ```
 
 By default, FOV is 90, the near clip is 0.1, and the farClip is 1500, but these can all be changed.
