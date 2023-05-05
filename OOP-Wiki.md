@@ -1,7 +1,7 @@
 # Z3dPy v0.0.7 Wiki
 This is for the object-oriented version
 
-The pages that aren't listed are pretty much the same as the function version
+The pages that aren't listed are pretty much the same as the function version, or include the object version
 
 ## Documentation
 
