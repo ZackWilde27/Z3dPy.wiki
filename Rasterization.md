@@ -1,29 +1,29 @@
 I'll be explaining the various stages of the custom render pipeline:
 
 ```python
-import z3dpy as z
+import z3dpy as zp
 
-def MyRenderPipeline(meshList, camera):
-    z.SetInternalCamera(camera)
+def CustomRenderPipeline(meshList, camera):
+    zp.SetInternalCamera(camera)
     projected = []
     for m in meshList:
-        transformed = z.TransformTriangles(m[0], z.GetMeshRot(m))
+        transformed = zp.TransformTriangles(m[0], zp.GetMeshRot(m))
         for t in transformed:
             # Code that runs for each transformed triangle
 
-        translated = z.TranslateTriangles(transformed, z.GetMeshPos(m))
+        translated = zp.TranslateTriangles(transformed, zp.GetMeshPos(m))
         for r in translated:
             # Code that runs for each translated triangle
 
-        viewed = z.ViewTriangles(translated)
+        viewed = zp.ViewTriangles(translated)
         for i in viewed:
             # Code that runs for each viewed triangle
         
-        projected = z.ProjectTriangles(viewed)
+        projected = zp.ProjectTriangles(viewed)
         for s in projected:
             # Code that runs for each projected triangle
 
-    projected.sort(key = z.triSort)
+    projected.sort(key = zp.triSort)
     return projected
 ```
 
