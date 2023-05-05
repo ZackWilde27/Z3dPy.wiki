@@ -4,7 +4,7 @@
 
 First, copy the z3dpy.py file into your script's directory and import it with
 ```python
-import z3dpy as z
+import z3dpyOOP as z
 ```
 
 Next, you'll need some kind of screen to draw to, I recommend PyGame.
@@ -13,7 +13,7 @@ Next, you'll need some kind of screen to draw to, I recommend PyGame.
 We'll import the engine and use PyGame for our screen.
 
 ```python
-import z3dpy as z
+import z3dpOOP as z
 import pygame
 
 # Just some PyGame stuff
