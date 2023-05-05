@@ -20,11 +20,11 @@ Next we load our objects into the scene, putting the pipes in a function for spa
 
 We could create a list of meshes and use the RasterMeshList() function, but I'm going to use Things instead.
 
-Objects in Z3dPy are called "Things" and they can hold multiple meshes, support collisions, and have a global location and rotation.
+"Things" in Z3dPy are objects in the game world, they can hold multiple meshes, support collisions (kinda), and have a global location and rotation.
 
 To make it easier to read, I'll be putting each mesh in a variable before creating the Thing object.
 
-Things are especially useful for the bird, because we can use two different meshes with different colours
+Things are especially useful for the bird, because we can use two different meshes and assign them different colours
 
 ```python
 myList = []
@@ -64,13 +64,11 @@ def SpawnPipePair(z):
 SpawnPipePair(-1)
 ```
 
-Now, because our game is third person we need to set our camera to look at our character, this can be done by setting the camera's target to our character's location
+Now, because our game is third person we could set our camera to look at our character, but I've found that simply moving the camera with the bird is good enough, so I'm not going to change the target.
 
 ```python
 # Create our camera (x, y, z, width, height)
 myCamera = z.Camera(0, 0, 3, 1280, 720)
-
-z.CameraSetTarget(myCamera, z.ThingGetPos(bird))
 ```
 
 Now for the draw loop, using the RasterThings() function
@@ -89,9 +87,9 @@ while not done:
     screen.fill("black")
     
     for tri in z.RasterThings(myList, myCamera):
-        # Flat shading based on both Y and Z normal, to simulate an angled light source 
+        # DrawTriangleS() will use the lighting angle given to "shade" the triangle with it's colour.
         normal = z.TriangleGetNormal(tri)
-        z.DrawTriangleF(tri, screen, max((normal[2] + normal[1]) / 2, 0), pygame)
+        z.DrawTriangleS(tri, screen, max((normal[2] + normal[1]) / 2, 0), pygame)
 
     # Update display
     pygame.display.flip()
