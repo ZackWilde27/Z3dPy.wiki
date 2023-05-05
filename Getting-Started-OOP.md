@@ -2,7 +2,7 @@
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Docs for function version can be found here</a>
 # Installation Guide
 
-First, copy the z3dpy.py file into your script's directory and import it with
+First, copy the z3dpyOOP.py file and the engine folder into your script's directory and import it with
 ```python
 import z3dpyOOP as z
 ```
