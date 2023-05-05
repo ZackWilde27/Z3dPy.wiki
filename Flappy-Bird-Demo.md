@@ -84,12 +84,13 @@ while not done:
             done = True
             
     clock.tick(30)
-    screen.fill("black")
+    # Filling with a sky colour
+    screen.fill("#88E5FF")
     
     for tri in z.RasterThings(myList, myCamera):
         # DrawTriangleS() will use the lighting angle given to "shade" the triangle with it's colour.
         normal = z.TriangleGetNormal(tri)
-        z.DrawTriangleS(tri, screen, max((normal[2] + normal[1]) / 2, 0), pygame)
+        z.DrawTriangleS(tri, screen, max((-normal[2] + -normal[1]) / 2, 0), pygame)
 
     # Update display
     pygame.display.flip()
@@ -106,7 +107,7 @@ if keys[pygame.K_e]:
 
 # Locking Camera to Bird kinda
 if z.CameraGetPos(myCamera)[1] > z.ThingGetPos(bird)[1]:
-    z.CameraSubPos(myCamera, [0, 0.25, 0])
+    z.CameraSubPos(myCamera, 0, 0.25, 0)
 else:
     z.CameraSetPosY(z.ThingGetPosY(bird))
 z.CameraSetPosX(myCamera, z.ThingGetPosX(bird))
@@ -119,8 +120,7 @@ if birdVelocity < 1:
 z.ThingSetRot(bird, 0, 0, birdVelocity * 50)
 
 # Moving Pipe Pairs
-z.ThingSubPos(myList[2], [0.2, 0, 0])
-z.ThingSubPos(myList[3], [0.2, 0, 0])
+z.ThingSubPos(myList[2], 0.2, 0, 0)
 if myList[2].pos.x <= -8:
     SpawnPipePair(rand.random() * 3 + 1)
     
@@ -140,7 +140,7 @@ while not done:
             done = True
             
     clock.tick(30)
-    screen.fill("black")
+    screen.fill("#88E5FF")
 
     # Input
     keys = pygame.key.get_pressed()
@@ -150,7 +150,7 @@ while not done:
 
     # Locking Camera to Bird kinda
     if z.CameraGetPos(myCamera)[1] > z.ThingGetPos(bird)[1]:
-        z.CameraSubPos(myCamera, [0, 0.25, 0])
+        z.CameraSubPos(myCamera, 0, 0.25, 0)
     else:
         z.CameraSetPosY(z.ThingGetPosY(bird))
     z.CameraSetPosX(myCamera, z.ThingGetPosX(bird))
@@ -163,8 +163,7 @@ while not done:
     z.ThingSetRot(bird, [0, 0, min(max(birdVelocity, -1), 1)])
 
     # Moving Pipe Pairs
-    z.ThingSubPos(myList[2], [0.2, 0, 0])
-    z.ThingSubPos(myList[3], [0.2, 0, 0])
+    z.ThingSubPos(myList[2], 0.2, 0, 0)
     if myList[2].pos.x <= -8:
         SpawnPipePair(rand.random() * 3 + 1)
     
@@ -175,12 +174,12 @@ while not done:
         z.ThingSetPosY(bird, z.ThingGetPosY(plane) - 1)
 
 
-        for tri in z3dpy.RasterThings(myList, myCamera):
+    for tri in z3dpy.RasterThings(myList, myCamera):
+        normal = z.TriangleGetNormal(tri)
+        z3dpy.DrawTriangleS(tri, screen, max((-normal[2] + -normal[1]) / 2, 0), pygame)
 
-            z3dpy.DrawTriangleS(tri, screen, max((tri.normal.z + tri.normal.y) / 2, 0), pygame)
-
-        # Update display
-        pygame.display.flip()
+    # Update display
+    pygame.display.flip()
 ```
 
 ![bird](https://user-images.githubusercontent.com/115175938/235061670-09c9c458-cecc-457f-8ff2-cdd33f3a8b11.gif)
