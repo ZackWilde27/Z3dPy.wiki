@@ -1,8 +1,6 @@
 # Z3dPy Wiki
 This is for the Function Version
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/OOP-Wiki">Object-Oriented Version</a>
-
 I'm new to writing documentation, so bear with me
 
 ## Documentation
@@ -29,6 +27,8 @@ I'm new to writing documentation, so bear with me
 ## Quirks
 
 * X and Y normals are flipped, so use VectorMul(normal, Vector(-1, -1, 1)) to get the corrected vector.
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/OOP-Wiki">Object-Oriented Version</a>
 
 
 
