@@ -7,6 +7,8 @@ I'm new to writing documentation, so bear with me
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object">Camera Object</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rasterization">Raster Stages</a>
 
 ### Reference
