@@ -1,4 +1,4 @@
-# Z3dPy v0.0.7 Wiki
+# Z3dPy v0.1.0 Wiki
 This is for the Function Version
 
 I'm new to writing documentation, so bear with me
