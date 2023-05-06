@@ -1,3 +1,4 @@
+## Z3dPy
 My Library comes with functions for drawing triangles to a pygame screen.
 
 ```python
@@ -6,20 +7,10 @@ z3dpy.DrawTriangleF(tri, screen, 0.6, pygame)
 
 
 # RGB, using the supplied colour
-
-# Function Version:
-z3dpy.DrawTriangleRGB(tri, screen, [255, 212, 104], pygame)
-
-# OOP Version:
 z3dpy.DrawTriangleRGB(tri, screen, z3dpy.Vector(255, 212, 104), pygame)
 
 
 # RGB, but converts 0-1 to 0-255
-
-# Function Version:
-z3dpy.DrawTriangleRGBF(tri, screen, [1, 0.7, 0.5], pygame)
-
-# OOP Version:
 z3dpy.DrawTriangleRGBF(tri, screen, z3dpy.Vector(1, 0.7, 0.5), pygame)
 
 
@@ -47,4 +38,17 @@ canvas.create_polygon([tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tr
 
 # OOP Version:
 canvas.create_polygon([tri.p1.x, tri.p1.y, tri.p2.x, tri.p2.y, tri.p3.x, tri.p3.y], fill='white')
+```
+
+## Graphics.py
+```python
+# Function version:
+points = [Point(t[0][0], t[0][1]), Point(t[1][0], t[1][1]), Point(t[2][0], t[2][1])]
+
+# OOP version:
+points = [Point(tri.p1.x, tri.p1.y), Point(tri.p2.x, tri.p2.y), Point(tri.p3.x, tri.p3.y)]
+
+triangle = Polygon(points)
+triangle.setFill('white')
+triangle.draw(win)
 ```
