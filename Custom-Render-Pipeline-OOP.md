@@ -73,7 +73,7 @@ for thing in myList:
         viewed = []
         for t in z3dpy.ViewTriangles(z3dpy.TranslateTriangles(z3dpy.TransformTriangles(mesh.tris, mesh.rot), mesh.pos)):
 
-            if z3dpy.VectorDoP(tri.normal, myCamera.forward) < 0.1:
+            if z3dpy.VectorDoP(tri.normal, myCamera.target) < 0.1:
 
                 for r in TriangleClipAgainstZ(t):
                     viewed.append(r)
