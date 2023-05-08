@@ -80,18 +80,18 @@ def CustomRenderPipeline(thingList, camera):
     projected.sort(key = zp.triSort)
     return projected
 ```
-The built-in raster functions do a dot product check, clips triangles, as well as depth sorting. The custom render pipeline version looks like this:
+The built-in raster functions do quite a lot of extra features that speed things up, like clipping, and making sure that triangles facing away from the camera are not rendered.
 
 ```python
 def CustomRenderPipeline(thingList, camera):
     zp.SetInternalCamera(camera)
     projected = []
     viewed = []
-    for t in thingList:
+    for th in thingList:
 
-        for m in t[0]:
+        for m in th[0]:
 
-            for c in = zp.ViewTriangles(zp.TranslateTriangles(zp.TransformTriangles(m[0], zp.GetMeshRot(m)), zp.GetMeshPos(m)))
+            for t in = zp.ViewTriangles(zp.TranslateTriangles(zp.TransformTriangles(m[0], zp.GetMeshRot(m)), zp.GetMeshPos(m)))
                 # Code that runs for each viewed triangle
 
                 if zp.VectorDoP(zp.GetNormal(c), zp.Vector(0, 0, 1) < 0.1):
