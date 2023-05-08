@@ -86,10 +86,10 @@ The built-in raster functions do a dot product check, clips triangles, as well a
 def CustomRenderPipeline(thingList, camera):
     zp.SetInternalCamera(camera)
     projected = []
+    viewed = []
     for t in thingList:
 
         for m in t[0]:
-            viewed = []
 
             for c in = zp.ViewTriangles(zp.TranslateTriangles(zp.TransformTriangles(m[0], zp.GetMeshRot(m)), zp.GetMeshPos(m)))
                 # Code that runs for each viewed triangle
