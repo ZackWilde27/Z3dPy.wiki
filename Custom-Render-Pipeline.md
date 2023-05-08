@@ -80,7 +80,7 @@ def CustomRenderPipeline(thingList, camera):
     projected.sort(key = zp.triSort)
     return projected
 ```
-The built-in raster functions do a dot product check, clips triangles, as well as sorting automatically. The custom render pipeline version looks like this:
+The built-in raster functions do a dot product check, clips triangles, as well as depth sorting. The custom render pipeline version looks like this:
 
 ```python
 def CustomRenderPipeline(thingList, camera):
