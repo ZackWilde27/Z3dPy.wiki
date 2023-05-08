@@ -95,16 +95,14 @@ def CustomRenderPipeline(thingList, camera):
                 # Code that runs for each viewed triangle
 
                 if zp.VectorDoP(zp.GetNormal(c), zp.Vector(0, 0, 1) < 0.1):
-                    for r in zp.TriangleClipAgainstPlane([0, 0, zp.CameraGetNCl(camera)], [0, 0, 1], c):
+                    for r in zp.TriangleClipAgainstZ(c):
                         viewed.append(r)
-        
-            for i in zp.ProjectTriangles(viewed):
-                for s in zp.TriangleClipAgainstPlane([0, 0, 0], [0, 1, 0], i):
-                    for p in zp.TriangleClipAgainstPlane([0, zp.CameraGetScW(camera) - 1, 0], [0, -1, 0], s):
-                        for y in zp.TriangleClipAgainstPlane([0, 0, 0], [1, 0, 0], p):
-                            for tri in zp.TriangleClipAgainstPlane([zp.CameraGetScH - 1, 0, 0], [-1, 0, 0], y)
-                                projected.append(tri)
 
-    projected.sort(key = zp.triSort)
+    viewed.sort(reverse=True, key=zp.triSort)
+        
+    for i in zp.ProjectTriangles(viewed):
+        for s in zp.TriangleClipAgainstScreenEdges(i):
+            projected.append(s)
+
     return projected
 ```
