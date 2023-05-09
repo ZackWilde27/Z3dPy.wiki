@@ -83,15 +83,9 @@ Since meshes have their own pos and rot, think of it like a global and relative 
 <br>
 [3] is object id
 <br>
-[4] is hitbox mesh
+[4] is the hitbox "object"
 <br>
-[5] is hitbox radius
-<br>
-[6] is hitbox height
-<br>
-[7] is collision id
-<br>
-[8] is collision type
+[5] is the physics "object"
 
 ```python
 # Thing(meshList, x, y, z)
@@ -104,6 +98,54 @@ print(myThing[1][1])
 ```
 
 <br>
+
+## z3dpy.Hitbox(type, id, radius, height)
+Hitbox object given to Things for collision.
+
+<br>
+
+[0] is the type
+<br>
+[1] is the id
+<br>
+[2] is the radius
+<br>
+[3] is the height
+<br>
+[4] is the hitbox mesh for drawing
+
+```python
+myCharacter[4] = z3dpy.Hitbox(2, 0, 1, 1)
+
+print(myCharacter[4][0])
+```
+
+<br>
+
+## z3dpy.PhysicsBody()
+Physics body given to Things for simulating physics.
+
+<br>
+
+[0] is the velocity
+<br>
+[1] is the acceleration
+<br>
+[2] is the mass
+<br>
+[3] is the friction
+<br>
+[4] is the bounciness (unused right now)
+<br>
+[5] is drag
+
+```python
+myCharacter[6] = z3dpy.PhysicsBody()
+
+while True:
+    # HandlePhysics(thingList, floorHeight)
+    z3dpy.HandlePhysics([myCharacter], 2)
+```
 
 ## z3dpy.Camera(x, y, z, width, height)
 Camera object for rendering triangles.
