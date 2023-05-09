@@ -15,15 +15,17 @@ def CustomRenderPipeline(meshList, camera):
         for r in translated:
             # Code that runs for each translated triangle
 
-        viewed = zp.ViewTriangles(translated)
-        for i in viewed:
+        for i in zp.ViewTriangles(translated):
             # Code that runs for each viewed triangle
-        
-        projected = zp.ProjectTriangles(viewed)
+
+            viewed.append(i)
+
+    viewed.sort(reverse = True, key = zp.triSort)    
+    projected = zp.ProjectTriangles(viewed)
         for s in projected:
             # Code that runs for each projected triangle
 
-    projected.sort(key = zp.triSort)
+    
     return projected
 ```
 
@@ -42,5 +44,3 @@ Projected takes the View triangles, and flattens them to produce a 2D version.
 <br>
 
 Some tasks are best suited for specific stages of the pipeline. For example, depth calculations should be done after View, and before Project so we can simply test the Z value.
-
-You may have noticed already that the projected triangles are being sorted by their depth, which doesn't make any sense, but I've already tried sorting by the view triangles and there's something else I gotta fix first.
