@@ -1,3 +1,10 @@
+Table of Contents:
+- Object Functions
+- Vector Functions
+- Triangle Functions
+- Matrix Functions
+- Mesh Functions
+
 <br>
 
 # Object Functions
@@ -584,7 +591,7 @@ The above functions do pretty much everything in one function. Does all the matr
 <br>
 
 ## SetInternalCamera(camera) -> void
-sets the internal camera, and computes a bunch of constants needed for rendering. Do this before everything else
+computes the view matrix for the ViewTriangles stage of rendering. This should be done once at the beginning of each frame for speed
 
 <br>
 
@@ -603,7 +610,7 @@ returns the list of viewed triangles, given a list of triangles, and camera obje
 
 <br>
 
-## ProjectTriangles(triangleList) -> triangle list
+## ProjectTriangles(triangleList, camera) -> triangle list
 returns the list of projected triangles, given a list of triangles, and camera object.
 
 <br>
@@ -633,6 +640,11 @@ returns the first vector multiplied by the second
 
 ## VectorMulF(vector, float) -> vector
 returns the vector multiplied by the float
+
+<br>
+
+## VectorDiv(vector, vector) -> vector
+returns the first vector divided by the second
 
 <br>
 
@@ -671,6 +683,11 @@ returns true if the vectors are equal
 
 <br>
 
+## VectorNegate(vector) -> vector
+returns the negated vector
+
+<br>
+
 ## DistanceBetweenVectors(vector1, vector2) -> float
 returns the distance between the two vectors
 
@@ -693,11 +710,6 @@ returns the closest point on the plane to the startPoint
 
 ## VectorGetLength(vector) -> float
 returns the length of a vector
-
-<br>
-
-## VectorToList(vector) -> vector list
-returns the vector as a list
 
 <br>
 
@@ -733,12 +745,27 @@ You probably get the point
 <br>
 
 ## GetNormal(triangle) -> vector
-returns the normal vector of a given triangle
+Calculates the normal of a triangle. (TriangleGetNormal() will return the currently stored normal)
 
 <br>
 
 ## TriangleAverage(triangle) -> vector
 returns the center point of the triangle
+
+<br>
+
+## TriangleClipAgainstPlane(planePosition, planeNormal, tri)
+returns a list of triangles, either containing the original triangle if it's in front of the plane, split up triangles that clip the plane, or no triangles if it's behind the plane.
+
+<br>
+
+## TriangleClipAgainstZ(tri, camera)
+does a TriangleClipAgainstPlane(), for the camera's near clip plane
+
+<br>
+
+## TriangleClipAgainstScreenEdges(tri, camera)
+does a TriangleClipAgainstPlane(), for all 4 edges of the screen.
 
 <br>
 
@@ -752,7 +779,7 @@ My version of a matrix is just a list of lists, so to set or retrive a value it'
 <br>
 
 ## GetTranslationMatrix(x, y, z) -> matrix
-returns a translation matrix given a camera x, y, and z
+returns a translation matrix given a camera x, y, and z. Not used
 
 <br>
 
@@ -761,13 +788,23 @@ multiplies the vector by the matrix and returns the vector4
 
 <br>
 
+## MatrixMatrixMul(matrix1, matrix2) -> matrix
+returns the multiplied matrixes
+
+<br>
+
 ## TriMatrixMul(triangle, matrix) -> triangle
 Shortcut for multiplying a matrix by each point of a triangle
 
 <br>
 
-## PointAtMatrix(position, target, up) -> matrix
-returns a rotation matrix given a start position, target direction, and up direction
+## PointAtMatrix(camera) -> matrix
+I realize the problem, I'm working on it
+
+<br>
+
+## LookAtMatrix(camera) -> matrix
+returns a look at matrix given a camera. used during the ViewTriangles() stage of rastering
 
 <br>
 
@@ -784,10 +821,27 @@ returns an Y rotation matrix given an angle value in degrees
 ## MatrixMakeRotZ(angle) -> matrix
 returns an Z rotation matrix given an angle value in degrees
 
+## MatrixMakeProjection(camera) -> matrix
+returns the projection matrix, given a camera. Not used
 
 <br>
 
 # Mesh Functions
+<br>
+
+## MeshRotateX(mesh, deg) -> void
+rotates all the meshes triangles in the x axis
+
+<br>
+
+## MeshRotateY(mesh, deg) -> void
+rotates all the meshes triangles in the y axis
+
+<br>
+
+## MeshRotateZ(mesh, deg) -> void
+rotates all the meshes triangles in the z axis
+
 <br>
 
 ## LoadMesh(filename, x, y, z) -> mesh
