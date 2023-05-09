@@ -4,10 +4,12 @@ Table of Contents:
     - Meshes
     - Things
     - Cameras
+- Raster Functions
 - Vector Functions
 - Triangle Functions
 - Matrix Functions
 - Mesh Functions
+- Custom Pipeline Functions
 
 <br>
 
@@ -588,41 +590,6 @@ Drawing functions can be found <a href="https://github.com/ZackWilde27/Z3dPy/wik
 
 <br>
 
-# Custom Render Pipeline Functions
-
-The above functions do pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
-
-<br>
-
-## SetInternalCamera(camera) -> void
-computes the view matrix for the ViewTriangles stage of rendering. This should be done once at the beginning of each frame for speed
-
-<br>
-
-## TransformTriangles(triangleList, rotation) -> triangle list
-returns a list of rotated triangles. given a list of triangles, the new rotation, and camera object.
-
-<br>
-
-## TranslateTriangles(triangleList, position) -> triangle list
-returns a list of translated triangles, given a list of triangles, the new position, and camera object.
-
-<br>
-
-## ViewTriangles(triangleList) -> triangle list
-returns the list of viewed triangles, given a list of triangles, and camera object.
-
-<br>
-
-## ProjectTriangles(triangleList, camera) -> triangle list
-returns the list of projected triangles, given a list of triangles, and camera object.
-
-<br>
-
-**These functions should be done in order, so first Transform, then Translate, then View, then Project.**
-
-<br>
-
 # Vector Functions
 
 <br>
@@ -860,3 +827,40 @@ returns a mesh, using the filename, with custom scale
 
 ## NewCube(scale, x, y, z) -> mesh
 returns a basic cube mesh, used for debugging
+
+<br>
+
+# Custom Render Pipeline Functions
+
+The above functions do pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
+
+<br>
+
+## SetInternalCamera(camera) -> void
+computes the view matrix for the ViewTriangles stage of rendering. This should be done once at the beginning of each frame for speed
+
+<br>
+
+## TransformTriangles(triangleList, rotation) -> triangle list
+returns a list of rotated triangles. given a list of triangles, the new rotation, and camera object.
+
+<br>
+
+## TranslateTriangles(triangleList, position) -> triangle list
+returns a list of translated triangles, given a list of triangles, the new position, and camera object.
+
+<br>
+
+## ViewTriangles(triangleList) -> triangle list
+returns the list of viewed triangles, given a list of triangles, and camera object.
+
+<br>
+
+## ProjectTriangles(triangleList, camera) -> triangle list
+returns the list of projected triangles, given a list of triangles, and camera object.
+
+<br>
+
+**These functions should be done in order, so first Transform, then Translate, then View, then Project.**
+
+<br>
