@@ -1,21 +1,41 @@
 ## Z3dPy
-My Library comes with functions for drawing triangles to a pygame screen.
+My Library comes with functions for drawing triangles to a pygame or tkinter screen.
 
 ```python
+# Pygame
+
 # Greyscale, using the same float for each colour channel
-z3dpy.DrawTriangleF(tri, screen, 0.6, pygame)
+z3dpy.PgDrawTriangleF(tri, 0.6, screen, pygame)
 
 
 # RGB, using the supplied colour
-z3dpy.DrawTriangleRGB(tri, screen, z3dpy.Vector(255, 212, 104), pygame)
+z3dpy.PgDrawTriangleRGB(tri, z3dpy.Vector(255, 212, 104), screen, pygame)
 
 
 # RGB, but converts 0-1 to 0-255
-z3dpy.DrawTriangleRGBF(tri, screen, z3dpy.Vector(1, 0.7, 0.5), pygame)
+z3dpy.PgDrawTriangleRGBF(tri, z3dpy.Vector(1, 0.7, 0.5), screen, pygame)
+
+
+# Outline, using the specified colour (converts 0-1 to 0-255)
+z3dpy.PgDrawTriangleOutl(tri, z3dpy.Vector(1, 0, 0), screen, pygame)
 
 
 # Shading, multiplies the triangle's colour with a float
-z3dpy.DrawTriangleS(tri, screen, 0.8, pygame)
+z3dpy.PgDrawTriangleS(tri, 0.8, screen, pygame)
+
+
+# Tkinter
+
+# Greyscale, using the same float for each colour channel
+z3dpy.TkDrawTriangleF(tri, 0.8, canvas)
+
+
+# RGB, using the specified fill colour
+z3dpy.TkDrawTriangleFill(tri, "blue", canvas)
+
+
+# Outline, using the specified fill colour
+z3dpy.TkDrawTriangleOutl(tri, "red", canvas)
 ```
 
 But, you may need to draw them manually, in which case:
