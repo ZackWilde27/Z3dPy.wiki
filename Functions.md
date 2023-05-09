@@ -5,6 +5,10 @@ These functions are for setting and accessing variables inside "objects"
 
 <br>
 
+## Triangles
+
+<br>
+
 ## TriangleGetNormal(tri) -> vector
 returns the current normal of the triangle. GetNormal() will calculate a new normal, which after viewing/projecting may not be accurate.
 
@@ -42,6 +46,10 @@ returns the id of the triangle
 
 ## TriangleSetId(tri, id) -> void
 sets the id of a triangle (set automatically during rasterization)
+
+<br>
+
+## Meshes
 
 <br>
 
@@ -114,6 +122,8 @@ sets the id of the mesh
 returns the id of the mesh
 
 <br>
+
+## Things
 
 <br>
 
@@ -224,8 +234,6 @@ sets the id of a thing
 
 ## ThingGetId(thing) -> int
 returns the id of a thing
-
-<br>
 
 <br>
 
@@ -361,6 +369,190 @@ sets the bounciness of a thing
 
 ## ThingGetBounciness(thing) -> float
 returns the bounciness of a thing
+
+<br>
+
+## Cameras
+
+<br>
+
+## CameraSetPos(cam, vector) -> void
+sets the position of a camera
+
+<br>
+
+## CameraSetPosX(cam, x) -> void
+sets the x position of a camera
+
+<br>
+
+## CameraSetPosY(cam, y) -> void
+sets the y position of a camera
+
+<br>
+
+## CameraSetPosZ(cam, z) -> void
+sets the z position of a camera
+
+<br>
+
+## CameraAddPos(cam, vector) -> void
+adds the vector to the camera's position
+
+<br>
+
+## CameraSubPos(cam, vector) -> void
+subtracts position from the camera
+
+<br>
+
+## CameraMulPos(cam, vector) -> void
+multiplies the camera's position by a vector
+
+<br>
+
+## CameraDivPos(cam, vector) -> void
+divides the camera's position by a vector
+
+<br>
+
+## CameraDivPosF(cam, f) -> void
+divides the camera's position by a float
+
+<br>
+
+## CameraGetPos(cam) -> vector
+returns the position of a camera
+
+<br>
+
+## CameraGetPitch(cam) -> float
+returns the pitch of a camera
+
+<br>
+
+## CameraGetRoll(cam) -> float
+returns the roll of a camera
+
+<br>
+
+## CameraGetYaw(cam) -> float
+returns the yaw of a camera
+
+<br>
+
+## CameraSetPitch(cam, deg) -> void
+sets the pitch of a camera
+
+<br>
+
+## CameraSetRoll(cam, deg) -> void
+sets the roll of a camera
+
+<br>
+
+## CameraSetYaw(cam, deg) -> void
+sets the yaw of a camera
+
+<br>
+
+## CameraSetRot(cam, vector) -> void
+sets the rotation of a camera
+
+<br>
+
+## CameraAddRot(cam, vector) -> void
+adds rotation to a camera
+
+<br>
+
+## CameraSubRot(cam, vector) -> void
+subtracts rotation from a camera
+
+<br>
+
+## CameraMulRot(cam, vector) -> void
+multiplies the rotation of a camera by a vector
+
+<br>
+
+## CameraDivRot(cam, vector) -> void
+divides the rotation of a camera by a vector
+
+<br>
+
+## CameraDivRotF(cam, f) -> void
+divides the rotation of a camera by a float
+
+<br>
+
+## CameraGetRot(cam) -> vector
+returns the rotation of a camera
+
+<br>
+
+## CameraSetFOV(cam, fov) -> void
+sets the FOV of a camera, as well as some other constants for rendering.
+
+<br>
+
+## CameraGetFOV(cam) -> float
+returns the FOV of a camera
+
+<br>
+
+## CameraGetScH(cam) -> int
+returns the screen height of the camera
+
+<br>
+
+## CameraGetScW(cam) -> int
+returns the screen width of the camera
+
+<br>
+
+## CameraSetNCl(cam, f) -> void
+sets the near clip of a camera
+
+<br>
+
+## CameraGetNCl(cam) -> float
+returns the near clip of a camera
+
+<br>
+
+## CameraSetFCl(cam, f) -> void
+sets the far clip of a camera
+
+<br>
+
+## CameraGetFCl(cam) -> float
+returns the far clip of a camera
+
+<br>
+
+## CameraSetTargetLocation(cam, vector) -> void
+sets the location a camera will look at
+
+<br>
+
+## CameraSetTargetVector(cam, vector) -> void
+sets the direction a camera will look
+
+<br>
+
+## CameraGetTargetLocation(cam) -> vector
+returns the location a camera is looking at.
+
+<br>
+
+## CameraGetTargetVector(cam) -> vector
+returns the direction a camera is looking
+
+<br>
+
+## CameraGetRightVector(cam) -> vector
+returns the direction to the right of the camera.
 
 <br>
 
