@@ -10,27 +10,27 @@ For the most flexibility, the camera direction is determined by it's Target and 
 
 By default, the Up Vector is up along the y axis, and the target is forward along the Z axis.
 
-If you want a first person camera, the target should be set to the look direction + camera position
+If you want a first person camera, use the SetTargetVector function
 
-If you want a third person camera, the target should be set to your character's location
+If you want a third person camera, use the SetTargetLocation function
 
 ```python
 # Third person camera
 
 # Function Version:
-z3dpy.CameraSetTarget(myCamera, z3dpy.ThingGetPos(myCharacter))
+z3dpy.CameraSetTargetLocation(myCamera, z3dpy.ThingGetPos(myCharacter))
 
 # OOP Version:
-myCamera.target = myCharacter.pos
+myCamera.SetTargetLocation(myCharacter.pos)
 
 
 # First person camera
 
 # Function Version:
-z3dpy.CameraSetTarget(myCamera, z3dpy.VectorAdd(z3dpy.CameraGetPos(myCamera), [0, 0, 1]))
+z3dpy.CameraSetTargetVector(myCamera, z3dpy.VectorAdd(z3dpy.CameraGetPos(myCamera), [0, 0, 1]))
 
 # OOP Version:
-myCamera.target = z3dpy.VectorAdd(myCamera.pos, z3dpy.Vector(0, 0, 1))
+myCamera.SetTargetVector(z3dpy.VectorAdd(myCamera.pos, z3dpy.Vector(0, 0, 1)))
 ```
 
 By default, FOV is 90, the near clip is 0.1, and the farClip is 1500, but these can all be changed:
