@@ -1,5 +1,9 @@
 Table of Contents:
 - Object Functions
+    - Triangles
+    - Meshes
+    - Things
+    - Cameras
 - Vector Functions
 - Triangle Functions
 - Matrix Functions
