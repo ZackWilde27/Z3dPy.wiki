@@ -10,8 +10,18 @@ returns the current normal of the triangle. GetNormal() will calculate a new nor
 
 <br>
 
+## TriangleSetNormal(tri, vector) -> void
+sets the normal of the triangle (set automatically during rasterization)
+
+<br>
+
 ## TriangleGetColour(tri) -> vector
 returns the colour of the triangle.
+
+<br>
+
+## TriangleSetColour(tri, vector) -> void
+sets the colour of the triangle (set automatically during rasterization)
 
 <br>
 
@@ -20,8 +30,18 @@ returns the world position of the triangle
 
 <br>
 
+## TriangleSetWPos(tri, vector) -> void
+sets the world position of a triangle (set automatically during rasterization)
+
+<br>
+
 ## TriangleGetId(tri) -> int
 returns the id of the triangle
+
+<br>
+
+## TriangleSetId(tri, id) -> void
+sets the id of a triangle (set automatically during rasterization)
 
 <br>
 
@@ -35,13 +55,8 @@ returns the mesh's list of triangles
 
 <br>
 
-## MeshSetPos(mesh, x, y, z) -> void
+## MeshSetPos(mesh, vector) -> void
 Sets the position of the given mesh
-
-<br>
-
-## MeshSetPosV(mesh, vector) -> void
-Sets the position of the given mesh, using a vector
 
 <br>
 
@@ -50,27 +65,27 @@ returns the position of the given mesh
 
 <br>
 
-## MeshSetRot(mesh, x, y, z) -> void
+## MeshSetRot(mesh, vector) -> void
 Sets the rotation of the mesh
 
 <br>
 
-## MeshAddRot(mesh, x, y, z) -> void
+## MeshAddRot(mesh, vector) -> void
 Adds rotation to the mesh by the x, y, and z separately
 
 <br>
 
-## MeshSubRot(mesh, x, y, z) -> void
+## MeshSubRot(mesh, vector) -> void
 Subtracts the rotation of the mesh by the x, y, and z separately
 
 <br>
 
-## MeshMulRot(mesh, x, y, z) -> void
+## MeshMulRot(mesh, vector) -> void
 Multiplies the rotation of the mesh by the x, y, and z separately
 
 <br>
 
-## MeshDivRot(mesh, x, y, z) -> void
+## MeshDivRot(mesh, vector) -> void
 Divides mesh rotation by the x, y and z separately
 
 <br>
@@ -80,7 +95,7 @@ returns the rotation of the mesh
 
 <br>
 
-## MeshSetColour(mesh, r, g, b) -> void
+## MeshSetColour(mesh, vector) -> void
 sets the colour of the mesh
 
 <br>
@@ -100,13 +115,25 @@ returns the id of the mesh
 
 <br>
 
-## ThingSetPos(thing, x, y, z) -> void
+<br>
+
+## ThingSetPos(thing, vector) -> void
 sets the position of a thing
 
 <br>
 
-## ThingSetPosV(thing, vector) -> void
-sets the position of a thing, using a vector
+## ThingSetPosX(thing, x) -> void
+sets the x position of a thing
+
+<br>
+
+## ThingSetPosY(thing, y) -> void
+sets the y position of a thing
+
+<br>
+
+## ThingSetPosZ(thing, z) -> void
+sets the z position of a thing
 
 <br>
 
@@ -115,13 +142,43 @@ returns the position of the mesh
 
 <br>
 
-## ThingSetRot(thing, x, y, z) -> void
+## ThingGetPosX(thing) -> float
+returns the x position of a thing
+
+<br>
+
+## ThingGetPosY(thing) -> float
+returns the y position of a thing
+
+<br>
+
+## ThingGetPosZ(thing) -> float
+returns the z position of a thing
+
+<br>
+
+## ThingSetRot(thing, vector) -> void
 sets the rotation of a thing
 
 <br>
 
-## ThingSetRotV(thing, vector) -> void
-sets the rotation of a thing, using a vector
+## ThingAddRot(thing, vector) -> void
+adds rotation to a thing
+
+<br>
+
+## ThingSubRot(thing, vector) -> void
+subtracts rotation from a thing
+
+<br>
+
+## ThingMulRot(thing, vector) -> void
+multiplies a thing's rotation by a vector
+
+<br>
+
+## ThingDivRot(thing, vector) -> void
+divides a thing's rotation by a vector
 
 <br>
 
@@ -167,6 +224,143 @@ sets the id of a thing
 
 ## ThingGetId(thing) -> int
 returns the id of a thing
+
+<br>
+
+<br>
+
+## ThingSetCollision(thing, type, id, radius, height)
+Changes the collision data of a thing and replaces the hitbox mesh.
+
+<br>
+
+## ThingGetHitboxMesh(thing) -> mesh
+returns the hitbox mesh of a thing
+
+<br>
+
+## ThingGetHitboxHeight(thing) -> float
+returns the height of a thing's hitbox
+
+<br>
+
+## ThingGetHitboxRadius(thing) -> float
+returns the hitbox radius of a thing
+
+<br>
+
+## ThingGetHitboxId(thing) -> int
+returns the collision id of a thing
+
+<br>
+
+## ThingGetHitboxType(thing) -> int
+returns the type of hitbox (0 = sphere, 1 = cylinder, 2 = cube)
+
+<br>
+
+## ThingSetMovable(thing, isMovable) -> void
+sets the movability of a thing
+
+<br>
+
+## ThingGetMovable(thing) -> bool
+returns wether or not a thing is movable
+
+<br>
+
+## ThingGetPhysics(thing) -> PhysicsBody
+returns the physics body of a thing
+
+<br>
+
+## ThingGetVelocity(thing, vector) -> void
+sets the velocity of a thing
+
+<br>
+
+## ThingSetVelocityX(thing, x) -> void
+sets the x velocity of a thing
+
+<br>
+
+## ThingSetVelocityY(thing, y) -> void
+sets the y velocity of a thing
+
+<br>
+
+## ThingSetVelocityZ(thing, z) -> void
+sets the z velocity of a thing
+
+<br>
+
+## ThingGetVelocity(thing) -> vector
+returns the velocity of a thing
+
+<br>
+
+## ThingGetVelocityX(thing) -> float
+returns the x velocity of a thing
+
+<br>
+
+## ThingGetVelocityY(thing) -> float
+returns the y velocity of a thing
+
+<br>
+
+## ThingGetVelocityZ(thing) -> float
+returns the z velocity of a thing
+
+<br>
+
+## ThingAddVelocity(thing, vector) -> void
+adds velocity to a thing
+
+<br>
+
+## ThingSubVelocity(thing, vector) -> void
+subtracts velocity from a thing
+
+<br>
+
+## ThingSetAcceleration(thing, vector) -> void
+sets the acceleration of a thing
+
+<br>
+
+## ThingGetAcceleration(thing) -> vector
+returns the acceleration of a thing
+
+<br>
+
+## ThingSetMass(thing, mass) -> void
+sets the mass of a thing
+
+<br>
+
+## ThingGetMass(thing) -> float
+returns the mass of a thing
+
+<br>
+
+## ThingSetFriction(thing, frc) -> void
+sets the friction of a thing
+
+<br>
+
+## ThingGetFriction(thing) -> float
+returns the friction of a thing
+
+<br>
+
+## ThingSetBounciness(thing, bnc) -> void
+sets the bounciness of a thing
+
+<br>
+
+## ThingGetBounciness(thing) -> float
+returns the bounciness of a thing
 
 <br>
 
