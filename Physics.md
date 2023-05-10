@@ -1,0 +1,96 @@
+The Z3dPy physics engine is quite basic, but is good enough for most applications.
+
+Say we have a Thing object for our character, and a basic draw loop:
+```python
+myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
+
+while True:
+    for tri in RasterThings([myCharacter], myCamera):
+        z3dpy.PgDrawTriangleF(tri, -zp.TriangleGetNormal(tri)[2], screen, pygame)
+
+    pygame.display.flip()
+```
+
+To enable physics, we need to add a physics body to our character, then add the HandlePhysics() function to our loop.
+
+```python
+myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
+
+myCharacter[6] = z3dpy.PhysicsBody()
+
+while True:
+
+    # HandlePhysics(thingList, floorHeight)
+    z3dpy.HandlePhysics([myCharacter], 2)
+
+    for tri in RasterThings([myCharacter], myCamera):
+        z3dpy.PgDrawTriangleF(tri, -zp.TriangleGetNormal(tri)[2], screen, pygame)
+
+    pygame.display.flip()
+```
+
+The HandlePhysics() function needs a list of things to handle, and a floor height, which things will not fall past.
+
+Now we can add a jump button for our character.
+
+```python
+while True:
+
+    keys = pygame.key.get_pressed()
+
+    if keys[pygame.K_e]:
+        zp.ThingSetVelocityY(myCharacter, -12)
+
+    # HandlePhysics(thingList, floorHeight)
+    z3dpy.HandlePhysics([myCharacter], 2)
+```
+
+If you want to change the gravity direction or strength, it can be accessed with the z3dpy.gravityDir variable
+```python
+z3dpy.gravityDir = [0, 9.8, 0]
+```
+
+Physics Functions:
+<br>
+ - ThingSetVelocity()
+
+<br>
+
+ - ThingSetVelocityX()
+ - ThingSetVelocityY()
+ - ThingSetVelocityZ()
+
+<br>
+
+ - ThingGetVelocity()
+
+<br>
+
+ - ThingGetVelocityX()
+ - ThingGetVelocityY()
+ - ThingGetVelocityZ()
+
+<br>
+
+ - ThingAddVelocity()
+ - ThingSubVelocity()
+
+<br>
+
+ - ThingSetAcceleration()
+ - ThingGetAcceleration()
+
+<br>
+
+ - ThingSetMass()
+ - ThingGetMass()
+
+<br>
+
+ - ThingSetFriction()
+ - ThingGetFriction()
+
+<br>
+
+ - ThingSetBounciness()
+ - ThingGetBounciness()
