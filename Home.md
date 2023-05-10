@@ -1,8 +1,6 @@
 # Z3dPy v0.1.4 Wiki
 This is for the Function Version
 
-Wiki is still being updated.
-
 I'm new to writing documentation, so bear with me
 
 ## Documentation
