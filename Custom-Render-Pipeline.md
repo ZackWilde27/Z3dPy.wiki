@@ -25,11 +25,11 @@ def CustomRenderPipeline(thingList, camera):
         for m in t[0]:
             # Code that runs for each mesh
 
-            transformed = zp.TransformTriangles(m[0], zp.GetMeshRot(m))
+            transformed = zp.TransformTriangles(m[0], zp.MeshGetRot(m))
             for t in transformed:
                 # Code that runs for each transformed triangle
 
-            translated = zp.TranslateTriangles(transformed, zp.GetMeshPos(m))
+            translated = zp.TranslateTriangles(transformed, zp.MeshGetPos(m))
             for r in translated:
                 # Code that runs for each translated triangle
 
@@ -59,7 +59,7 @@ def CustomRenderPipeline(thingList, camera):
 
         for m in th[0]:
 
-            for t in = zp.ViewTriangles(zp.TranslateTriangles(zp.TransformTriangles(m[0], zp.GetMeshRot(m)), zp.GetMeshPos(m)))
+            for t in = zp.ViewTriangles(zp.TranslateTriangles(zp.TransformTriangles(m[0], zp.MeshGetRot(m)), zp.MeshGetPos(m)))
                 # Code that runs for each viewed triangle
 
                 if zp.VectorDoP(zp.GetNormal(c), zp.Vector(0, 0, 1) < 0.1):
