@@ -13,6 +13,8 @@ I'm new to writing documentation, so bear with me
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rasterization">Raster Stages</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">Physics Engine</a>
+
 ### Reference
 
 <a href="https://github.com/ZackWilde27/pythonRasterizer/wiki/Classes">Classes</a>
