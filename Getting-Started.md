@@ -39,10 +39,10 @@ Drawing to the screen is as simple as RasterMeshList() followed by one of the Dr
 for tri in zp.RasterMeshList([myMesh], myCamera):
 
     # Y and Z of triangle normals are flipped
-    zp.PygDrawTriangleRGBF(tri, zp.VectorMul(zp.TriangleGetNormal(tri) [1, -1, -1]), screen, pygame)
+    zp.PgDrawTriangleRGBF(tri, zp.VectorMul(zp.TriangleGetNormal(tri) [1, -1, -1]), screen, pygame)
 
     # Flat shading instead
-    #zp.PygDrawTriangleF(tri, -zp.TriangleGetNormal(tri)[2], screen, pygame)
+    #zp.PgDrawTriangleF(tri, -zp.TriangleGetNormal(tri)[2], screen, pygame)
 
 # Update display afterwards
 pygame.display.flip()
@@ -64,7 +64,7 @@ while not done:
     
     for tri in zp.RasterMeshList([myMesh], myCamera):
 
-        zp.PygDrawTriangleRGBF(tri, zp.VectorMul(zp.TriangleGetNormal(tri) [1, -1, -1]), screen, pygame)
+        zp.PgDrawTriangleRGBF(tri, zp.VectorMul(zp.TriangleGetNormal(tri) [1, -1, -1]), screen, pygame)
 
     pygame.display.flip()
     
@@ -103,7 +103,7 @@ while not done:
     
     for tri in zp.RasterMeshList([myMesh], myCamera):
 
-        zp.PygDrawTriangleRGBF(tri, zp.VectorMul(zp.TriangleGetNormal(tri) [1, -1, -1]), screen, pygame)
+        zp.PgDrawTriangleRGBF(tri, zp.VectorMul(zp.TriangleGetNormal(tri) [1, -1, -1]), screen, pygame)
 
     pygame.display.flip()
     
