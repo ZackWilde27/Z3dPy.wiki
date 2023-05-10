@@ -38,6 +38,14 @@ z3dpy.TkDrawTriangleFill(tri, "blue", canvas)
 z3dpy.TkDrawTriangleOutl(tri, "red", canvas)
 ```
 
+I've also got my own line-by-line drawing routine for a pygame screen, although it's a bit glitchy:
+
+```python
+white = (255, 255, 255)
+
+z3dpy.FillTriangle(tri, screen, white, pygame)
+```
+
 But, you may need to draw them manually, in which case:
 
 ## PyGame
@@ -72,3 +80,4 @@ triangle = Polygon(points)
 triangle.setFill('white')
 triangle.draw(win)
 ```
+
