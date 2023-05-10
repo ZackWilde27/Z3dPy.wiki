@@ -11,6 +11,7 @@ This example will borrow from Getting Started, so here's the code so far:
 import z3dpy as zp
 import pygame
 
+# Just some PyGame stuff
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
@@ -18,31 +19,27 @@ clock = pygame.time.Clock()
 # Create our camera (x, y, z, width, height)
 myCamera = zp.Camera(0, 0, 0, 1280, 720)
 
-myList = []
-
-# Use the LoadMesh function to load an OBJ file
-myList.append(zp.Thing([zp.LoadMesh("engine/mesh/susanne.obj", 0, 0, 0)], 0, 0, 2)
+# Use the LoadMesh function to load an OBJ file (filename, x, y, z)
+myMesh = zp.LoadMesh("engine/mesh/susanne.obj", 0, 0, 2)
 
 # Raster Loop
 done = False
 
 while not done:
-    # PyGame Stuff
+    # more PyGame Stuff
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            done = True
-            
+            done = True    
     clock.tick(30)
     screen.fill("black")
     
-    for tri in zp.RasterThings(myList, myCamera):
+    for tri in zp.RasterMeshList([myMesh], myCamera):
 
-        normal = zp.TriangleGetNormal(tri)
-        
-        # Draw the triangle to the screen, placing the light source between -Y and -Z
-        zp.DrawTriangleS(tri, screen, (-normal[2] + -normal[1]) / 2, pygame)
+        zp.PgDrawTriangleRGBF(tri, zp.VectorMul(zp.TriangleGetNormal(tri) [1, -1, -1]), screen, pygame)
 
     pygame.display.flip()
+    
+    zp.MeshAddRot(myMesh, [1, 4, 3])
 ```
 <br>
 
@@ -67,17 +64,16 @@ def CustomRenderPipeline(thingList, camera):
             for r in translated:
                 # Code that runs for each translated triangle
 
-            viewed = zp.ViewTriangles(translated)
-            for i in viewed:
+            for i in zp.ViewTriangles(translated):
                 # Code that runs for each viewed triangle
-        
-            for s in zp.ProjectTriangles(viewed):
-                # Code that runs for each projected triangle
 
-                # Gathering all triangles for the end
-                projected.append(s)
+                viewed.append(i)
 
-    projected.sort(key = zp.triSort)
+    viewed.sort(key = zp.triSort)
+    projected = zp.ProjectTriangles(viewed)
+    for s in projected:
+        # Code that runs for each projected triangle
+    
     return projected
 ```
 The built-in raster functions do quite a lot of extra features that speed things up, like clipping, and making sure that triangles facing away from the camera are not rendered.
