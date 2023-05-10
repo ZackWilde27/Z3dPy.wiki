@@ -69,7 +69,7 @@ def CustomRenderPipeline(thingList, camera):
 
                 viewed.append(i)
 
-    viewed.sort(key = zp.triSort)
+    viewed.sort(reverse = True, key = zp.triSort)
     projected = zp.ProjectTriangles(viewed)
     for s in projected:
         # Code that runs for each projected triangle
