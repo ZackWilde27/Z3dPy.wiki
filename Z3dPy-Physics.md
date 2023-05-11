@@ -1,4 +1,4 @@
-The Z3dPy physics engine is quite basic, but is good enough for most applications.
+The Z3dPy Physics Engine is quite basic but good enough for most applications.
 
 Say we have a Thing object for our character, and a basic draw loop:
 ```python
@@ -44,6 +44,20 @@ while True:
     # HandlePhysics(thingList, floorHeight)
     z3dpy.HandlePhysics([myCharacter], 2)
 ```
+
+Physics Bodies have 3 variables you can change:
+
+- Velocity: How much the position changes each frame
+
+- Acceleration: How much the velocity changes each frame
+
+- Drag: How quickly velocity falls off.
+
+<br>
+
+The physics collision system is on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">collisions</a> page
+
+<br>
 
 If you want to change the gravity direction or strength, it can be accessed with the z3dpy.gravityDir variable
 ```python
