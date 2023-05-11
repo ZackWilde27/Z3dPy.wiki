@@ -1,5 +1,9 @@
-## Z3dPy
-My Library comes with functions for drawing triangles to a pygame or tkinter screen.
+Once you've got your rastered triangles:
+```python
+for tri in z3dpy.RasterThings(things, myCamera)
+```
+
+My library has shortcuts for drawing triangles to a pygame or tkinter screen.
 
 ```python
 # Pygame
@@ -71,7 +75,7 @@ canvas.create_polygon([tri.p1.x, tri.p1.y, tri.p2.x, tri.p2.y, tri.p3.x, tri.p3.
 ## Graphics.py
 ```python
 # Function version:
-points = [Point(t[0][0], t[0][1]), Point(t[1][0], t[1][1]), Point(t[2][0], t[2][1])]
+points = [Point(tri[0][0], tri[0][1]), Point(tri[1][0], tri[1][1]), Point(tri[2][0], tri[2][1])]
 
 # OOP version:
 points = [Point(tri.p1.x, tri.p1.y), Point(tri.p2.x, tri.p2.y), Point(tri.p3.x, tri.p3.y)]
