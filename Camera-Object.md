@@ -27,10 +27,10 @@ myCamera.SetTargetLocation(myCharacter.pos)
 # First person camera
 
 # Function Version:
-z3dpy.CameraSetTargetVector(myCamera, z3dpy.VectorAdd(z3dpy.CameraGetPos(myCamera), [0, 0, 1]))
+z3dpy.CameraSetTargetVector(myCamera, [0, 0, 1])
 
 # OOP Version:
-myCamera.SetTargetVector(z3dpy.VectorAdd(myCamera.pos, z3dpy.Vector(0, 0, 1)))
+myCamera.SetTargetVector(z3dpy.Vector(0, 0, 1))
 ```
 
 By default, FOV is 90, the near clip is 0.1, and the farClip is 1500, but these can all be changed:
