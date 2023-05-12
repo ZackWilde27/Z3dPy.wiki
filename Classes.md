@@ -58,7 +58,7 @@ A mesh is composed of a list of triangles, and has it's own x, y, and z
 
 ```python
 # Mesh(triangleList, x, y, z)
-# For your sake and mine, I wouldn't write it out manually, just use the LoadMesh() function
+# I'm not going to write it manually, just use the LoadMesh() function
 # LoadMesh(filename, x, y, z)
 myMesh = z3dpy.LoadMesh("engine/mesh/plane.obj", 0, 0, 0)
 
@@ -136,8 +136,6 @@ Physics body given to Things for simulating physics.
 [3] is the friction
 <br>
 [4] is the bounciness (unused right now)
-<br>
-[5] is drag
 
 ```python
 myCharacter[6] = z3dpy.PhysicsBody()
