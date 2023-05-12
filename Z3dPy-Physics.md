@@ -29,7 +29,7 @@ while True:
     pygame.display.flip()
 ```
 
-The HandlePhysics() function needs a list of things to handle, and a floor height, which things will not fall past.
+The HandlePhysics() function needs a list of things to handle, and a floor height, which things will not fall past. (Gravity is built in)
 
 Now we can add a jump button for our character.
 
@@ -45,11 +45,13 @@ while True:
     z3dpy.HandlePhysics([myCharacter], 2)
 ```
 
-Physics Bodies have 3 variables you can change:
+Physics Bodies have 4 variables you can change:
 
 - Velocity: How much the position changes each frame
 
 - Acceleration: How much the velocity changes each frame
+
+- Mass: How much force an object exerts when colliding.
 
 - Drag: How quickly velocity falls off.
 
