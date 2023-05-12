@@ -53,7 +53,9 @@ Physics Bodies have 4 variables you can change:
 
 - Mass: How much force an object exerts when colliding.
 
-- Drag: How quickly velocity falls off.
+- Friction: How quickly velocity falls off.
+
+- Bounciness: doesn't do anything, still working on it
 
 <br>
 
