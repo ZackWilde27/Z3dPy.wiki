@@ -118,6 +118,7 @@ Hitbox object given to Things for collision.
 myCharacter[4] = z3dpy.Hitbox(2, 0, 1, 1)
 
 print(myCharacter[4][0])
+# result: 2
 ```
 
 <br>
