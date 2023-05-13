@@ -79,6 +79,11 @@ returns true if the vectors are equal
 
 <br>
 
+## VectorNegate(vector) -> vector
+returns the negated vector
+
+<br>
+
 ## DistanceBetweenVectors(vector1, vector2) -> float
 returns the distance between the two vectors
 
@@ -104,7 +109,7 @@ returns the length of a vector
 
 <br>
 
-## VectorToList(vector) -> vector list
+## VectorToList(vector) -> list
 returns the vector as a list
 
 <br>
@@ -215,7 +220,7 @@ returns a basic cube mesh, used for debugging
 
 # Custom Render Pipeline Functions
 
-The above functions do pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
+RasterMeshList() and RasterThings() does pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
 
 <br>
 
