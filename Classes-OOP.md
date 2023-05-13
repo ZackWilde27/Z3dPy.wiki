@@ -70,15 +70,7 @@ Since meshes have their own pos and rot, think of it like a global and relative 
 
 <br>
 
-### Components: meshes, pos, rot, id, hitbox, bbR, bbH, collisionId, collisionType, SetCollisionParams()
-
-bbR is hitbox radius, bbH is hitbox height.
-<br>
-Only things with the same collisionId will check for collisions
-<br>
-For collisionType: 0 = sphere, 1 = cylinder, 2 = cube.
-<br>
-hitbox is part of a wip debug mode that draws the hitboxes to the screen, so it's not used
+### Components: meshes, pos, rot, id, hitbox, physics
 
 ```python
 # Thing(meshList, x, y, z)
@@ -86,6 +78,58 @@ myThing = z3dpy.Thing([myMesh, myOtherMesh], 3, 8, 7)
 myThing.rot.y = 90
 print(myThing.pos.x)
 # result: 3
+```
+
+<br>
+
+## z3dpy.Hitbox(type, id, radius, height)
+A hitbox, given to Things for collisions.
+
+<br>
+
+### Components: bbR, bbH, collisionType, collisionId, hitbox
+
+bbR is hitbox radius, bbH is hitbox height.
+
+<br>
+
+Only things with the same collisionId will check for collisions
+
+For collisionType: 0 = sphere, 1 = cylinder, 2 = cube.
+
+hitbox is the visual mesh that is drawn to the screen with DebugRasterThings()
+
+Use SetCollisionParams() to change the visual hitbox to match the new settings.
+
+```python
+myCharacter.hitbox = z3dpy.Hitbox(2, 0, 1, 1)
+
+myCharacter.hitbox.SetCollisionParams(1, 2, 5, 5)
+```
+
+<br>
+
+## z3dpy.PhysicsBody(mass, friction)
+Physics body, given to Things for simulating physics
+
+<br>
+
+### Components: velocity, acceleration, mass, friction
+
+Velocity is how far a Thing moves per frame
+
+Acceleration is how much velocity increases each frame
+
+Mass is how much force an object exerts when colliding
+
+Friction is how quickly velocity falls off
+
+<br>
+
+```python
+myCharacter.physics = z3dpy.PhysicsBody(5, 0.2)
+
+myCharacter.physics.velocity.y = -12
 ```
 
 <br>
