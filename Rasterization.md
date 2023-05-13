@@ -1,3 +1,5 @@
+Rastering is the process of taking a 3D triangle and converting it to 2D for our screen.
+
 I'll be explaining the various stages of the custom render pipeline:
 
 ```python
@@ -29,17 +31,17 @@ def CustomRenderPipeline(meshList, camera):
     return projected
 ```
 
-Transform rotates the mesh, given it's angles. This is done first while it's still at 0, 0, 0 so we can rotate around the origin.
+Transform rotates all triangles of a mesh, given the angle. This is done first while it's still at 0, 0, 0 so we can rotate objects around their origin.
 
-Translate moves the rotated mesh in world space, given the coordinates.
+Translate moves all the triangles in world space, given the coordinates.
 
-View will move and distort triangles so that they appear in front of our camera, like they would if the camera was actually the one moving.*
+View will move and distort triangles so that they appear in front of our camera, like they would if the camera was actually the one moving.
 
-Projected takes the View triangles, and flattens them to produce a 2D version.
+Projected takes the View triangles, and flattens them to produce a 2D version of the entire scene.
 
 <br>
 
-***Even though it looks like the camera is moving and rotating, it's always located at 0, 0, 0, pointing towards the Z axis.**
+You could sacrifice or modify these stages for the sake of speed, as Transform and Translate only apply to movable things.
 
 <br>
 
