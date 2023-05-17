@@ -1,5 +1,5 @@
-# Z3dPy v0.1.0 Wiki
-This is for the object-oriented version
+# Z3dPyOOP v0.1.4 Wiki
+The Object Oriented Version is currently being phased out in favour of the function version.
 
 The pages that aren't listed are pretty much the same as the function version, or include the object version
 
@@ -16,8 +16,4 @@ The pages that aren't listed are pretty much the same as the function version, o
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-OOP">Getting Started</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline-OOP">Custom Render Pipeline</a>
-
-## Quirks
-
-* X and Y normals are flipped, so use VectorMul(normal, Vector(-1, -1, 1)) to get the corrected vector.
 
