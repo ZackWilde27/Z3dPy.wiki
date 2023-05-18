@@ -1,5 +1,4 @@
 # Z3dPy v0.1.4 Wiki
-This is for the Function Version
 
 ## Documentation
 
