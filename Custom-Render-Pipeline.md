@@ -8,7 +8,7 @@ This page goes over how to code the render pipeline. An explanation of what each
 The original pipeline is easy to use but doesn't offer much control
 
 ```python
-for tri in zp.RasterMeshList([myMesh], myCamera):
+for tri in zp.RasterMeshList([myMesh]):
 ```
 <br>
 
@@ -38,7 +38,7 @@ def CustomRenderPipeline(thingList, camera):
 
                 viewed.append(i)
 
-    viewed.sort(reverse = True, key = zp.triSort)
+    viewed.sort(reverse = True, key = zp.triSortAverage)
     projected = zp.ProjectTriangles(viewed)
     for s in projected:
         # Code that runs for each projected triangle
@@ -53,24 +53,30 @@ The built-in raster functions do quite a lot of extra features that speed things
 ```python
 def CustomRenderPipeline(thingList, camera):
     zp.SetInternalCamera(camera)
+    prepared = []
     projected = []
     viewed = []
     for th in thingList:
 
         for m in th[0]:
 
-            for t in = zp.ViewTriangles(zp.TranslateTriangles(zp.TransformTriangles(m[0], zp.MeshGetRot(m)), zp.MeshGetPos(m)))
-                # Code that runs for each viewed triangle
+            for c in zp.TransformTriangles(m[0], zp.MeshGetRot(m))
 
-                if zp.VectorDoP(zp.GetNormal(c), zp.Vector(0, 0, 1) < 0.1):
-                    for r in zp.TriangleClipAgainstZ(c):
-                        viewed.append(r)
+                if zp.VectorDoP(zp.GetNormal(c), zp.CameraGetTargetVector(camera) > -0.4):
 
-    viewed.sort(reverse=True, key=zp.triSort)
+                    prepared.append(c)
+                    
+            for r in zp.ViewTriangles(zp.TranslateTriangles(prepared, zp.MeshGetPos(m)))
+                for i in zp.TriangleClipAgainstZ(r):
+                    viewed.append(i)
+
+    viewed.sort(reverse=True, key=zp.triSortAverage)
         
-    for i in zp.ProjectTriangles(viewed):
-        for s in zp.TriangleClipAgainstScreenEdges(i):
-            projected.append(s)
+    for s in zp.ProjectTriangles(viewed):
+
+        for p in zp.TriangleClipAgainstScreenEdges(s):
+
+            projected.append(p)
 
     return projected
 ```
