@@ -1,4 +1,4 @@
-I wrote a flappy bird game as a test of the engine, so I'll go through the code here. All the OBJs for this can be downloaded from the repo's example folder
+I wrote a flappy bird game as a test of the engine, so I'll go through the code here. The final script can be found in the examples folder.
 
 
 First we need to import z3dpy, pygame, and random. then initialize some stuff
@@ -12,6 +12,13 @@ import random as rand
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
+```
+
+Now, because our game is third person we could set our camera to look at our character, but I've found that simply moving the camera with the bird is good enough, so I'm not going to change the target.
+
+```python
+# Create our camera (x, y, z, width, height)
+myCamera = zp.Camera(0, 0, 3, 1280, 720)
 ```
 
 Next we load our objects into the scene
@@ -28,8 +35,8 @@ birdBody = zp.LoadMesh("mesh/bird.obj", 0, 0, 0)
 birdBeak = zp.LoadMesh("mesh/beak.obj", 0, 0, 0)
 
 # Set the colour of each part
-zp.MeshSetColour(birdBody, 255, 214, 91)
-zp.MeshSetColour(birdBeak, 255, 10, 18)
+zp.MeshSetColour(birdBody, [255, 214, 91])
+zp.MeshSetColour(birdBeak, [255, 10, 18])
 
 # Group them into one Thing
 bird = zp.Thing([birdBody, birdBeak], 0, 0, 5)
@@ -62,8 +69,8 @@ otherPipeMesh = zp.LoadMesh("pipe.obj", 0, 0, 0)
 zp.MeshSetRot(otherPipeMesh, [0, 0, 180])
 
 # Setting the colour to green
-zp.MeshSetColour(pipeMesh, 0, 255, 0)
-zp.MeshSetColour(pipMesh, 0, 255, 0)
+zp.MeshSetColour(pipeMesh, [0, 255, 0])
+zp.MeshSetColour(pipMesh, [0, 255, 0])
 
 pipe = zp.Thing([pipeMesh, otherPipeMesh], 10, 0, 5)
 
@@ -72,13 +79,6 @@ def ResetPipePair(z):
     zp.ThingSetPos(pipe, [10, z, 5]))
 
 ResetPipePair(-1)
-```
-
-Now, because our game is third person we could set our camera to look at our character, but I've found that simply moving the camera with the bird is good enough, so I'm not going to change the target.
-
-```python
-# Create our camera (x, y, z, width, height)
-myCamera = zp.Camera(0, 0, 3, 1280, 720)
 ```
 
 Now for the draw loop, using the RasterThings() function, making sure to include HandlePhysics() for our bird
@@ -104,7 +104,7 @@ while not done:
     for tri in zp.RasterThings([bird, plane, pipe], myCamera):
         # DrawTriangleS() will use the lighting angle given to "shade" the triangle with it's colour.
         normal = zp.TriangleGetNormal(tri)
-        zp.PgDrawTriangleS(tri, screen, max((-normal[2] + -normal[1]) / 2, 0), pygame)
+        zp.PgDrawTriangleS(tri, screen, max((normal[2] + normal[1]) / 2, 0), pygame)
 
     # Update display
     pygame.display.flip()
@@ -116,6 +116,7 @@ Inside this loop, before rendering the screen, we need to add game logic.
 # Input
 keys = pygame.key.get_pressed()
 
+# Jumping
 if keys[pygame.K_e]:
     zp.ThingSetVelocityY(bird, -12)
 
@@ -149,13 +150,15 @@ pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 
+myCamera = zp.Camera(0, 0, 0, 1280, 720)
+
 # Use the LoadMesh function to load an OBJ file
 birdBody = zp.LoadMesh("mesh/bird.obj", 0, 0, 0)
 birdBeak = zp.LoadMesh("mesh/beak.obj", 0, 0, 0)
 
 # Set the colour of each part
-zp.MeshSetColour(birdBody, 255, 214, 91)
-zp.MeshSetColour(birdBeak, 255, 10, 18)
+zp.MeshSetColour(birdBody, [255, 214, 91])
+zp.MeshSetColour(birdBeak, [255, 10, 18])
 
 # Group them into one Thing
 bird = zp.Thing([birdBody, birdBeak], 0, 0, 5)
@@ -175,8 +178,8 @@ otherPipeMesh = zp.LoadMesh("pipe.obj", 0, 0, 0)
 zp.MeshSetRot(otherPipeMesh, [0, 0, 180])
 
 # Setting the colour to green
-zp.MeshSetColour(pipeMesh, 0, 255, 0)
-zp.MeshSetColour(pipMesh, 0, 255, 0)
+zp.MeshSetColour(pipeMesh, [0, 255, 0])
+zp.MeshSetColour(pipMesh, [0, 255, 0])
 
 pipe = zp.Thing([pipeMesh, otherPipeMesh], 10, 0, 5)
 
@@ -231,6 +234,6 @@ while not done:
     # Update display
     pygame.display.flip()
 ```
-This GIF was made before I added mesh colours to the engine
+This GIF was made before I added colouring meshes.
 <br>
 ![bird](https://user-images.githubusercontent.com/115175938/235061670-09c9c458-cecc-457f-8ff2-cdd33f3a8b11.gif)
