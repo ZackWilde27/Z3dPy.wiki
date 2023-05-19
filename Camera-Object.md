@@ -10,9 +10,9 @@ For the most flexibility, the camera direction is determined by it's Target and 
 
 By default, the Up Vector is up along the y axis, and the target is forward along the Z axis.
 
-If you want a first person camera, use the SetTargetVector function
+If you want a first person camera, use CameraSetTargetFP() or CameraSetTargetVector()
 
-If you want a third person camera, use the SetTargetLocation function
+If you want a third person camera, use CameraSetTargetLocation()
 
 ```python
 # Third person camera
@@ -28,6 +28,9 @@ myCamera.SetTargetLocation(myCharacter.pos)
 
 # Function Version:
 z3dpy.CameraSetTargetVector(myCamera, [0, 0, 1])
+# Or...
+# SetTargetFP() will use the camera's rotation to set the target accordingly.
+z3dpy.CameraSetTargetFP(myCamera)
 
 # OOP Version:
 myCamera.SetTargetVector(z3dpy.Vector(0, 0, 1))
