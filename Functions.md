@@ -554,6 +554,11 @@ sets the direction a camera will look
 
 <br>
 
+## CameraSetTargetFP(cam) -> void
+uses the camera's rotation vector to determine target direction, for an easy first person camera.
+
+<br>
+
 ## CameraGetTargetLocation(cam) -> vector
 returns the location a camera is looking at.
 
