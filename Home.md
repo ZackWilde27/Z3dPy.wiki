@@ -1,7 +1,5 @@
 # Z3dPy v0.1.6 Wiki
 
-While this message is here, I'm still updating the wiki and it may not be accurate.
-
 ## Documentation
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object">Camera Object</a>
