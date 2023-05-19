@@ -1,4 +1,6 @@
-# Z3dPy v0.1.4 Wiki
+# Z3dPy v0.1.6 Wiki
+
+While this message is here, I'm still updating the wiki and it may not be accurate.
 
 ## Documentation
 
