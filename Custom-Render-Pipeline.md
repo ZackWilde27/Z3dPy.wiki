@@ -33,12 +33,10 @@ def CustomRenderPipeline(thingList, camera):
             for r in translated:
                 # Code that runs for each translated triangle
 
-            for i in zp.ViewTriangles(translated):
+            viewed = zp.ViewTriangles(translated)
+            for i in viewed:
                 # Code that runs for each viewed triangle
 
-                viewed.append(i)
-
-    viewed.sort(reverse = True, key = zp.triSortAverage)
     projected = zp.ProjectTriangles(viewed)
     for s in projected:
         # Code that runs for each projected triangle
@@ -62,18 +60,24 @@ def CustomRenderPipeline(thingList, camera):
 
             for c in zp.TransformTriangles(m[0], zp.MeshGetRot(m))
 
+                # Comparing the triangle's facing direction to the camera's target
                 if zp.VectorDoP(zp.GetNormal(c), zp.CameraGetTargetVector(camera) > -0.4):
 
                     prepared.append(c)
                     
             for r in zp.ViewTriangles(zp.TranslateTriangles(prepared, zp.MeshGetPos(m)))
+
+                # Clipping triangles behind the camera
                 for i in zp.TriangleClipAgainstZ(r):
+
                     viewed.append(i)
 
+    # Sorting triangles by their center point's distance from the camera
     viewed.sort(reverse=True, key=zp.triSortAverage)
         
     for s in zp.ProjectTriangles(viewed):
 
+        # Clip against the 4 edges of the screen
         for p in zp.TriangleClipAgainstScreenEdges(s):
 
             projected.append(p)
