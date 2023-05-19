@@ -577,15 +577,23 @@ returns the direction to the right of the camera.
 # Raster Functions
 <br>
 
-## RasterThings(thingList, camera) -> triangle list
+## SetInternalCamera(camera) -> void
+computes the view matrix for the ViewTriangles stage of rendering. This should be done once at the beginning of each frame for speed
+
+<br>
+
+## RasterThings(thingList) -> triangle list
 returns a list of triangles to draw to the screen, given a list of things, and a camera to render from.
 
 <br>
 
-## RasterMeshList(meshList, camera) -> triangle list
+## RasterMeshList(meshList) -> triangle list
 returns a list of triangles to draw to the screen, given a list of meshes, and a camera to render from.
 
 <br>
+
+## DebugRasterThings(thingList) -> triangle list
+returns a list of triangles to draw to the screen, including hitboxes, lights, rays, and other debug things.
 
 <br>
 
@@ -694,6 +702,26 @@ returns the normalized vector
 
 <br>
 
+## VectorMax(v1, v2) -> vector
+returns the vector with the greatest absolute magnitude
+
+<br>
+
+## VectorMin(v1, v2) -> vector
+returns the vector with the least absolute magnitute
+
+<br>
+
+## VectorMaxF(v, f) -> vector
+shortcut for using a max() on each axis.
+
+<br>
+
+## VectorMinF(v, f) -> vector
+shortcut for using a min() on each axis.
+
+<br>
+
 # Triangle Functions
 <br>
 
@@ -745,8 +773,13 @@ does a TriangleClipAgainstPlane(), for all 4 edges of the screen.
 
 <br>
 
-## triSort(triangle) -> float
-returns the inverse of the distance from the camera, after averaging each point of the triangle. Used when sorting triangles but you might have some other use for it
+## triSortAverage(triangle) -> float
+returns the average point's distance from the camera. Used when sorting triangles
+
+<br>
+
+## triSortFurthest(triangle) -> float
+returns the furthest point from the camera. Used when sorting triangles.
 
 <br>
 
@@ -841,11 +874,6 @@ The above functions do pretty much everything in one function. Does all the matr
 
 <br>
 
-## SetInternalCamera(camera) -> void
-computes the view matrix for the ViewTriangles stage of rendering. This should be done once at the beginning of each frame for speed
-
-<br>
-
 ## TransformTriangles(triangleList, rotation) -> triangle list
 returns a list of rotated triangles. given a list of triangles, the new rotation, and camera object.
 
@@ -861,7 +889,7 @@ returns the list of viewed triangles, given a list of triangles, and camera obje
 
 <br>
 
-## ProjectTriangles(triangleList, camera) -> triangle list
+## ProjectTriangles(triangleList) -> triangle list
 returns the list of projected triangles, given a list of triangles, and camera object.
 
 <br>
