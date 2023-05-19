@@ -1,6 +1,6 @@
 Once you've got your rastered triangles:
 ```python
-for tri in z3dpy.RasterThings(things, myCamera)
+for tri in z3dpy.RasterThings(things)
 ```
 
 My library has shortcuts for drawing triangles to a pygame or tkinter screen.
@@ -42,12 +42,19 @@ z3dpy.TkDrawTriangleFill(tri, "blue", canvas)
 z3dpy.TkDrawTriangleOutl(tri, "red", canvas)
 ```
 
-I've also got my own line-by-line drawing routine for a pygame screen, although it's a bit glitchy:
+I've also got my own drawing routines, which converts a triangle into either lines or pixels.
 
 ```python
 white = (255, 255, 255)
 
-z3dpy.FillTriangle(tri, screen, white, pygame)
+for tri in z3dpy.RasterThings(things):
+    for pixel in z3dpy.FillTrianglePixel(tri):
+        x = pixel[0]
+        y = pixel[1]
+        # Now it can be drawn with anything
+        pygame.draw.line(screen, white, (x, y), (x + 1, y))
+        tkinter.create.line(x, y, x + 1, y, fill="white")
+        
 ```
 
 But, you may need to draw them manually, in which case:
