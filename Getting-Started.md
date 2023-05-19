@@ -6,7 +6,10 @@ Then, copy the z3dpy.py file into your script's directory and import it with
 import z3dpy as zp
 ```
 
-# Spinning Demo
+# Getting Started
+
+This tutorial will result in a rotating model in front of the camera.
+
 We'll import the engine and use pygame for our screen.
 
 ```python
@@ -31,26 +34,36 @@ Now we load our mesh, I'll use the built-in susanne
 ```python
 # Use the LoadMesh function to load an OBJ file (filename, x, y, z)
 myMesh = zp.LoadMesh("engine/mesh/susanne.obj", 0, 0, 2)
+# Z is forward in this case, so it's placed in front of the camera
 ```
 
-Drawing to the screen is as simple as RasterMeshList() followed by one of the DrawTriangle() functions
+Basic Rastering with Z3dPy takes 3 steps:
+- Set the internal camera
+- Raster the meshes
+- Draw the triangles
+
+The drawing stage has several different functions depending on the desired shading.
 
 ```python
-for tri in zp.RasterMeshList([myMesh], myCamera):
+# Set Internal Camera
+zp.SetInternalCamera(myCamera)
 
-    # Y and Z of triangle normals are flipped
-    zp.PgDrawTriangleRGBF(tri, zp.VectorMul(zp.TriangleGetNormal(tri) [1, -1, -1]), screen, pygame)
+# Raster the meshes
+for tri in zp.RasterMeshList([myMesh]):
 
-    # Flat shading instead
-    #zp.PgDrawTriangleF(tri, -zp.TriangleGetNormal(tri)[2], screen, pygame)
+    # Draw the triangles
+    zp.PgDrawTriangleRGBF(tri, zp.TriangleGetNormal(tri), screen, pygame)
 
-# Update display afterwards
+# Also update the display afterwards
 pygame.display.flip()
 ```
 
-Now all that's left is defining our draw loop
+That is enough to draw one frame, next is to chuck it in a loop.
 
 ```python
+# This only needs to be done per frame if the camera's going to move.
+zp.SetInternalCamera(myCamera)
+
 # Raster Loop
 done = False
 
@@ -64,7 +77,7 @@ while not done:
     
     for tri in zp.RasterMeshList([myMesh], myCamera):
 
-        zp.PgDrawTriangleRGBF(tri, zp.VectorMul(zp.TriangleGetNormal(tri) [1, -1, -1]), screen, pygame)
+        zp.PgDrawTriangleRGBF(tri, zp.TriangleGetNormal(tri), screen, pygame)
 
     pygame.display.flip()
     
@@ -90,6 +103,8 @@ myCamera = zp.Camera(0, 0, 0, 1280, 720)
 # Use the LoadMesh function to load an OBJ file (filename, x, y, z)
 myMesh = zp.LoadMesh("engine/mesh/susanne.obj", 0, 0, 2)
 
+zp.SetInternalCamera(myCamera)
+
 # Raster Loop
 done = False
 
@@ -101,15 +116,15 @@ while not done:
     clock.tick(30)
     screen.fill("black")
     
-    for tri in zp.RasterMeshList([myMesh], myCamera):
+    for tri in zp.RasterMeshList([myMesh]):
 
-        zp.PgDrawTriangleRGBF(tri, zp.VectorMul(zp.TriangleGetNormal(tri) [1, -1, -1]), screen, pygame)
+        zp.PgDrawTriangleRGBF(tri, zp.TriangleGetNormal(tri), screen, pygame)
 
     pygame.display.flip()
     
     zp.MeshAddRot(myMesh, [1, 4, 3])
 ```
-and that's all you need, now you should have a spinning monkey in front of you. This is the best quality GIF I could get.
+and that's all you need, now you should have a spinning monkey in front of you. Don't mind the dithering, it's a GIF
 ![example](https://user-images.githubusercontent.com/115175938/235257884-063d22ae-835d-45e8-8036-5a4bb22a548c.gif)
 <br>
 Everything is coloured with it's normal direction, so X is red, Y is green, Z is blue.
