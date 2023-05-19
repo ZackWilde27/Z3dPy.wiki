@@ -1,6 +1,6 @@
 <br>
 
-**Everything is a list for the sake of speed, so most of the time there are two ways to retrieve variables: Functions, and accessing the lists directly. To see the object functions, see the functions page**
+**Everything is a list or tuple for the sake of speed, so most of the time there are two ways to retrieve variables: Functions, and accessing the lists directly. To see the object functions, see the functions page**
 
 <br>
 
@@ -18,6 +18,18 @@ print(myVector[1])
 # result: 34
 ```
 <br>
+
+## z3dpy.Vector2(u, v)
+2D Vector for future texture implementation
+<br>
+
+[0] is u, [1] is v
+```python
+myVector2 = [54, 32]
+
+print(myVector[1])
+# result: 32
+```
 
 ## z3dpy.Vector4(x, y, z, w)
 Vector with a W component for matrix math.
@@ -161,25 +173,14 @@ Camera object for rendering triangles.
 <br>
 [4] is screenWidth
 <br>
-[5] is screenHeight / 2
+[5] is near clip
 <br>
-[6] is screenWidth / 2
+[6] is far clip
 <br>
-[7] is near clip
+[7] is target vector
 <br>
-[8] is far clip
+[8] is up vector
 <br>
-[9] is target vector
-<br>
-[10] is forward vector
-<br>
-[11] is up vector
-<br>
-[12] is fov / 2
-<br>
-[13] is a tangent calculation needed for rendering
-<br>
-[14] is aspect ratio
 
 ```python
 switch = True
@@ -188,8 +189,9 @@ switch = True
 myCamera = z3dpy.Camera(0, 0, 0, 1280, 720)
 myOtherCamera = z3dpy.Camera(15, 5, 0, 1280, 720)
 
-myCamera[9] = myOtherCamera[0]
-myOtherCamera[9] = myCamera[0]
+# Setting the target of each camera to the other camera's location
+myCamera[7] = myOtherCamera[0]
+myOtherCamera[7] = myCamera[0]
 
 if switch:
     cameraToUse = myCamera
