@@ -1,0 +1,28 @@
+In this case, when I say Rastering I mean taking the 3D triangle and converting it to 2D. Converting these 2D triangles into pixels or lines can be found on the <a>Drawing Triangles</a> page
+
+Rastering can be done automatically with different functions depending on what you need.
+
+```python
+for tri in RasterMeshList(meshList):
+    # Raster a list of meshes
+
+for tri in RasterThings(thingList):
+    # Raster a list of things
+
+for tri in RasterThingsStatic(thingList):
+    # Raster a list of things, skipping the rotation stage.
+
+for tri in DebugRasterThings(thingList):
+    # Raster a list of things, as well as light sources, hitboxes, and other things.
+
+for tri in RasterPt1(triangleList, position, rotation, id, colour):
+    # Part 1 of the lower-level rastering. Does the Transformation, Translation, and Viewing.
+
+for tri in RasterPt1Static(triangleList, position, id, colour):
+    # Part 1 of the lower-level rastering. Skips Transformation.
+
+for tri in RasterPt2(triangleList):
+    # Part 2 of lower-level rastering. Does the Projection.
+```
+
+Or if you need more control, the <a>Custom Render Pipeline</a> can be used to replace these functions
