@@ -1,4 +1,4 @@
-On a mission for speed, I've written a program to find a single multiplier that could re-create the projection matrix's results.
+On a mission for speed, I wrote code to find a single multiplier that could re-create the projection matrix's results.
 
 I call it: How-Does-That-Even-Work Projection
 
