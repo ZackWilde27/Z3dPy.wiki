@@ -16,7 +16,7 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/How-Does-That-Even-Work-Projection">How-Does-That-Even-Work Projection</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rasterization">Custom Pipeline Stages</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Pipeline-Stages">Custom Pipeline Stages</a>
 
 ### Reference
 
