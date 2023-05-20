@@ -4,6 +4,8 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object">Camera Object</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rastering">Rastering</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Lighting">Lighting</a>
