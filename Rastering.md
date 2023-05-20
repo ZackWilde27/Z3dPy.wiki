@@ -25,4 +25,4 @@ for tri in RasterPt2(triangleList):
     # Part 2 of lower-level rastering. Does the Projection.
 ```
 
-Or if you need more control, the <a>Custom Render Pipeline</a> can be used to replace these functions
+Or if you need more control, the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a> can be used to replace these functions
