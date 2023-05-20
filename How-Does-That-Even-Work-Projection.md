@@ -15,4 +15,4 @@ FindHowVars() takes some time, so afterwards, take note of the results and call 
 z3dpy.SetHowVars(2.3168437616632214, 1.303224615935562)
 ```
 
-This means that the aspect ratio is locked at 16/9 without some modifications to the module, but it speeds things up so...
+This means that the aspect ratio is locked at 16/9 without some modifications to the module.
