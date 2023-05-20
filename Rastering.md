@@ -1,4 +1,4 @@
-In this case, when I say Rastering I mean taking the 3D triangle and converting it to 2D. Converting these 2D triangles into pixels or lines can be found on the <a>Drawing Triangles</a> page
+In this case, when I say Rastering I mean taking the 3D triangle and converting it to 2D. Converting these 2D triangles into pixels or lines can be found on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a> page
 
 Rastering can be done automatically with different functions depending on what you need.
 
