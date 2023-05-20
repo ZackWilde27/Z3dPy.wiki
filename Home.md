@@ -8,7 +8,7 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Lighting">Lighting</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rasterization">Raster Stages</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rasterization">Custom Pipeline Stages</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">Physics Engine</a>
 
