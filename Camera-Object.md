@@ -27,10 +27,9 @@ myCamera.SetTargetLocation(myCharacter.pos)
 # First person camera
 
 # Function Version:
-z3dpy.CameraSetTargetVector(myCamera, [0, 0, 1])
-# Or...
 # SetTargetFP() will use the camera's rotation to set the target accordingly.
 z3dpy.CameraSetTargetFP(myCamera)
+
 
 # OOP Version:
 myCamera.SetTargetVector(z3dpy.Vector(0, 0, 1))
@@ -40,13 +39,14 @@ By default, FOV is 90, the near clip is 0.1, and the farClip is 1500, but these 
 ```python
 # Function Version:
 
-z3dpy.CameraSetFOV(myCamera, 75)
 z3dpy.CameraSetNCl(myCamera, 0.5)
 z3dpy.CameraSetFCl(myCamera, 1200)
 
+# 0.1.6 uses How Projection, so to change the FOV, call FindHowVars() or SetHowVars()
+z3dpy.FindHowVars(75)
+
 # They can also be retrieved with similarly named functions:
 
-print(z3dpy.CameraGetFOV(myCamera))
 print(z3dpy.CameraGetNCl(myCamera))
 
 
