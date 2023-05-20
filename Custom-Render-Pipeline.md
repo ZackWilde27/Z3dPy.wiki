@@ -8,7 +8,7 @@ This page goes over how to code the render pipeline. An explanation of what each
 The original pipeline is easy to use but doesn't offer much control
 
 ```python
-for tri in zp.RasterMeshList([myMesh]):
+for tri in zp.RasterThings([thing]):
 ```
 <br>
 
