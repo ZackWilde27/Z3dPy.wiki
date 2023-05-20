@@ -1,5 +1,3 @@
-Rastering is the process of taking a 3D triangle and converting it to 2D for our screen.
-
 I'll be explaining the various stages of the custom render pipeline:
 
 ```python
