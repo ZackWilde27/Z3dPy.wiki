@@ -2,6 +2,8 @@
 
 ## Documentation
 
+### Basics
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/3D-in-General">3D in General</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object">Camera Object</a>
@@ -10,19 +12,25 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a>
 
+### Features
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Lighting">Lighting</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">Physics Engine</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">Collisions</a>
 
+### Misc
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Best-Practices">Best Practices</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/How-Does-That-Even-Work-Projection">How-Does-That-Even-Work Projection</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Pipeline-Stages">Custom Pipeline Stages</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Best-Practices">Best Practices</a>
 
-### Reference
+
+## Reference
 
 <a href="https://github.com/ZackWilde27/pythonRasterizer/wiki/Classes">Classes</a>
 
