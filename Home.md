@@ -20,6 +20,8 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Pipeline-Stages">Custom Pipeline Stages</a>
 
+<a href="">Best Practices</a>
+
 ### Reference
 
 <a href="https://github.com/ZackWilde27/pythonRasterizer/wiki/Classes">Classes</a>
