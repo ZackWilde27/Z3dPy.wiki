@@ -1,4 +1,4 @@
-Here are some tips and tricks to explain some of the inner workings.
+Here are some tips and tricks to explain some of the inner workings. This will continue to update.
 
 ## Internal Camera
 Setting the internal camera basically means calculating the view matrix. Anything involving matrixes gets costly, so it should be called as sparingly as possible.
