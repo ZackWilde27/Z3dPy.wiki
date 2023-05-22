@@ -10,9 +10,9 @@ A vector is a location in 3D space, with an x, y, and z
 ## Direction vs Location?
 A vector can either be a direction, or a location. 
 
-A direction is a normalized vector, meaning the x, y, and z go from -1 to 1, indicating the direction along the particular axis.
+A location is raw coordinates
 
-A location is just raw coordinates, no normalization.
+A direction is normalized, meaning the x, y, and z go from -1 to 1, indicating the direction along the particular axis.
 
 <br>
 
