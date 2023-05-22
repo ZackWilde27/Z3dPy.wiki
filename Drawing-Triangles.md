@@ -53,7 +53,7 @@ for tri in z3dpy.RasterThings(things):
         y = pixel[1]
         # Now it can be drawn with anything
         pygame.draw.line(screen, white, (x, y), (x + 1, y))
-        tkinter.create.line(x, y, x + 1, y, fill="white")
+        canvas.create_line(x, y, x + 1, y, fill="white")
         
 ```
 
