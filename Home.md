@@ -20,7 +20,7 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Pipeline-Stages">Custom Pipeline Stages</a>
 
-<a href="">Best Practices</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Best-Practices">Best Practices</a>
 
 ### Reference
 
