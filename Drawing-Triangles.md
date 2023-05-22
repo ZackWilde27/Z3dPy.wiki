@@ -47,13 +47,20 @@ I've also got my own drawing routines, which converts a triangle into either lin
 ```python
 white = (255, 255, 255)
 
-for tri in z3dpy.RasterThings(things):
-    for pixel in z3dpy.FillTrianglePixel(tri):
-        x = pixel[0]
-        y = pixel[1]
-        # Now it can be drawn with anything
-        pygame.draw.line(screen, white, (x, y), (x + 1, y))
-        canvas.create_line(x, y, x + 1, y, fill="white")
+for pixel in z3dpy.FillTrianglePixel(tri):
+    x = pixel[0]
+    y = pixel[1]
+    # Now it can be drawn with anything
+
+for line in z3dpy.FillTriangleLine(tri):
+    lineStart = line[0]
+    sX = lineStart[0]
+    sY = lineStart[1]
+
+    lineEnd = line[1]
+    eX = lineEnd[0]
+    eY = lineEnd[1]
+    # Same thing
         
 ```
 
