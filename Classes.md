@@ -31,6 +31,8 @@ print(myVector[1])
 # result: 32
 ```
 
+<br>
+
 ## z3dpy.Vector4(x, y, z, w)
 Vector with a W component for matrix math.
 <br>
@@ -44,6 +46,22 @@ myVector4 = [0, 1, 2, 3]
 print(myVector4[2] + myVector4[3])
 # result 5
 ```
+<br>
+
+## z3dpy.VectorUV(x, y, z)
+A vector containing UV information and normal
+<br>
+
+[0] - [2] are the x, y, and z, [3] is the normal, and [4] is the UV
+
+```python
+# VectorUV(x, y, z)
+myVectorUV = z3dpy.VectorUV(0, 2, 1)
+
+myVectorUV[4] = z3dpy.Vector2(15, 30)
+print(myVectorUV[3])
+```
+
 <br>
 
 ## z3dpy.Triangle(point1, point2, point3)
@@ -113,7 +131,8 @@ print(myThing[1][1])
 
 ## z3dpy.Hitbox(type, id, radius, height)
 Hitbox object given to Things for collision.
-
+<br>
+All of the arguments are optional, by default creates a 1x1x1 cube
 <br>
 
 [0] is the type
