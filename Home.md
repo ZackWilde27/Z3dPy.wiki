@@ -14,8 +14,6 @@ While this text is here, I'm still updating the wiki and it may not be accurate.
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Using Tkinter</a>
-
 ### Features
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Lighting">Lighting</a>
@@ -42,7 +40,9 @@ While this text is here, I'm still updating the wiki and it may not be accurate.
 
 ## Examples
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started - PyGame</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Getting Started - Tkinter</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flappy-Bird-Demo">Flappy Bird Demo</a>
 
