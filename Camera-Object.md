@@ -42,7 +42,7 @@ By default, FOV is 90, the near clip is 0.1, and the farClip is 1500, but these 
 z3dpy.CameraSetNCl(myCamera, 0.5)
 z3dpy.CameraSetFCl(myCamera, 1200)
 
-# 0.1.6 uses How Projection, so to change the FOV, call FindHowVars() or SetHowVars()
+# To change FOV, new constants need to be calculated.
 z3dpy.FindHowVars(75)
 
 # They can also be retrieved with similarly named functions:
