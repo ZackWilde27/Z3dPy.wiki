@@ -33,7 +33,7 @@ Now we load our mesh, I'll use the built-in susanne
 
 ```python
 # Use the LoadMesh function to load an OBJ file (filename, x, y, z)
-myMesh = zp.LoadMesh("engine/mesh/susanne.obj", 0, 0, 2)
+myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 # Z is forward in this case, so it's placed in front of the camera
 ```
 
@@ -101,7 +101,7 @@ clock = pygame.time.Clock()
 myCamera = zp.Camera(0, 0, 0, 1280, 720)
 
 # Use the LoadMesh function to load an OBJ file (filename, x, y, z)
-myMesh = zp.LoadMesh("engine/mesh/susanne.obj", 0, 0, 2)
+myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 
 zp.SetInternalCamera(myCamera)
 
