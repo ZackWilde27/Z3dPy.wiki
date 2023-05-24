@@ -49,7 +49,7 @@ To enable physics for our bird, we give it a physics body with bird[6] = z3dpy.P
 # Group them into one Thing
 bird = zp.Thing([birdBody, birdBeak], 0, 0, 5)
 
-bird[6] = zp.PhysicsBody()
+zp.ThingSetupPhysics(bird)
 
 ```
 
@@ -163,7 +163,7 @@ zp.MeshSetColour(birdBeak, [255, 10, 18])
 # Group them into one Thing
 bird = zp.Thing([birdBody, birdBeak], 0, 0, 5)
 
-bird[6] = zp.PhysicsBody()
+zp.ThingSetupPhysics(bird)
 
 # Ground
 
