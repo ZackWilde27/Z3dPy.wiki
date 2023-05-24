@@ -49,7 +49,7 @@
 
 ## Quirks
 
-* The default triSortAverage sorts triangles by their center point's distance from the camera, which can cause mistakes with larger triangles. An easy fix for now is to raster things in layers, but the custom render pipeline can be used to sort them differently as well
+* The default triSortAverage sorts triangles by their center point's distance from the camera, which can cause mistakes with larger triangles. Sorting method can be specified when calling raster functions
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/OOP-Wiki">Object-Oriented Version</a>
 
