@@ -3,13 +3,25 @@ Table of Contents:
     - Triangles
     - Meshes
     - Things
+    - Lights
+    - Rays
     - Cameras
 - Raster Functions
 - Vector Functions
+- VectorUV Functions
 - Triangle Functions
 - Matrix Functions
 - Mesh Functions
+- Collisions and Physics Functions
+- Drawing and Shader Functions
+    - PyGame
+    - Tkinter
+    - Lighting
+    - "Rastering"
 - Custom Pipeline Functions
+
+Legend:
+Arguments marked with a * are optional
 
 <br>
 
@@ -157,6 +169,21 @@ sets the y position of a thing
 
 ## ThingSetPosZ(thing, z) -> void
 sets the z position of a thing
+
+<br>
+
+## ThingAddPosX(thing, x) -> void
+adds to the x position of a thing
+
+<br>
+
+## ThingAddPosY(thing, y) -> void
+adds to the y position of a thing
+
+<br>
+
+## ThingAddPosZ(thing, z) -> void
+adds to the z position of a thing
 
 <br>
 
@@ -382,6 +409,61 @@ sets the bounciness of a thing
 
 ## ThingGetBounciness(thing) -> float
 returns the bounciness of a thing
+
+<br>
+
+## Lights
+
+<br>
+
+## LightGetPos(light) -> vector
+returns the position of a light
+
+<br>
+
+## LightSetPos(light, vector) -> void
+sets the position of a light
+
+<br>
+
+## LightGetStrength(light) -> float
+returns the strength of a light
+
+<br>
+
+## LightSetStrength(light, f) -> void
+sets the strength of a light (0 - 1)
+
+<br>
+
+## LightGetRadius(light) -> float
+returns the radius of a light
+
+<br>
+
+## LightSetRadius(light, f) -> void
+sets the radius of a thing
+
+<br>
+
+## Rays
+
+<br>
+
+## RayGetStart(ray) -> vector
+returns the start position of a ray
+
+## RaySetStart(ray, vector) -> void
+sets the start position of a ray
+
+## RayGetDirection(ray) -> vector
+returns the direction of a ray
+
+## RayGetEnd(ray) -> vector
+returns the end position of a ray
+
+## RaySetEnd(ray, vector) -> void
+sets the end position of a ray
 
 <br>
 
@@ -722,6 +804,41 @@ shortcut for using a min() on each axis.
 
 <br>
 
+# VectorUV Functions
+The second vector does not have to be a vectorUV. The first vector's normal and UV are carried.
+
+<br>
+
+## VectorUVAdd(v1, v2) -> VectorUV
+adds the second vector to the first.
+
+<br>
+
+## VectorUVSub(v1, v2) -> VectorUV
+subtracts the second vector from the first.
+
+<br>
+
+## VectorUVMul(v1, v2) -> VectorUV
+multiplies the first vector by the second.
+
+<br>
+
+## VectorUVMulF(v, f) -> VectorUV
+multiplies the vectorUV by a float
+
+<br>
+
+## VectorUVDiv(v1, v2) -> VectorUV
+divides the first vector by the second
+
+<br>
+
+## VectorUVDivF(v, f) -> VectorUV
+divides the vectorUV by a float
+
+<br>
+
 # Triangle Functions
 <br>
 
@@ -833,10 +950,11 @@ returns an Z rotation matrix given an angle value in degrees
 ## MatrixMakeProjection(camera) -> matrix
 returns the projection matrix, given a camera. Not used
 
-<br>
+<br><br>
 
 # Mesh Functions
-<br>
+
+<br><br>
 
 ## MeshRotateX(mesh, deg) -> void
 rotates all the meshes triangles in the x axis
@@ -853,22 +971,160 @@ rotates all the meshes triangles in the z axis
 
 <br>
 
-## LoadMesh(filename, x, y, z) -> mesh
+## LoadMesh(filename, x, y, z, *sclX, *sclY, *sclZ) -> mesh
 returns a mesh, using the filename, with a scale of 1
 
 <br>
 
-## LoadMeshScl(filename, x, y, z, sclX, sclY, sclZ) -> mesh
-returns a mesh, using the filename, with custom scale
+## NewCube(*x, *y, *z) -> mesh
+returns the built-in cube mesh
 
 <br>
 
-## NewCube(scale, x, y, z) -> mesh
-returns a basic cube mesh, used for debugging
+## NewSphere(*x, *y, *z) -> mesh
+returns the built-in sphere mesh
 
 <br>
+
+## NewCylinder(*x, *y, *z) -> mesh
+returns the built-in cylinder mesh
+
+<br>
+
+## NewSusanne(*x, *y, *z) -> mesh
+returns the built-in susanne mesh
+
+<br>
+
+## NewZ3dPy(*x, *y, *z) -> mesh
+returns the built-in z3dpy mesh
+
+<br><br>
+
+# Collisions and Physics Functions
+
+<br><br>
+
+## GatherCollisions(thingList) -> list
+returns a list of things that are colliding
+
+<br>
+
+## BasicHandleCollisions(thingList) -> void
+takes the list from GatherCollisions() and sets the position of things to try and separate them.
+
+<br>
+
+## HandlePhysics(thingList, *floorHeight) -> void
+sets the position of things based on their physics calculations. Gravity is included, so there's a floor that things won't fall past. (0 unless specified.)
+
+<br>
+
+## PhysicsCollisions(thingList) -> void
+will GatherCollisions(), then applies velocity to separate any collisions. Will only push objects that have a physics body.
+
+
+<br><br>
+
+# Drawing and Shader Functions
+
+<br><br>
+
+## PyGame
+
+<br>
+
+## PgDrawTriangleRGB(tri, vector, surface, pygame) -> void
+draws a triangle to a PyGame surface. it's a vector so xyz is rgb
+
+<br>
+
+## PgDrawTriangleRGBF(tri, vector, surface, pygame) -> void
+draws a triangle to a PyGame surface. converts 0-1 to 0-255
+
+<br>
+
+## PgDrawTriangleF(tri, f, surface, pygame) -> void
+draws a triangle to a PyGame surface. uses the float for all channels, so it's grayscale
+
+<br>
+
+## PgDrawTriangleS(tri, f, surface, pygame) -> void
+draws a triangle to a PyGame surface. multiplies the float by the triangle's colour to produce shading
+
+<br>
+
+## PgDrawTriangleOutl(tri, vector, surface, pygame) -> void
+draws a triangle to a PyGame surface. only draws the outline and converts 0-1 to 0-255
+
+<br>
+
+## Tkinter
+
+<br>
+
+## TkDrawTriangleRGB(tri, vector, canvas) -> void
+draws a triangle to a Tkinter canvas. it's a vector so xyz is rgb
+
+<br>
+
+## TkDrawTriangleRGBF(tri, vector, surface, pygame) -> void
+draws a triangle to a Tkinter canvas. converts 0-1 to 0-255
+
+<br>
+
+## TkDrawTriangleF(tri, f, surface, pygame) -> void
+draws a triangle to a Tkinter canvas. uses the float for all channels, so it's grayscale
+
+<br>
+
+## TkDrawTriangleS(tri, f, surface, pygame) -> void
+draws a triangle to a Tkinter canvas. multiplies the float by the triangle's colour to produce shading
+
+<br>
+
+## TkDrawTriangleOutl(tri, vector, surface, pygame) -> void
+draws a triangle to a Tkinter canvas. only draws the outline and converts 0-1 to 0-255
+
+<br>
+
+## Lighting
+
+<br>
+
+## FlatLighting(tri, *drawRay) -> float
+returns the shade of a triangle, using some lighting calculations. optionally you can specify whether or not to add to the global rays list for drawing. (False by default)
+
+<br>
+
+## FlatLightingBaked(tri) -> float
+returns the shade of a triangle, cheaply retrived from it's shade variable
+
+<br>
+
+## BakeLighting(thingList) -> void
+saves the FlatLighting() calculation to each triangle's shade variable.
+
+<br>
+
+## "Rastering"
+technically Rastering is converting triangles to lines or pixels, so here are those functions.
+
+<br>
+
+## TriangleToLines(tri) -> tuple
+returns a tuple of lines to draw, given a triangle. Each line is a ray, with a start position and end position.
+
+<br>
+
+## TriangleToPixels(tri) -> tuple
+returns a tuple of pixels to draw, given a triangle. Each line is a Vector2, with an x and y
+
+<br><br>
 
 # Custom Render Pipeline Functions
+
+<br><br>
 
 The above functions do pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
 
