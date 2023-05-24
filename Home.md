@@ -14,6 +14,8 @@ While this text is here, I'm still updating the wiki and it may not be accurate.
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Using Tkinter</a>
+
 ### Features
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Lighting">Lighting</a>
