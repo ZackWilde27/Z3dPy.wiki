@@ -31,7 +31,7 @@ Next comes the raster loop
 ```python
 while True:
     for tri in zp.RasterMeshList([myMesh])
-        zp.TkDrawTriangleF(tri, zp.TriangleGetNormal(tri)[2], canvas)
+        zp.TkDrawTriangleRGBF(tri, zp.TriangleGetNormal(tri), canvas)
 
     # Update display afterwards
     tK.update()
