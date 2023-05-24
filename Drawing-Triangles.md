@@ -6,23 +6,21 @@ for tri in z3dpy.RasterThings(things)
 My library has shortcuts for drawing triangles to a pygame or tkinter screen.
 
 ```python
+
 # Pygame
+
 
 # Greyscale, using the same float for each colour channel
 z3dpy.PgDrawTriangleF(tri, 0.6, screen, pygame)
 
-
 # RGB, using the supplied colour
 z3dpy.PgDrawTriangleRGB(tri, z3dpy.Vector(255, 212, 104), screen, pygame)
-
 
 # RGB, but converts 0-1 to 0-255
 z3dpy.PgDrawTriangleRGBF(tri, z3dpy.Vector(1, 0.7, 0.5), screen, pygame)
 
-
 # Outline, using the specified colour (converts 0-1 to 0-255)
 z3dpy.PgDrawTriangleOutl(tri, z3dpy.Vector(1, 0, 0), screen, pygame)
-
 
 # Shading, multiplies the triangle's colour with a float
 z3dpy.PgDrawTriangleS(tri, 0.8, screen, pygame)
@@ -30,16 +28,19 @@ z3dpy.PgDrawTriangleS(tri, 0.8, screen, pygame)
 
 # Tkinter
 
-# Greyscale, using the same float for each colour channel
+# Now it's the exact same as PyGame
+
 z3dpy.TkDrawTriangleF(tri, 0.8, canvas)
 
+z3dpy.TkDrawTriangleRGB(tri, [255, 0, 0], canvas)
 
-# RGB, using the specified fill colour
-z3dpy.TkDrawTriangleFill(tri, "blue", canvas)
+z3dpy.TkDrawTriangleRGBF(tri, [1, 0.7, 0.3], canvas)
+
+z3dpy.TkDrawTriangleOutl(tri, [1, 0, 0], canvas)
+
+z3dpy.TkDrawTriangleS(tri, 0.8, canvas)
 
 
-# Outline, using the specified fill colour
-z3dpy.TkDrawTriangleOutl(tri, "red", canvas)
 ```
 
 I've also got my own drawing routines, which converts a triangle into either lines or pixels.
