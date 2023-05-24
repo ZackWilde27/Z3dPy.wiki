@@ -16,7 +16,7 @@ To enable physics, we need to add a physics body to our character, then add the 
 ```python
 myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
 
-myCharacter[6] = z3dpy.PhysicsBody()
+z3dpy.ThingSetupPhysics(myCharacter)
 
 while True:
 
