@@ -1,6 +1,6 @@
 I recommend PyGame since it's much faster at drawing, but Tkinter works just fine.
 
-## Getting Started
+# Getting Started
 
 We'll import the library and use Tkinter for our screen.
 ```python
