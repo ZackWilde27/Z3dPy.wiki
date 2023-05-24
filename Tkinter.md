@@ -27,7 +27,7 @@ Now we load the mesh, I'll use the built-in susanne.
 myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 0)
 ```
 
-Next comes the raster loop
+Lastly, the raster loop
 ```python
 while True:
     for tri in zp.RasterMeshList([myMesh])
