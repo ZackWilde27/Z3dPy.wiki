@@ -31,15 +31,22 @@ while True:
         z3dpy.PgDrawTriangleF(tri, -z3dpy.TriangleGetNormal(tri)[2], screen, pygame)
 ```
 
-Hitbox type determines the shape, 0 = sphere, 1 = cylinder and 2 = cube.
+To change the parameters of the hitbox, use ThingSetCollision()
 
-Cube is tested stable, the others not so much
+```python
+# ThingSetCollision(thing, type, id, radius, height)
+z3dpy.ThingSetCollision(myCharacter, 2, 0, 1, 1)
+```
 
-Only hitboxes with the same Id will collide. I'd just put it at 0 by default.
+Type determines the shape, 0 = sphere, 1 = cylinder and 2 = cube.
 
-Hitbox radius determines the width/length of the cube, or radius of the sphere/cylinder
+*Cube is tested stable, the others not so much*
 
-Hitbox height determines the height of the cube or cylinder
+Only hitboxes with the same Id will collide.
+
+Radius determines the width/length of the cube, or radius of the sphere/cylinder
+
+Height determines the height of the cube or cylinder
 
 <br>
 
