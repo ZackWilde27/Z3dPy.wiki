@@ -277,8 +277,13 @@ returns the id of a thing
 
 <br>
 
+## ThingSetupHitbox()
+gives the thing a hitbox
+
+<br>
+
 ## ThingSetCollision(thing, type, id, radius, height)
-Changes the collision data of a thing and replaces the hitbox mesh.
+changes the collision data of a thing and replaces the hitbox mesh.
 
 <br>
 
@@ -314,6 +319,11 @@ sets the movability of a thing
 
 ## ThingGetMovable(thing) -> bool
 returns wether or not a thing is movable
+
+<br>
+
+## ThingSetupPhysics(thing) -> void
+gives the thing a physics body
 
 <br>
 
