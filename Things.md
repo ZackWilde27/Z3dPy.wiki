@@ -32,7 +32,7 @@ z3dpy.ThingSetCollision(myThing, 2, 0, 1, 1)
 for collision in z3dpy.GatherCollisions([myThing, thatTree]):
     z3dpy.BasicHandleCollisions(collision)
 ```
-Details can be found on the <a>collisions</a> page
+Details can be found on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">collisions</a> page
 
 Things can also be given a physics body for simulating physics:
 
