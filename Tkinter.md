@@ -7,7 +7,6 @@ We'll import the library and use Tkinter for our screen.
 import tkinter as tk
 import z3dpy as zp
 
-# I can't be the only one laughing right
 tK = tk.Tk()
 canvas = tk.Canvas(width=1280, height=720, background="black")
 canvas.pack()
