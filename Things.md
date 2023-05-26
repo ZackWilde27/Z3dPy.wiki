@@ -47,5 +47,5 @@ while True:
 ```
 Details can be found on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">physics</a> page
 
-Thing functions can be found on the <a>functions</a> page
+Thing functions can be found on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Functions">functions</a> page
  
