@@ -277,7 +277,7 @@ returns the id of a thing
 
 <br>
 
-## ThingSetupHitbox()
+## ThingSetupHitbox(thing, *type, *id, *radius, *height)
 gives the thing a hitbox
 
 <br>
@@ -309,16 +309,6 @@ returns the collision id of a thing
 
 ## ThingGetHitboxType(thing) -> int
 returns the type of hitbox (0 = sphere, 1 = cylinder, 2 = cube)
-
-<br>
-
-## ThingSetMovable(thing, isMovable) -> void
-sets the movability of a thing
-
-<br>
-
-## ThingGetMovable(thing) -> bool
-returns wether or not a thing is movable
 
 <br>
 
@@ -670,21 +660,30 @@ returns the direction to the right of the camera.
 <br>
 
 ## SetInternalCamera(camera) -> void
-computes the view matrix for the ViewTriangles stage of rendering. This should be done once at the beginning of each frame for speed
+computes the view matrix for the ViewTriangles stage of rendering. This needs to be done when the camera moves or otherwise changes.
 
 <br>
 
-## RasterThings(thingList) -> triangle list
+## RasterMeshList(meshList, *sortingMethod, *reverseSort) -> triangle list
+returns a list of triangles to draw to the screen, given a list of meshes, and a camera to render from.
+
+sorting method has 3 options: triSortAverage, triSortFurthest, and triSortClosest.
+
+reverseSort is wether or not to reverse sorting. Should be True, except when using the PixelShader
+
+<br>
+
+## RasterThings(thingList, *sortingMethod, *reverseSort) -> triangle list
 returns a list of triangles to draw to the screen, given a list of things, and a camera to render from.
 
 <br>
 
-## RasterMeshList(meshList) -> triangle list
-returns a list of triangles to draw to the screen, given a list of meshes, and a camera to render from.
+## RasterThingsStatic(thingList, *sortingMethod, *reverseSort) -> triangle list
+same thing as RasterThings() but skips calculating rotation.
 
 <br>
 
-## DebugRasterThings(thingList) -> triangle list
+## DebugRasterThings(thingList, *sortingMethod, *reverseSort) -> triangle list
 returns a list of triangles to draw to the screen, including hitboxes, lights, rays, and other debug things.
 
 <br>
