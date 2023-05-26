@@ -904,12 +904,12 @@ returns the furthest point from the camera. Used when sorting triangles.
 My version of a matrix is just a list of lists, so to set or retrive a value it's myMatrix[x][y]
 <br>
 
-## GetTranslationMatrix(x, y, z) -> matrix
-returns a translation matrix given a camera x, y, and z. Not used
+## VecMatrixMul(vectorUV, matrix) -> vectorUV
+multiplies the vector by the matrix and returns the vectorUV
 
 <br>
 
-## MatrixMul(vector, matrix) -> vector4
+## Vec3MatrixMul(vector, matrix) -> vector4
 multiplies the vector by the matrix and returns the vector4
 
 <br>
