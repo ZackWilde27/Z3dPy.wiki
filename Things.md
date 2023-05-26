@@ -45,7 +45,7 @@ while True:
     # Gravity is built in, so you can optionally specify the floor height (default is 0 on the Y axis)
     z3dpy.HandlePhysics([myThing], 2)
 ```
-Details can be found on the <a>physics</a> page
+Details can be found on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">physics</a> page
 
 Thing functions can be found on the <a>functions</a> page
  
