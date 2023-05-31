@@ -22,6 +22,8 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">Collisions</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
+
 ### Misc
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Best-Practices">Best Practices</a>
