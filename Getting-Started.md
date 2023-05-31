@@ -52,7 +52,7 @@ zp.SetInternalCamera(myCamera)
 for tri in zp.RasterMeshList([myMesh]):
 
     # Draw the triangles
-    zp.PgDrawTriangleRGBF(tri, zp.TriangleGetNormal(tri), screen, pygame)
+    zp.PgDrawTriRGBF(tri, zp.TriGetNormal(tri), screen, pygame)
 
 # Also update the display afterwards
 pygame.display.flip()
@@ -77,7 +77,7 @@ while not done:
     
     for tri in zp.RasterMeshList([myMesh], myCamera):
 
-        zp.PgDrawTriangleRGBF(tri, zp.TriangleGetNormal(tri), screen, pygame)
+        zp.PgDrawTriRGBF(tri, zp.TriGetNormal(tri), screen, pygame)
 
     pygame.display.flip()
     
@@ -118,7 +118,7 @@ while not done:
     
     for tri in zp.RasterMeshList([myMesh]):
 
-        zp.PgDrawTriangleRGBF(tri, zp.TriangleGetNormal(tri), screen, pygame)
+        zp.PgDrawTriRGBF(tri, zp.TriGetNormal(tri), screen, pygame)
 
     pygame.display.flip()
     
