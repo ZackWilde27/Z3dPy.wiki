@@ -30,7 +30,7 @@ Lastly, the raster loop
 ```python
 while True:
     for tri in zp.RasterMeshList([myMesh])
-        zp.TkDrawTriangleRGBF(tri, zp.TriangleGetNormal(tri), canvas)
+        zp.TkDrawTriRGBF(tri, zp.TriGetNormal(tri), canvas)
 
     # Update display afterwards
     tK.update()
@@ -60,7 +60,7 @@ myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 0)
 
 while True:
     for tri in zp.RasterMeshList([myMesh])
-        zp.TkDrawTriangleRGBF(tri, zp.TriangleGetNormal(tri), canvas)
+        zp.TkDrawTriRGBF(tri, zp.TriGetNormal(tri), canvas)
 
     # Update display afterwards
     tK.update()
