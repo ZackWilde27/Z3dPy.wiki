@@ -1,13 +1,13 @@
-The collision engine in Z3dPy is still a work-in-progress, but is functional.
-
 ## Basic Collisions
 
-Say we have our character as a thing, and a basic draw loop:
+Say we have myCharacter and thatTree as things, and a basic draw loop:
 
 ```python
 myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
+thatTree = z3dpy.Thing([treeMesh], 2, 5, 6)
 
-zp.AddThing(myCharacter)
+z3dpy.AddThing(myCharacter)
+z3dpy.AddThing(thatTree)
 
 while True:
     for tri in z3dpy.Raster()
@@ -16,26 +16,12 @@ while True:
     pygame.display.flip()
 ```
 
-To enable collisions, we have to add a hitbox to our character. Since we aren't using the physics engine in this case, we loop through any collisions, and use BasicHandleCollisions()
+In order to simulate collisions, each thing needs a hitbox.
 
 ```python
-myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
-thatTree = z3dpy.Thing([treeMesh], 2, 5, 6)
-
-zp.AddThing(myCharacter)
-zp.AddThing(thatTree)
-
 # Setup Hitbox
 z3dpy.ThingSetupHitbox(myCharacter)
 z3dpy.ThingSetupHitbox(thatTree)
-
-while True:
-
-    for collision in z3dpy.GatherCollisions([myCharacter, thatTree])
-        z3dpy.BasicHandleCollisions(collision)
-
-    for tri in z3dpy.Raster()
-        z3dpy.PgDrawTriF(tri, -z3dpy.TriGetNormal(tri)[2], screen, pygame)
 ```
 
 To change the parameters of the hitbox, use ThingSetCollision()
@@ -57,9 +43,21 @@ Height determines the height of the cube or cylinder
 
 <br>
 
+From here you can add physics and use that collision system, but you can easily make your own routine with GatherCollisions()
+
+```python
+# GatherCollisions(thingList)
+# returns a list of lists, containing the two items that are colliding
+# no repeats
+for collision in z3dpy.GatherCollisions([myCharacter, thatTree]):
+    firstThing = collision[0]
+    secondThing = collision[1]
+    # Your code
+```
+
 ## Physics Collisions
 
-The physics engine has a much better collision handler, but it requires a bit of setup, see the physics engine page.
+The physics engine has a default collision handler, for details on setting up physics, see the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Physics">physics</a> page.
 
 ```python
 myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
