@@ -3,17 +3,17 @@ In this case, when I say Rastering I mean taking the 3D triangle and converting 
 Rastering can be done automatically with different functions depending on what you need.
 
 ```python
+for tri in Raster():
+    # Raster the internal list of things
+
+for tri in DebugRaster():
+    # Raster the internal list of things, as well as light sources, hitboxes, and other things.
+
 for tri in RasterMeshList(meshList):
     # Raster a list of meshes
 
 for tri in RasterThings(thingList):
-    # Raster a list of things
-
-for tri in RasterThingsStatic(thingList):
-    # Raster a list of things, skipping the rotation stage.
-
-for tri in DebugRasterThings(thingList):
-    # Raster a list of things, as well as light sources, hitboxes, and other things.
+    # Raster a list of things. Automatically renders static based on thing's isMovable
 
 for tri in RasterPt1(triangleList, position, rotation, id, colour):
     # Part 1 of the lower-level rastering. Does the Transformation, Translation, and Viewing.
