@@ -22,7 +22,7 @@ A normal is the direction that something is facing, usually the facing direction
 <br>
 
 ## What is a Matrix?
-Put simply, a matrix is a list of lists, forming a 4x4 grid.
+Put simply, a matrix is a list of lists, forming a grid.
 
 Using this, you can turn many complicated formulas into matrixes that are optimized for vectors, and handled by the same function.
 
