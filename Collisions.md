@@ -57,7 +57,7 @@ for collision in z3dpy.GatherCollisions([myCharacter, thatTree]):
 
 ## Physics Collisions
 
-The physics engine has a default collision handler, for details on setting up physics, see the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Physics">physics</a> page.
+The physics engine has a default collision handler, for details on setting up physics, see the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">physics</a> page.
 
 ```python
 myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
