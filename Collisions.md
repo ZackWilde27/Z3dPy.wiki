@@ -7,9 +7,11 @@ Say we have our character as a thing, and a basic draw loop:
 ```python
 myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
 
+zp.AddThing(myCharacter)
+
 while True:
-    for tri in z3dpy.RasterThings([myCharacter], myCamera)
-        z3dpy.PgDrawTriangleF(tri, -z3dpy.TriangleGetNormal(tri)[2], screen, pygame)
+    for tri in z3dpy.Raster()
+        z3dpy.PgDrawTriF(tri, -z3dpy.TriGetNormal(tri)[2], screen, pygame)
 
     pygame.display.flip()
 ```
@@ -18,17 +20,22 @@ To enable collisions, we have to add a hitbox to our character. Since we aren't 
 
 ```python
 myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
+thatTree = z3dpy.Thing([treeMesh], 2, 5, 6)
 
-# Hitbox(type, id, radius, height)
+zp.AddThing(myCharacter)
+zp.AddThing(thatTree)
+
+# Setup Hitbox
 z3dpy.ThingSetupHitbox(myCharacter)
+z3dpy.ThingSetupHitbox(thatTree)
 
 while True:
 
     for collision in z3dpy.GatherCollisions([myCharacter, thatTree])
         z3dpy.BasicHandleCollisions(collision)
 
-    for tri in z3dpy.RasterThings([myCharacter], myCamera)
-        z3dpy.PgDrawTriangleF(tri, -z3dpy.TriangleGetNormal(tri)[2], screen, pygame)
+    for tri in z3dpy.Raster()
+        z3dpy.PgDrawTriF(tri, -z3dpy.TriGetNormal(tri)[2], screen, pygame)
 ```
 
 To change the parameters of the hitbox, use ThingSetCollision()
@@ -65,8 +72,8 @@ while True:
 
     z3dpy.HandlePhysics([myCharacter], 2)
 
-    for tri in z3dpy.RasterThings([myCharacter], myCamera)
-        z3dpy.PgDrawTriangleF(tri, -zp.TriangleGetNormal(tri)[2], screen, pygame)
+    for tri in z3dpy.Raster()
+        z3dpy.PgDrawTriF(tri, -z3dpy.TriGetNormal(tri)[2], screen, pygame)
 
     pygame.display.flip()
 ```
@@ -80,8 +87,8 @@ while True:
 
     z3dpy.PhysicsCollisions([myCharacter, thatTree])
 
-    for tri in z3dpy.RasterThings([myCharacter], myCamera)
-        z3dpy.PgDrawTriangleF(tri, -zp.TriangleGetNormal(tri)[2], screen, pygame)
+    for tri in z3dpy.Raster()
+        z3dpy.PgDrawTriF(tri, -z3dpy.TriGetNormal(tri)[2], screen, pygame)
 ```
 
 ### BasicHandleCollisions
