@@ -31,8 +31,8 @@ To make it easier to read, I'll be putting each mesh in a variable before creati
 
 ```python
 # Use the LoadMesh function to load an OBJ file
-birdBody = zp.LoadMesh("mesh/bird.obj", 0, 0, 0)
-birdBeak = zp.LoadMesh("mesh/beak.obj", 0, 0, 0)
+birdBody = zp.LoadMesh("mesh/bird.obj")
+birdBeak = zp.LoadMesh("mesh/beak.obj")
 
 # Set the colour of each part
 zp.MeshSetColour(birdBody, [255, 214, 91])
@@ -58,14 +58,14 @@ Now we define the rest of our objects
 ```python
 # Ground
 
-planeMesh = zp.LoadMesh("plane.obj", 0, 0, 0)
+planeMesh = zp.LoadMesh("plane.obj")
 
 plane = zp.Thing([planeMesh], 0, 5, 0)
 
 # Pipe
 
-pipeMesh = zp.LoadMesh("pipe.obj", 0, 0, 0)
-otherPipeMesh = zp.LoadMesh("pipe.obj", 0, 0, 0)
+pipeMesh = zp.LoadMesh("pipe.obj")
+otherPipeMesh = zp.LoadMesh("pipe.obj")
 zp.MeshSetRot(otherPipeMesh, [0, 0, 180])
 
 # Setting the colour to green
@@ -99,12 +99,14 @@ while not done:
 
     # HandlePhysics(thingList, floorHeight)
     zp.HandlePhysics([bird], 5)
+
+    zp.SetInternalCamera(myCamera)
     
     # Draw the screen
-    for tri in zp.RasterThings([bird, plane, pipe], myCamera):
-        # DrawTriangleS() will use the lighting angle given to "shade" the triangle with it's colour.
-        normal = zp.TriangleGetNormal(tri)
-        zp.PgDrawTriangleS(tri, screen, max((normal[2] + normal[1]) / 2, 0), pygame)
+    for tri in zp.RasterThings([bird, plane, pipe]):
+        # DrawTriS() will use the lighting angle given to "shade" the triangle with it's colour.
+        normal = zp.TriGetNormal(tri)
+        zp.PgDrawTriS(tri, screen, max((normal[2] + normal[1]) / 2, 0), pygame)
 
     # Update display
     pygame.display.flip()
@@ -153,8 +155,8 @@ clock = pygame.time.Clock()
 myCamera = zp.Camera(0, 0, 0, 1280, 720)
 
 # Use the LoadMesh function to load an OBJ file
-birdBody = zp.LoadMesh("mesh/bird.obj", 0, 0, 0)
-birdBeak = zp.LoadMesh("mesh/beak.obj", 0, 0, 0)
+birdBody = zp.LoadMesh("mesh/bird.obj")
+birdBeak = zp.LoadMesh("mesh/beak.obj")
 
 # Set the colour of each part
 zp.MeshSetColour(birdBody, [255, 214, 91])
@@ -167,14 +169,14 @@ zp.ThingSetupPhysics(bird)
 
 # Ground
 
-planeMesh = zp.LoadMesh("plane.obj", 0, 0, 0)
+planeMesh = zp.LoadMesh("plane.obj")
 
 plane = zp.Thing([planeMesh], 0, 5, 0)
 
 # Pipe
 
-pipeMesh = zp.LoadMesh("pipe.obj", 0, 0, 0)
-otherPipeMesh = zp.LoadMesh("pipe.obj", 0, 0, 0)
+pipeMesh = zp.LoadMesh("pipe.obj")
+otherPipeMesh = zp.LoadMesh("pipe.obj")
 zp.MeshSetRot(otherPipeMesh, [0, 0, 180])
 
 # Setting the colour to green
@@ -224,12 +226,14 @@ while not done:
     zp.ThingSubPos(pipe, [0.2, 0, 0])
     if myList[2].pos.x <= -8:
         SpawnPipePair(rand.random() * 3 + 1)
+
+    zp.SetInternalCamera(myCamera)
     
     # Draw the screen
-    for tri in zp.RasterThings([bird, plane, pipe], myCamera):
+    for tri in zp.RasterThings([bird, plane, pipe]):
 
-        normal = zp.TriangleGetNormal(tri)
-        zp.PgDrawTriangleS(tri, screen, max((-normal[2] + -normal[1]) / 2, 0), pygame)
+        normal = zp.TriGetNormal(tri)
+        zp.PgDrawTriS(tri, screen, max((-normal[2] + -normal[1]) / 2, 0), pygame)
 
     # Update display
     pygame.display.flip()
