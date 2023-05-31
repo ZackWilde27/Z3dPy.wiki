@@ -1,6 +1,6 @@
 # z3dpy.Ray(vStartPos, vEndPos)
 
-Rays are used for debugging till I fix the ray collision logic.
+Rays are used for debugging.
 
 ```python
 start = z3dpy.CameraGetPos(myCamera)
