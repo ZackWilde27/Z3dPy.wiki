@@ -1,6 +1,6 @@
 Once you've got your rastered triangles:
 ```python
-for tri in z3dpy.RasterThings(things)
+for tri in z3dpy.Raster()
 ```
 
 My library has shortcuts for drawing triangles to a pygame or tkinter screen.
@@ -11,59 +11,54 @@ My library has shortcuts for drawing triangles to a pygame or tkinter screen.
 
 
 # Greyscale, using the same float for each colour channel
-z3dpy.PgDrawTriangleF(tri, 0.6, screen, pygame)
+z3dpy.PgDrawTriF(tri, 0.6, screen, pygame)
 
 # RGB, using the supplied colour
-z3dpy.PgDrawTriangleRGB(tri, z3dpy.Vector(255, 212, 104), screen, pygame)
+z3dpy.PgDrawTriRGB(tri, z3dpy.Vector(255, 212, 104), screen, pygame)
 
 # RGB, but converts 0-1 to 0-255
-z3dpy.PgDrawTriangleRGBF(tri, z3dpy.Vector(1, 0.7, 0.5), screen, pygame)
+z3dpy.PgDrawTriRGBF(tri, z3dpy.Vector(1, 0.7, 0.5), screen, pygame)
 
 # Outline, using the specified colour (converts 0-1 to 0-255)
-z3dpy.PgDrawTriangleOutl(tri, z3dpy.Vector(1, 0, 0), screen, pygame)
+z3dpy.PgDrawTriOutl(tri, z3dpy.Vector(1, 0, 0), screen, pygame)
 
 # Shading, multiplies the triangle's colour with a float
-z3dpy.PgDrawTriangleS(tri, 0.8, screen, pygame)
+z3dpy.PgDrawTriS(tri, 0.8, screen, pygame)
+
+# Dynamic Flat Lighting
+z3dpy.PgDrawTriFL(tri, screen, pygame)
+
+# Baked Flat Lighting
+z3dpy.PgDrawTriFLB(tri, screen, pygame)
 
 
 # Tkinter
 
 # Now it's the exact same as PyGame
 
-z3dpy.TkDrawTriangleF(tri, 0.8, canvas)
+z3dpy.TkDrawTriF(tri, 0.8, canvas)
 
-z3dpy.TkDrawTriangleRGB(tri, [255, 0, 0], canvas)
+z3dpy.TkDrawTriRGB(tri, [255, 0, 0], canvas)
 
-z3dpy.TkDrawTriangleRGBF(tri, [1, 0.7, 0.3], canvas)
+z3dpy.TkDrawTriRGBF(tri, [1, 0.7, 0.3], canvas)
 
-z3dpy.TkDrawTriangleOutl(tri, [1, 0, 0], canvas)
+z3dpy.TkDrawTriOutl(tri, [1, 0, 0], canvas)
 
-z3dpy.TkDrawTriangleS(tri, 0.8, canvas)
+z3dpy.TkDrawTriS(tri, 0.8, canvas)
+
+z3dpy.TkDrawTriFL(tri, canvas)
+
+z3dpy.TkDrawTriFLB(tri, canvas)
 
 
 ```
 
-I've also got my own drawing routines, which converts a triangle into either lines or pixels.
-
+0.2.0 includes an in-progress version of my texture shader:
 ```python
-white = (255, 255, 255)
-
-for pixel in z3dpy.FillTrianglePixel(tri):
-    x = pixel[0]
-    y = pixel[1]
-    # Now it can be drawn with anything
-
-for line in z3dpy.FillTriangleLine(tri):
-    lineStart = line[0]
-    sX = lineStart[0]
-    sY = lineStart[1]
-
-    lineEnd = line[1]
-    eX = lineEnd[0]
-    eY = lineEnd[1]
-    # Same thing
-        
+z3dpy.PgPixelShader(tri, pixelArray, pygame)
 ```
+
+
 
 But, you may need to draw them manually, in which case:
 
@@ -98,5 +93,28 @@ points = [Point(tri.p1.x, tri.p1.y), Point(tri.p2.x, tri.p2.y), Point(tri.p3.x, 
 triangle = Polygon(points)
 triangle.setFill('white')
 triangle.draw(win)
+```
+
+## 100% Manually
+I've also got "raster" functions, which converts a triangle into either lines or pixels.
+
+```python
+white = (255, 255, 255)
+
+for pixel in z3dpy.FillTrianglePixel(tri):
+    x = pixel[0]
+    y = pixel[1]
+    # Now it can be drawn with anything
+
+for line in z3dpy.FillTriangleLine(tri):
+    lineStart = line[0]
+    sX = lineStart[0]
+    sY = lineStart[1]
+
+    lineEnd = line[1]
+    eX = lineEnd[0]
+    eY = lineEnd[1]
+    # Same thing
+        
 ```
 
