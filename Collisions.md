@@ -43,7 +43,7 @@ Height determines the height of the cube or cylinder
 
 <br>
 
-From here you can add physics and use that collision system, but you can easily make your own routine with GatherCollisions()
+From here you can add physics and use the built-in collision system, but if you want your own routine, that can easily be done with GatherCollisions()
 
 ```python
 # GatherCollisions(thingList)
@@ -52,12 +52,12 @@ From here you can add physics and use that collision system, but you can easily 
 for collision in z3dpy.GatherCollisions([myCharacter, thatTree]):
     firstThing = collision[0]
     secondThing = collision[1]
-    # Your code
+    # Collision routine
 ```
 
 ## Physics Collisions
 
-The physics engine has a default collision handler, for details on setting up physics, see the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">physics</a> page.
+The default collision handler uses the physics engine, for details on setting it up, see the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">physics</a> page.
 
 ```python
 myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
@@ -89,10 +89,6 @@ while True:
         z3dpy.PgDrawTriF(tri, -z3dpy.TriGetNormal(tri)[2], screen, pygame)
 ```
 
-### BasicHandleCollisions
-BasicHandleCollisions() will check which object is movable, and set it's position to be outside the radius.
-
-### PhysicsCollisions
 PhysicsCollisions() will GatherCollisions(), then applies velocity to push them apart. 
 <br>
 Will only push things that have a PhysicsBody, so you can put things that don't have physics in there
