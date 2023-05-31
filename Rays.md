@@ -6,8 +6,12 @@ Rays are used for debugging.
 start = z3dpy.CameraGetPos(myCamera)
 end = z3dpy.ThingGetPos(myCharacter)
 
+myRay = z3dpy.Ray(start, end)
+
+print(z3dpy.RayGetDirection(myRay))
+
 # Rays in the global list will be drawn with DebugRaster()
-z3dpy.rays.append(z3dpy.Ray(start, end))
+z3dpy.rays.append(myRay)
 
 for tri in z3dpy.DebugRaster():
     # Debug triangles, like rays and lights will have an id of -1
