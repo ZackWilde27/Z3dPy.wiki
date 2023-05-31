@@ -11,7 +11,7 @@ Standard 3 point vector, could also be used as RGB
 [0] - [2] are the x y and z
 ```python
 # Vector(x, y, z)
-myVector = [22, 34, 58]
+myVector = [22.0, 34.0, 58.0]
 # is the same as myVector = z3dpy.Vector(22, 34, 58)
 
 print(myVector[1])
@@ -25,7 +25,7 @@ print(myVector[1])
 
 [0] is u, [1] is v
 ```python
-myVector2 = [54, 32]
+myVector2 = [54.0, 32.0]
 
 print(myVector[1])
 # result: 32
@@ -41,7 +41,7 @@ Vector with a W component for matrix math.
 
 ```python
 # Vector4(x, y, z, w)
-myVector4 = [0, 1, 2, 3]
+myVector4 = [0.0, 1.0, 2.0, 3.0]
 
 print(myVector4[2] + myVector4[3])
 # result 5
@@ -56,23 +56,22 @@ A vector containing UV information and normal
 
 ```python
 # VectorUV(x, y, z)
-myVectorUV = z3dpy.VectorUV(0, 2, 1)
+myVectorUV = z3dpy.VectorUV(0.0, 2.0, 1.0)
 
-myVectorUV[4] = z3dpy.Vector2(15, 30)
-print(myVectorUV[3])
+myVectorUV[4] = z3dpy.Vector2(15.0, 30.0)
 ```
 
 <br>
 
-## z3dpy.Triangle(point1, point2, point3)
+## z3dpy.Tri(point1, point2, point3)
 A triangle is made up of 3 vectors
 <br>
 
 [0] - [2] are the 3 points, [3] is the normal, [4] is a user variable, [5] is colour, [6] is world position, and [7] is Id
 
 ```python
-# Triangle(v1, v2, v3)
-myTriangle = z3dpy.Triangle([0, 0, 1], [0, 2, 0], [3, 0, 0])
+# Tri(v1, v2, v3)
+myTriangle = z3dpy.Tri([0.0, 0.0, 1.0], [0.0, 2.0, 0.0], [3.0, 0.0, 0.0])
 
 print(myTriangle[0][2])
 # result: 1
@@ -89,8 +88,8 @@ A mesh is composed of a list of triangles, and has it's own x, y, and z
 ```python
 # Mesh(triangleList, x, y, z)
 # I'm not going to write it manually, just use the LoadMesh() function
-# LoadMesh(filename, x, y, z)
-myMesh = z3dpy.LoadMesh("engine/mesh/plane.obj", 0, 0, 0)
+# LoadMesh(filename)
+myMesh = z3dpy.LoadMesh("engine/mesh/plane.obj")
 
 myMesh[2][0] += 5
 myMesh[3] = [255, 0, 0]
@@ -119,7 +118,7 @@ Since meshes have their own pos and rot, think of it like a global and relative 
 
 ```python
 # Thing(meshList, x, y, z)
-myThing = z3dpy.Thing([myMesh, myOtherMesh], 3, 8, 7)
+myThing = z3dpy.Thing([myMesh, myOtherMesh], 3.0, 8.0, 7.0)
 
 myThing[2][2] = 90
 
@@ -146,7 +145,7 @@ All of the arguments are optional, by default creates a 1x1x1 cube
 [4] is the hitbox mesh for drawing
 
 ```python
-myCharacter[4] = z3dpy.Hitbox(2, 0, 1, 1)
+myCharacter[4] = z3dpy.Hitbox(2, 0, 1.0, 1.0)
 
 print(myCharacter[4][0])
 # result: 2
@@ -167,10 +166,10 @@ Physics body given to Things for simulating physics.
 <br>
 [3] is the friction
 <br>
-[4] is the bounciness (unused right now)
+[4] is the bounciness
 
 ```python
-myCharacter[6] = z3dpy.PhysicsBody()
+z3dpy.SetupPhysics(myCharacter)
 
 while True:
     # HandlePhysics(thingList, floorHeight)
@@ -186,19 +185,19 @@ Camera object for rendering triangles.
 <br>
 [1] is rotation
 <br>
-[2] is fov
+[2] is screenHeight
 <br>
-[3] is screenHeight
+[3] is screenWidth
 <br>
-[4] is screenWidth
+[4] is near clip
 <br>
-[5] is near clip
+[5] is far clip
 <br>
-[6] is far clip
+[6] is target vector
 <br>
-[7] is target vector
+[7] is up vector
 <br>
-[8] is up vector
+[8] is user variable
 <br>
 
 ```python
@@ -206,7 +205,7 @@ switch = True
 
 # Camera(x, y, z, screenWidth, screenHeight)
 myCamera = z3dpy.Camera(0, 0, 0, 1280, 720)
-myOtherCamera = z3dpy.Camera(15, 5, 0, 1280, 720)
+myOtherCamera = z3dpy.Camera(15.0, 5.0, 0.0, 1280, 720)
 
 # Setting the target of each camera to the other camera's location
 myCamera[7] = myOtherCamera[0]
