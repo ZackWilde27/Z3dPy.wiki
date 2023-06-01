@@ -4,7 +4,7 @@ Things are objects in the game world, have a list of meshes and can be given a h
 
 Meshes have their own position and rotation, so think of it like a global and local transform.
 
-Translation happens after rotation, so positional offsets are in world space, not relative.
+Translation happens after rotation, so positional offsets are in world space, not considering rotation.
 
 ```python
 # z3dpy.LoadMesh(filename)
