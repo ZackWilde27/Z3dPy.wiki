@@ -34,7 +34,7 @@ z3dpy.PgDrawTriFLB(tri, screen, pygame)
 
 # Tkinter
 
-# Now it's the exact same as PyGame
+# Same as PyGame
 
 z3dpy.TkDrawTriF(tri, 0.8, canvas)
 
