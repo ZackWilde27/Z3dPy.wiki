@@ -30,7 +30,8 @@ myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 Lastly, the draw loop:
 ```python
 while True:
-    for tri in zp.RasterMeshList([myMesh])
+    # Render 3D
+    for tri in zp.RasterMeshList([myMesh]):
         zp.TkDrawTriRGBF(tri, zp.TriGetNormal(tri), canvas)
 
     # Update display afterwards
@@ -38,6 +39,7 @@ while True:
     canvas.delete("all")
 
     # Rotate Mesh
+    # MeshAddRot(mesh, vector)
     zp.MeshAddRot(myMesh, [1, 4, 5])
 ```
 
@@ -61,7 +63,8 @@ zp.SetInternalCamera(myCamera)
 myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 
 while True:
-    for tri in zp.RasterMeshList([myMesh])
+    # Render 3D
+    for tri in zp.RasterMeshList([myMesh]):
         zp.TkDrawTriRGBF(tri, zp.TriGetNormal(tri), canvas)
 
     # Update display afterwards
