@@ -23,10 +23,11 @@ zp.SetInternalCamera(myCamera)
 
 Now we load the mesh, I'll use the built-in susanne.
 ```python
-myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 0)
+# LoadMesh(filename, x, y, z)
+myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 ```
 
-Lastly, the raster loop
+Lastly, the draw loop:
 ```python
 while True:
     for tri in zp.RasterMeshList([myMesh])
@@ -56,7 +57,8 @@ myCamera = zp.Camera(0, 0, 0, 1280, 720)
 # Since the camera isn't going to move we can set the internal camera now
 zp.SetInternalCamera(myCamera)
 
-myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 0)
+# LoadMesh(filename, x, y, z)
+myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 
 while True:
     for tri in zp.RasterMeshList([myMesh])
