@@ -101,12 +101,12 @@ I've also got "raster" functions, which converts a triangle into either lines or
 ```python
 white = (255, 255, 255)
 
-for pixel in z3dpy.FillTrianglePixel(tri):
+for pixel in z3dpy.TriToPixels(tri):
     x = pixel[0]
     y = pixel[1]
     # Now it can be drawn with anything
 
-for line in z3dpy.FillTriangleLine(tri):
+for line in z3dpy.TriToLines(tri):
     lineStart = line[0]
     sX = lineStart[0]
     sY = lineStart[1]
