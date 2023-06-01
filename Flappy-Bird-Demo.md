@@ -1,7 +1,8 @@
 I wrote a flappy bird game as a test of the engine, so I'll go through the code here. The final script can be found in the examples folder.
 
+<br>
 
-First we need to import z3dpy, pygame, and random. then initialize some stuff
+So, set up a project like normal, except we'll need random.
 
 ```python
 import z3dpy as zp
@@ -12,22 +13,20 @@ import random as rand
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
-```
 
-Now, because our game is third person we could set our camera to look at our character, but I've found that simply moving the camera with the bird is good enough, so I'm not going to change the target.
-
-```python
-# Create our camera (x, y, z, width, height)
+# Camera(x, y, z, width, height)
 myCamera = zp.Camera(0, 0, 3, 1280, 720)
 ```
 
-Next we load our objects into the scene
+I've found that moving the camera is good enough, no need to change targets.
 
-We could create a list of meshes and use the RasterMeshList() function, but to get physics we'll need Things
+<br>
+
+Next we create all the Things.
 
 "Things" in Z3dPy are objects in the game world, they can hold multiple meshes, support physics/collisions, and since each mesh can have a position and rotation, it's like a global vs relative transform.
 
-To make it easier to read, I'll be putting each mesh in a variable before creating the Thing object.
+To make objects with multiple colours, split up the mesh into pieces, colour them separately, then combine them into a Thing.
 
 ```python
 # Use the LoadMesh function to load an OBJ file
@@ -41,16 +40,15 @@ zp.MeshSetColour(birdBeak, [255, 10, 18])
 # Group them into one Thing
 bird = zp.Thing([birdBody, birdBeak], 0, 0, 5)
 
+# Add the bird to render queue
+zp.AddThing(bird)
+
 ```
 
-To enable physics for our bird, we give it a physics body with bird[6] = z3dpy.PhysicsBody()
+To enable physics for our bird, give it a physics body with:
 
 ```python
-# Group them into one Thing
-bird = zp.Thing([birdBody, birdBeak], 0, 0, 5)
-
 zp.ThingSetupPhysics(bird)
-
 ```
 
 Now we define the rest of our objects
@@ -61,6 +59,8 @@ Now we define the rest of our objects
 planeMesh = zp.LoadMesh("plane.obj")
 
 plane = zp.Thing([planeMesh], 0, 5, 0)
+
+zp.AddThing(plane)
 
 # Pipe
 
@@ -74,6 +74,8 @@ zp.MeshSetColour(pipMesh, [0, 255, 0])
 
 pipe = zp.Thing([pipeMesh, otherPipeMesh], 10, 0, 5)
 
+zp.AddThing(pipe)
+
 # Pipe Pair
 def ResetPipePair(z):
     zp.ThingSetPos(pipe, [10, z, 5]))
@@ -81,17 +83,16 @@ def ResetPipePair(z):
 ResetPipePair(-1)
 ```
 
-Now for the draw loop, using the RasterThings() function, making sure to include HandlePhysics() for our bird
+Now for the draw loop, using the Raster() function, making sure to include HandlePhysics() for our bird
 
 ```python
-# Raster Loops
-done = False
+# Raster Loop
 
-while not done:
+while True:
     # PyGame Stuff
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            done = True
+            pygame.quit()
             
     clock.tick(30)
     # Filling with a sky colour
@@ -103,10 +104,10 @@ while not done:
     zp.SetInternalCamera(myCamera)
     
     # Draw the screen
-    for tri in zp.RasterThings([bird, plane, pipe]):
+    for tri in zp.Raster():
         # DrawTriS() will use the lighting angle given to "shade" the triangle with it's colour.
         normal = zp.TriGetNormal(tri)
-        zp.PgDrawTriS(tri, screen, max((normal[2] + normal[1]) / 2, 0), pygame)
+        zp.PgDrawTriS(tri, max((normal[2] + normal[1]) / 2, 0), screen, pygame)
 
     # Update display
     pygame.display.flip()
@@ -165,6 +166,8 @@ zp.MeshSetColour(birdBeak, [255, 10, 18])
 # Group them into one Thing
 bird = zp.Thing([birdBody, birdBeak], 0, 0, 5)
 
+zp.AddThing(bird)
+
 zp.ThingSetupPhysics(bird)
 
 # Ground
@@ -172,6 +175,8 @@ zp.ThingSetupPhysics(bird)
 planeMesh = zp.LoadMesh("plane.obj")
 
 plane = zp.Thing([planeMesh], 0, 5, 0)
+
+zp.AddThing(plane)
 
 # Pipe
 
@@ -184,6 +189,8 @@ zp.MeshSetColour(pipeMesh, [0, 255, 0])
 zp.MeshSetColour(pipMesh, [0, 255, 0])
 
 pipe = zp.Thing([pipeMesh, otherPipeMesh], 10, 0, 5)
+
+zp.AddThing(pipe)
 
 # Pipe Pair
 def ResetPipePair(z):
@@ -230,10 +237,10 @@ while not done:
     zp.SetInternalCamera(myCamera)
     
     # Draw the screen
-    for tri in zp.RasterThings([bird, plane, pipe]):
+    for tri in zp.Raster():
 
         normal = zp.TriGetNormal(tri)
-        zp.PgDrawTriS(tri, screen, max((-normal[2] + -normal[1]) / 2, 0), pygame)
+        zp.PgDrawTriS(tri, max((-normal[2] + -normal[1]) / 2, 0), screen, pygame)
 
     # Update display
     pygame.display.flip()
