@@ -14,13 +14,13 @@ My library has shortcuts for drawing triangles to a pygame or tkinter screen.
 z3dpy.PgDrawTriF(tri, 0.6, screen, pygame)
 
 # RGB, using the supplied colour
-z3dpy.PgDrawTriRGB(tri, z3dpy.Vector(255, 212, 104), screen, pygame)
+z3dpy.PgDrawTriRGB(tri, [255, 212, 104], screen, pygame)
 
 # RGB, but converts 0-1 to 0-255
-z3dpy.PgDrawTriRGBF(tri, z3dpy.Vector(1, 0.7, 0.5), screen, pygame)
+z3dpy.PgDrawTriRGBF(tri, [1, 0.7, 0.5], screen, pygame)
 
 # Outline, using the specified colour (converts 0-1 to 0-255)
-z3dpy.PgDrawTriOutl(tri, z3dpy.Vector(1, 0, 0), screen, pygame)
+z3dpy.PgDrawTriOutl(tri, [1, 0, 0], screen, pygame)
 
 # Shading, multiplies the triangle's colour with a float
 z3dpy.PgDrawTriS(tri, 0.8, screen, pygame)
