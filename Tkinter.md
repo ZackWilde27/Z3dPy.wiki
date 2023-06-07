@@ -7,7 +7,7 @@ We'll import the library and use Tkinter for our screen.
 import tkinter as tk
 import z3dpy as zp
 
-tK = tk.Tk()
+root = tk.Tk()
 canvas = tk.Canvas(width=1280, height=720, background="black")
 canvas.pack()
 ```
@@ -35,7 +35,7 @@ while True:
         zp.TkDrawTriRGBF(tri, zp.TriGetNormal(tri), canvas)
 
     # Update display afterwards
-    tK.update()
+    root.update()
     canvas.delete("all")
 
     # Rotate Mesh
@@ -49,7 +49,7 @@ Final script:
 import tkinter as tk
 import z3dpy as zp
 
-tK = tk.Tk()
+root = tk.Tk()
 canvas = tk.Canvas(width=1280, height=720, background="black")
 canvas.pack()
 
@@ -68,7 +68,7 @@ while True:
         zp.TkDrawTriRGBF(tri, zp.TriGetNormal(tri), canvas)
 
     # Update display afterwards
-    tK.update()
+    root.update()
     canvas.delete("all")
 
     # Rotate Mesh
