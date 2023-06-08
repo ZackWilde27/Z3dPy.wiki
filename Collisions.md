@@ -54,6 +54,7 @@ for collision in z3dpy.GatherCollisions([myCharacter, thatTree]):
     secondThing = collision[1]
     # Collision routine
 ```
+GatherCollisions() will return a reference to the things, so everything will propagate back to the original thing
 
 ## Physics Collisions
 
