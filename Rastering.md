@@ -26,3 +26,11 @@ for tri in RasterPt2(triangleList):
 ```
 
 Or if you want custom rastering, the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a> can be used to replace these functions
+
+In order to use Raster(), you need to add your things to the global list.
+```python
+z3dpy.AddThing(myCharacter)
+
+# Note: Adding a thing adds a pointer. It'll update when OG is changed.
+z3dpy.ThingSetPosX(myCharacter, 5)
+```
