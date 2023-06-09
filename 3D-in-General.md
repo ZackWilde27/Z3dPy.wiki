@@ -17,7 +17,7 @@ A direction is normalized, meaning the x, y, and z go from -1 to 1, indicating t
 <br>
 
 ## What is a Normal?
-A normal is the direction that something is facing, usually the facing direction of a triangle.
+A normal is a direction vector, indicating the direction that something is facing. This is useful for many things, like lighting and culling.
 
 <br>
 
