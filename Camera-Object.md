@@ -4,15 +4,17 @@
 myCamera = z3dpy.Camera(0, 0, 0, 1280, 720)
 ```
 
-For the most flexibility, the camera direction is determined by it's Target and Up Vector.
+Camera rotation is determined by it's Target and Up Vector.
 
 <br>
 
 By default, the Up Vector is up along the y axis, and the target is forward along the Z axis.
 
-If you want a first person camera, use CameraSetTargetFP() or CameraSetTargetVector()
+If you want a first person camera, use CameraSetTargetFP(camera) or CameraSetTargetVector(camera, vector)
 
-If you want a third person camera, use CameraSetTargetLocation()
+If you want a third person camera, use CameraSetTargetLocation(camera, vector)
+
+Up vector normally remains the same, but if your game needs it: CameraSetUpVector(camera, vector)
 
 ```python
 # Third person camera
@@ -27,7 +29,7 @@ myCamera.SetTargetLocation(myCharacter.pos)
 # First person camera
 
 # Function Version:
-# SetTargetFP() will use the camera's rotation to set the target accordingly.
+# SetTargetFP() will use the camera's rot value to determine the target.
 z3dpy.CameraSetTargetFP(myCamera)
 
 
@@ -44,8 +46,6 @@ z3dpy.CameraSetFCl(myCamera, 1200)
 
 # To change FOV, new constants need to be calculated.
 z3dpy.FindHowVars(75)
-
-# They can also be retrieved with similarly named functions:
 
 print(z3dpy.CameraGetNCl(myCamera))
 
@@ -64,4 +64,3 @@ print(myCamera.nc)
 
 <br>
 
-Up Vector usually remains unchanged. Unless you're doing weird gravity stuff, Up is always the same.
