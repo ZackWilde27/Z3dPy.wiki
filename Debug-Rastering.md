@@ -29,3 +29,15 @@ for tri in z3dpy.DebugRaster():
 ```
 
 Debug will visualize the rays in the z3dpy.rays list, and the lights in the z3dpy.lights list.
+
+```python
+# Ray(startPos, endPos)
+newRay = z3dpy.Ray(z3dpy.CameraGetPos(myCamera), z3dpy.ThingGetPos(myCharacter))
+
+z3dpy.rays.append(newRay)
+
+# Light_Point(x, y, z, FStrength, fRadius)
+newLight = z3dpy.Light_Point(0, 0, 0, 0.1, 500)
+
+z3dpy.lights.append(newLight)
+```
