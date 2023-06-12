@@ -12,7 +12,7 @@ FindHowVars() takes some time, so afterwards, take note of the results and call 
 
 ```python
 # The results for an fov of 75
-z3dpy.SetHowVars(2.3168437616632214, 1.303224615935562)
+z3dpy.SetHowVars(0.733063872892536, 1.303224560042964)
 ```
 
 This means that the aspect ratio is locked at 16/9 without some modifications to the module.
