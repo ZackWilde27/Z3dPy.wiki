@@ -1,4 +1,4 @@
-I'll be explaining the various stages of the custom render pipeline:
+I'll be explaining the various stages of the render pipeline:
 
 ```python
 import z3dpy as zp
