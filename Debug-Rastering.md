@@ -1,4 +1,4 @@
-DebugRaster() and DebugRasterThings() will also visualize rays, lights, and hitboxes, for debugging.
+DebugRaster() will visualize rays, lights, and hitboxes, for debugging.
 
 Debug triangles will have an id of -1, so drawing them differently can be done in two ways:
 
@@ -40,4 +40,10 @@ z3dpy.rays.append(newRay)
 newLight = z3dpy.Light_Point(0, 0, 0, 0.1, 500)
 
 z3dpy.lights.append(newLight)
+```
+
+It will also draw a Train as a bunch of dots if given.
+
+```python
+for tri in z3dpy.DebugRaster(myTrain):
 ```
