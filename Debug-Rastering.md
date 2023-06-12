@@ -1,4 +1,4 @@
-DebugRaster() will visualize rays, lights, and hitboxes, for debugging.
+DebugRaster() will visualize rays, lights, hitboxes, and dots for debugging.
 
 Debug triangles will have an id of -1, so drawing them differently can be done in two ways:
 
@@ -28,18 +28,20 @@ for tri in z3dpy.DebugRaster():
        #...
 ```
 
-Debug will visualize the rays in the z3dpy.rays list, and the lights in the z3dpy.lights list.
+Rays, Lights, and Dots have a render queue, just like things, and must be added to their lists before they will be drawn.
 
 ```python
 # Ray(startPos, endPos)
 newRay = z3dpy.Ray(z3dpy.CameraGetPos(myCamera), z3dpy.ThingGetPos(myCharacter))
-
 z3dpy.rays.append(newRay)
 
 # Light_Point(x, y, z, FStrength, fRadius)
 newLight = z3dpy.Light_Point(0, 0, 0, 0.1, 500)
-
 z3dpy.lights.append(newLight)
+
+# Dots is just a list of vectors
+newDot = z3dpy.Vector(2, 5, 8)
+z3dpy.dots.append(newDot)
 ```
 
 It will also draw a Train as a bunch of dots if given.
