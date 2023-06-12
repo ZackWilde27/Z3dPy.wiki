@@ -1,8 +1,3 @@
-# Custom Render Pipeline
-Function Version
-
-<br>
-
 This page goes over how to code the render pipeline. An explanation of what each stage does can be found <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Pipeline-Stages">here</a>
 
 The original pipeline is easy to use but doesn't offer much control
@@ -44,7 +39,7 @@ def CustomRenderPipeline(thingList, camera):
     return projected
 
 # Now, when drawing the screen:
-for tri in CustomRenderPipeline([myMesh], myCamera):
+for tri in CustomRenderPipeline([myThing], myCamera):
 ```
 The built-in raster functions do quite a lot of extra features that speed things up, like clipping, and making sure that triangles facing away from the camera are not rendered.
 
