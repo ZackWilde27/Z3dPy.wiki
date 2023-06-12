@@ -7,21 +7,21 @@ def CustomRenderPipeline(meshList, camera):
     zp.SetInternalCamera(camera)
     projected = []
     for m in meshList:
-        transformed = zp.TransformTriangles(m[0], zp.GetMeshRot(m))
+        transformed = zp.TransformTris(zp.MeshGetTris(m), zp.GetMeshRot(m))
         for t in transformed:
             # Code that runs for each transformed triangle
 
-        translated = zp.TranslateTriangles(transformed, zp.GetMeshPos(m))
+        translated = zp.TranslateTris(transformed, zp.GetMeshPos(m))
         for r in translated:
             # Code that runs for each translated triangle
 
-        for i in zp.ViewTriangles(translated):
+        for i in zp.ViewTris(translated):
             # Code that runs for each viewed triangle
 
             viewed.append(i)
 
     viewed.sort(reverse = True, key = zp.triSort)    
-    projected = zp.ProjectTriangles(viewed)
+    projected = zp.ProjectTris(viewed)
         for s in projected:
             # Code that runs for each projected triangle
 
