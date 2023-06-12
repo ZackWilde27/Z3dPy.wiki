@@ -8,7 +8,7 @@ By default, the FOV is 90, but to calculate the constants for other FOVs, call F
 z3dpy.FindHowVars(75)
 ```
 
-FindHowVars() takes some time, so afterwards, take note of the results and call SetHowVars() instead
+FindHowVars() takes some time, so afterwards, take note of the printed results and call SetHowVars() instead
 
 ```python
 # The results for an fov of 75
