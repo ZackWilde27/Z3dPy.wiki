@@ -1,4 +1,4 @@
-# Z3dPy v0.2.0 Wiki
+# Z3dPy v0.2.2 Wiki
 
 ## Documentation
 
