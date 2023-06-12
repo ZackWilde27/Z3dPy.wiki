@@ -11,7 +11,7 @@ while True:
     pygame.display.flip()
 ```
 
-To enable physics, we need to add a physics body to our character, then add the HandlePhysics() function to our loop.
+To enable physics, we need to add a physics body to our character, then add the HandlePhysicsFloor() function to our loop.
 
 ```python
 myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
@@ -20,8 +20,8 @@ z3dpy.ThingSetupPhysics(myCharacter)
 
 while True:
 
-    # HandlePhysics(thingList, floorHeight)
-    z3dpy.HandlePhysics([myCharacter], 2)
+    # HandlePhysicsFloor(thingList, floorHeight)
+    z3dpy.HandlePhysicsFloor([myCharacter], 2)
 
     for tri in RasterThings([myCharacter], myCamera):
         z3dpy.PgDrawTriF(tri, -zp.TriGetNormal(tri)[2], screen, pygame)
@@ -29,20 +29,15 @@ while True:
     pygame.display.flip()
 ```
 
-The HandlePhysics() function needs a list of things to handle, and a floor height, which things will not fall past. (Gravity is built in)
+HandlePhysicsFloor() needs a list of things, and a floor height, which things will not fall past. (Gravity is built in)
 
 Now we can add a jump button for our character.
 
 ```python
-while True:
+keys = pygame.key.get_pressed()
 
-    keys = pygame.key.get_pressed()
-
-    if keys[pygame.K_e]:
-        zp.ThingSetVelocityY(myCharacter, -12)
-
-    # HandlePhysics(thingList, floorHeight)
-    z3dpy.HandlePhysics([myCharacter], 2)
+if keys[pygame.K_e]:
+    zp.ThingSetVelocityY(myCharacter, -12)
 ```
 
 Physics Bodies have 4 variables you can change:
