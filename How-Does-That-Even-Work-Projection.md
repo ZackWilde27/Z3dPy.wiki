@@ -15,4 +15,8 @@ FindHowVars() takes some time, so afterwards, take note of the results and call 
 z3dpy.SetHowVars(0.733063872892536, 1.303224560042964)
 ```
 
-This means that the aspect ratio is locked at 16/9 without some modifications to the module.
+Aspect ratio can be changed with an optional parameter:
+```python
+z3dpy.FindHowVars(75, 9/21)
+```
+Put height over width as a fraction, so 21:9 becomes 9/21
