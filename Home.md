@@ -24,7 +24,7 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/z3dpy-fast">C++ Extension</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPyFast">C++ Extension</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Debug-Rastering">Debug Drawing</a>
 
