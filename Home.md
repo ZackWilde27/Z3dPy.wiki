@@ -32,7 +32,7 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Best-Practices">Best Practices</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/How-Does-That-Even-Work-Projection">How-Does-That-Even-Work Projection</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/How-Does-That-Even-Work-Projection">How Projection</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Pipeline-Stages">Custom Pipeline Stages</a>
 
