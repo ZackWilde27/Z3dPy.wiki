@@ -37,7 +37,7 @@ myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 # Z is forward in this case, so it's placed in front of the camera
 ```
 
-Basic Rastering with Z3dPy takes 3 steps:
+Rendering in Z3dPy is done in 3 steps:
 - Set the internal camera
 - Raster the meshes
 - Draw the triangles
