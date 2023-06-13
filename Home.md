@@ -22,6 +22,8 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Trains">Trains</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Animated-Meshes">Animated Meshes</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPyFast">C++ Extension</a>
