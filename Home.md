@@ -4,15 +4,11 @@
 
 ### Basics
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/3D-in-General">3D in General</a>
-
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object">Camera Object</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Things">Things</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rastering">Rastering</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Debug-Rastering">Debug Rastering</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a>
 
@@ -27,6 +23,10 @@
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Trains">Trains</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/z3dpy-fast">C++ Extension</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Debug-Rastering">Debug Drawing</a>
 
 ### Misc
 
