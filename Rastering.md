@@ -6,6 +6,9 @@ Rastering can be done automatically with different functions depending on what y
 for tri in Raster():
     # Raster the internal list of things
 
+for tri in CRaster():
+    # Raster the internal list of things using the C++ extension
+
 for tri in DebugRaster():
     # Raster the internal list of things, as well as light sources, hitboxes, and other things.
 
@@ -29,10 +32,10 @@ Or if you want custom rastering, the <a href="https://github.com/ZackWilde27/Z3d
 
 <br><br>
 
-Raster() uses an internal render queue, which can be manipulated with AddThing() and RemoveThing()
+Raster() uses an internal list of things, which can be manipulated with AddThing() and RemoveThing()
 ```python
 z3dpy.AddThing(myCharacter)
 
-# Note: Adding a thing adds a pointer. It'll update when OG is changed.
+# Note: It'll update when OG is changed.
 z3dpy.ThingSetPosX(myCharacter, 5)
 ```
