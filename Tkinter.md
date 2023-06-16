@@ -27,7 +27,36 @@ Now we load the mesh, I'll use the built-in susanne.
 myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 ```
 
-Lastly, the draw loop:
+<br>
+
+Rendering 3D in Z3dPy takes 3 steps:
+- Set the internal camera
+- Rastering
+- Drawing Triangles
+
+Rastering and Drawing have different functions for certain use-cases
+
+```python
+# Set the internal camera
+zp.SetInternalCamera(myCamera)
+
+# Rastering
+for tri in zp.RasterMeshList([myMesh]):
+    # Drawing Triangles
+    zp.TkDrawTriF(tri, 1.0, canvas)
+```
+
+In this case, I want the colour of the triangle to represent it's normal value:
+
+```python
+for tri in zp.RasterMeshList([myMesh]):
+    normal = zp.TriGetNormal(tri)
+    zp.TkDrawTriRGBF(tri, normal, canvas)
+```
+
+<br>
+
+Lastly, chuck it in a loop:
 ```python
 while True:
     # Render 3D
@@ -36,6 +65,7 @@ while True:
 
     # Update display afterwards
     root.update()
+    # Clear the screen for the next loop
     canvas.delete("all")
 
     # Rotate Mesh
