@@ -12,7 +12,7 @@ canvas = tk.Canvas(width=1280, height=720, background="black")
 canvas.pack()
 ```
 
-Next we'll create our camera, matching the tkinter canvas.
+Next create a camera, matching the tkinter canvas.
 ```python
 # z3dpy.Camera(x, y, z, screenWidth, screenHeight)
 myCamera = zp.Camera(0, 0, 0, 1280, 720)
@@ -21,7 +21,7 @@ myCamera = zp.Camera(0, 0, 0, 1280, 720)
 zp.SetInternalCamera(myCamera)
 ```
 
-Now we load the mesh, I'll use the built-in susanne.
+Now load a mesh to draw, I'll use the built-in susanne.
 ```python
 # LoadMesh(filename, x, y, z)
 myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
