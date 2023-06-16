@@ -1,14 +1,4 @@
-# Installation Guide
-My library does not come with a display, so you'll need Pygame, or Tkinter or something
-
-Then, copy the z3dpy.py file into your script's directory and import it with
-```python
-import z3dpy as zp
-```
-
 # Getting Started
-
-This tutorial will result in a rotating model in front of the camera.
 
 We'll import the engine and use pygame for our screen.
 
