@@ -64,15 +64,9 @@ Lastly, chuck it in a loop.
 # This only needs to be done per frame if the camera's going to move.
 zp.SetInternalCamera(myCamera)
 
-# Raster Loop
-done = False
+while True:
 
-while not done:
-    # more PyGame Stuff
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            done = True    
-    clock.tick(30)
+    # Clear the screen before drawing
     screen.fill("black")
     
     for tri in zp.RasterMeshList([myMesh], myCamera):
@@ -105,15 +99,12 @@ myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 
 zp.SetInternalCamera(myCamera)
 
-# Raster Loop
-done = False
-
-while not done:
-    # more PyGame Stuff
+while True:
+    # more PyGame stuff to prevent freezing
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            done = True    
-    clock.tick(30)
+            pygame.quit()
+
     screen.fill("black")
     
     for tri in zp.RasterMeshList([myMesh]):
