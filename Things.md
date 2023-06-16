@@ -47,7 +47,7 @@ z3dpy.ThingSetCollision(myThing, 2, 0, 1, 1)
 # Height of cylinder or cube
 
 
-# Now collisions can be handled either manually or with the physics system.
+# Collisions can be handled either manually or with the physics system.
 
 # Manually:
 for collision in z3dpy.GatherCollisions([myThing, myOtherThing]):
