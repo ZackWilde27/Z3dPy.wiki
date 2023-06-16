@@ -2,9 +2,11 @@ Table of Contents:
 - Object Functions
     - Triangles
     - Meshes
+    - AnimMeshes
     - Things
     - Lights
     - Rays
+    - Trains
     - Cameras
 - Raster Functions
 - Vector Functions
@@ -13,6 +15,7 @@ Table of Contents:
 - Matrix Functions
 - Mesh Functions
 - Collisions and Physics Functions
+- Train Functions
 - Drawing and Shader Functions
     - PyGame
     - Tkinter
@@ -34,42 +37,52 @@ These functions are for setting and accessing variables inside "objects"
 
 <br>
 
-## TriangleGetNormal(tri) -> vector
+## TriGetNormal(tri) -> vector
 returns the current normal of the triangle. GetNormal() will calculate a new normal, which after viewing/projecting may not be accurate.
 
 <br>
 
-## TriangleSetNormal(tri, vector) -> void
+## TriSetNormal(tri, vector) -> void
 sets the normal of the triangle (set automatically during rasterization)
 
 <br>
 
-## TriangleGetColour(tri) -> vector
+## TriGetColour(tri) -> vector
 returns the colour of the triangle.
 
 <br>
 
-## TriangleSetColour(tri, vector) -> void
+## TriSetColour(tri, vector) -> void
 sets the colour of the triangle (set automatically during rasterization)
 
 <br>
 
-## TriangleGetWPos(tri) -> vector
+## TriGetWPos(tri) -> vector
 returns the world position of the triangle
 
 <br>
 
-## TriangleSetWPos(tri, vector) -> void
+## TriSetWPos(tri, vector) -> void
 sets the world position of a triangle (set automatically during rasterization)
 
 <br>
 
-## TriangleGetId(tri) -> int
+## TriGetShade(tri) -> float
+returns the baked shade of the triangle
+
+<br>
+
+## TriSetShade(tri, FShade) -> void
+sets the baked shade of a triangle, from 0-1
+
+<br>
+
+## TriGetId(tri) -> int
 returns the id of the triangle
 
 <br>
 
-## TriangleSetId(tri, id) -> void
+## TriSetId(tri, id) -> void
 sets the id of a triangle (set automatically during rasterization)
 
 <br>
@@ -145,6 +158,42 @@ sets the id of the mesh
 
 ## MeshGetId(mesh) -> int
 returns the id of the mesh
+
+<br>
+
+## AnimMeshes
+
+<br>
+
+## AnimMeshGetFrame(animMesh) -> int
+returns the frame counter, the current frame being played
+
+<br>
+
+## AnimMeshSetFrame(animMesh, iFrame) -> void
+sets the frame counter
+
+<br>
+
+## AnimMeshIncFrame(animMesh) -> void
+increments the frame counter
+
+<br>
+
+## AnimMeshDecFrame(animMesh) -> void
+decrements the frame counter
+
+<br>
+
+## AnimMeshSetFrameFunc(animMesh, iFrame, function) -> void
+sets the function to be run on iFrame of animation
+
+<br>
+
+## AnimMeshSetFrameNext(animMesh, iFrame, iNext) -> void
+sets the frame that is played after iFrame
+
+used to create looping animations
 
 <br>
 
@@ -274,6 +323,11 @@ sets the id of a thing
 
 ## ThingGetId(thing) -> int
 returns the id of a thing
+
+<br>
+
+## ThingIncFrames(thing) -> void
+increments the frame counter of all animMeshes in a thing
 
 <br>
 
@@ -412,6 +466,11 @@ returns the bounciness of a thing
 
 <br>
 
+## ThingStop(thing) -> void
+sets velocity and acceleration of a thing to 0
+
+<br>
+
 ## Lights
 
 <br>
@@ -423,6 +482,21 @@ returns the position of a light
 
 ## LightSetPos(light, vector) -> void
 sets the position of a light
+
+<br>
+
+## LightSetPosX(light, x) -> void
+sets the x position of a light
+
+<br>
+
+## LightSetPosY(light, y) -> void
+sets the y position of a light
+
+<br>
+
+## LightSetPosZ(light, z) -> void
+sets the z position of a light
 
 <br>
 
@@ -446,6 +520,16 @@ sets the radius of a thing
 
 <br>
 
+## LightSetUserVar(light, any) -> void
+sets the user variable of a light
+
+<br>
+
+## LightGetUserVar(light) -> any
+returns the user variable of a light
+
+<br>
+
 ## Rays
 
 <br>
@@ -453,17 +537,30 @@ sets the radius of a thing
 ## RayGetStart(ray) -> vector
 returns the start position of a ray
 
+<br>
+
 ## RaySetStart(ray, vector) -> void
 sets the start position of a ray
+
+<br>
 
 ## RayGetDirection(ray) -> vector
 returns the direction of a ray
 
+<br>
+
 ## RayGetEnd(ray) -> vector
 returns the end position of a ray
 
+<br>
+
 ## RaySetEnd(ray, vector) -> void
 sets the end position of a ray
+
+<br>
+
+## RayGetLength(ray) -> float
+returns the length of a ray
 
 <br>
 
@@ -518,6 +615,21 @@ divides the camera's position by a float
 
 ## CameraGetPos(cam) -> vector
 returns the position of a camera
+
+<br>
+
+## CameraGetPosX(camera) -> float
+returns the x position of a camera
+
+<br>
+
+## CameraGetPosY(camera) -> float
+returns the y position of a camera
+
+<br>
+
+## CameraGetPosZ(camera) -> float
+returns the z position of a camera
 
 <br>
 
@@ -586,16 +698,6 @@ returns the rotation of a camera
 
 <br>
 
-## CameraSetFOV(cam, fov) -> void
-sets the FOV of a camera, as well as some other constants for rendering.
-
-<br>
-
-## CameraGetFOV(cam) -> float
-returns the FOV of a camera
-
-<br>
-
 ## CameraGetScH(cam) -> int
 returns the screen height of the camera
 
@@ -637,7 +739,7 @@ sets the direction a camera will look
 <br>
 
 ## CameraSetTargetFP(cam) -> void
-uses the camera's rotation vector to determine target direction, for an easy first person camera.
+uses the camera's rotation to determine target direction, for an easy first person camera.
 
 <br>
 
@@ -653,6 +755,16 @@ returns the direction a camera is looking
 
 ## CameraGetRightVector(cam) -> vector
 returns the direction to the right of the camera.
+
+<br>
+
+## CameraSetUserVar(camera, any) -> void
+sets the user variable of a camera
+
+<br>
+
+## CameraGetUserVar(camera) -> any
+returns the user variable
 
 <br>
 
@@ -1014,24 +1126,37 @@ returns the built-in z3dpy mesh
 
 <br><br>
 
-## GatherCollisions(thingList) -> list
+## GatherCollisions(thingList) -> collisionList
 returns a list of things that are colliding
 
 <br>
 
-## BasicHandleCollisions(thingList) -> void
+## BasicHandleCollisions(collision) -> void
 takes the list from GatherCollisions() and sets the position of things to try and separate them.
 
 <br>
 
-## HandlePhysics(thingList, *floorHeight) -> void
+## HandlePhysicsFloor(thingList, *floorHeight) -> void
 sets the position of things based on their physics calculations. Gravity is included, so there's a floor that things won't fall past. (0 unless specified.)
+
+<br>
+
+## HandlePhysicsTrain(thingList, train) -> void
+same as HandlePhysicsFloor() except uses a train to determine height.
 
 <br>
 
 ## PhysicsCollisions(thingList) -> void
 will GatherCollisions(), then applies velocity to separate any collisions. Will only push objects that have a physics body.
 
+<br><br>
+
+# Train Functions
+
+<br><br>
+
+## BakeTrain(train, *iPasses, *FStrength, *fAmplitude) -> void
+blurs terrain into smooth hills. overwrites the original. 
 
 <br><br>
 
@@ -1043,27 +1168,37 @@ will GatherCollisions(), then applies velocity to separate any collisions. Will 
 
 <br>
 
-## PgDrawTriangleRGB(tri, vector, surface, pygame) -> void
+## PgDrawTriFL(tri, surface, pygame) -> void
+draws a triangle to a PyGame surface, with dynamic flat lighting
+
+<br>
+
+## PgDrawTriFLB(tri, surface, pygame) -> void
+draws a triangle to a PyGame surface, with baked flat lighting.
+
+<br>
+
+## PgDrawTriRGB(tri, vector, surface, pygame) -> void
 draws a triangle to a PyGame surface. it's a vector so xyz is rgb
 
 <br>
 
-## PgDrawTriangleRGBF(tri, vector, surface, pygame) -> void
+## PgDrawTriRGBF(tri, vector, surface, pygame) -> void
 draws a triangle to a PyGame surface. converts 0-1 to 0-255
 
 <br>
 
-## PgDrawTriangleF(tri, f, surface, pygame) -> void
+## PgDrawTriF(tri, f, surface, pygame) -> void
 draws a triangle to a PyGame surface. uses the float for all channels, so it's grayscale
 
 <br>
 
-## PgDrawTriangleS(tri, f, surface, pygame) -> void
+## PgDrawTriS(tri, f, surface, pygame) -> void
 draws a triangle to a PyGame surface. multiplies the float by the triangle's colour to produce shading
 
 <br>
 
-## PgDrawTriangleOutl(tri, vector, surface, pygame) -> void
+## PgDrawTriOutl(tri, vector, surface, pygame) -> void
 draws a triangle to a PyGame surface. only draws the outline and converts 0-1 to 0-255
 
 <br>
@@ -1072,27 +1207,37 @@ draws a triangle to a PyGame surface. only draws the outline and converts 0-1 to
 
 <br>
 
-## TkDrawTriangleRGB(tri, vector, canvas) -> void
+## TkDrawTriFL(tri, canvas) -> void
+draws a triangle to a Tkinter canvas, with dynamic flat lighting
+
+<br>
+
+## TkDrawTriFLB(tri, canvas) -> void
+draws a triangle to a Tkinter canvas, with baked flat lighting
+
+<br>
+
+## TkDrawTriRGB(tri, vector, canvas) -> void
 draws a triangle to a Tkinter canvas. it's a vector so xyz is rgb
 
 <br>
 
-## TkDrawTriangleRGBF(tri, vector, surface, pygame) -> void
+## TkDrawTriRGBF(tri, vector, surface, pygame) -> void
 draws a triangle to a Tkinter canvas. converts 0-1 to 0-255
 
 <br>
 
-## TkDrawTriangleF(tri, f, surface, pygame) -> void
+## TkDrawTriF(tri, f, surface, pygame) -> void
 draws a triangle to a Tkinter canvas. uses the float for all channels, so it's grayscale
 
 <br>
 
-## TkDrawTriangleS(tri, f, surface, pygame) -> void
+## TkDrawTriS(tri, f, surface, pygame) -> void
 draws a triangle to a Tkinter canvas. multiplies the float by the triangle's colour to produce shading
 
 <br>
 
-## TkDrawTriangleOutl(tri, vector, surface, pygame) -> void
+## TkDrawTriOutl(tri, vector, surface, pygame) -> void
 draws a triangle to a Tkinter canvas. only draws the outline and converts 0-1 to 0-255
 
 <br>
@@ -1101,8 +1246,13 @@ draws a triangle to a Tkinter canvas. only draws the outline and converts 0-1 to
 
 <br>
 
-## FlatLighting(tri, *drawRay) -> float
-returns the shade of a triangle, using some lighting calculations. optionally you can specify whether or not to add to the global rays list for drawing. (False by default)
+## CheapLightingCalc(tri, *drawRay) -> float
+returns the shade of a triangle, using cheap direction based lighting. optionally you can specify whether or not to add to the global rays list for drawing. (False by default)
+
+<br>
+
+## ExpensiveLightingCalc(tri) -> float
+returns the shade of a triangle, using an expensive technique that checks for shadows.
 
 <br>
 
@@ -1121,12 +1271,12 @@ technically Rastering is converting triangles to lines or pixels, so here are th
 
 <br>
 
-## TriangleToLines(tri) -> tuple
+## TriToLines(tri) -> tuple
 returns a tuple of lines to draw, given a triangle. Each line is a ray, with a start position and end position.
 
 <br>
 
-## TriangleToPixels(tri) -> tuple
+## TriToPixels(tri) -> tuple
 returns a tuple of pixels to draw, given a triangle. Each line is a Vector2, with an x and y
 
 <br><br>
@@ -1139,22 +1289,22 @@ The above functions do pretty much everything in one function. Does all the matr
 
 <br>
 
-## TransformTriangles(triangleList, rotation) -> triangle list
+## TransformTris(triangleList, rotation) -> triangle list
 returns a list of rotated triangles. given a list of triangles, the new rotation, and camera object.
 
 <br>
 
-## TranslateTriangles(triangleList, position) -> triangle list
+## TranslateTris(triangleList, position) -> triangle list
 returns a list of translated triangles, given a list of triangles, the new position, and camera object.
 
 <br>
 
-## ViewTriangles(triangleList) -> triangle list
+## ViewTris(triangleList) -> triangle list
 returns the list of viewed triangles, given a list of triangles, and camera object.
 
 <br>
 
-## ProjectTriangles(triangleList) -> triangle list
+## ProjectTris(triangleList) -> triangle list
 returns the list of projected triangles, given a list of triangles, and camera object.
 
 <br>
