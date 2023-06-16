@@ -850,6 +850,21 @@ returns the dot product of 2 vectors
 
 <br>
 
+## VectorFloor(vector) -> vector
+returns the vector with each axis math.floor()'d
+
+<br>
+
+## VectorABS(vector) -> vector
+returns a vector with each axis abs()'d
+
+<br>
+
+## VectorComb(vector) -> float
+returns the axis of a vector added together
+
+<br>
+
 ## VectorRotateX(vector, degrees) -> vector
 returns the vector rotated around the x axis
 
@@ -870,8 +885,18 @@ returns true if the vectors are equal
 
 <br>
 
+## VectorCompare(vector1, vector2) -> bool
+returns wether or not vector1 is greater than vector2
+
+<br>
+
 ## VectorNegate(vector) -> vector
 returns the negated vector
+
+<br>
+
+## VectorPureDirection(vector) -> vector
+returns a vector with the strongest axis being 1, others are 0
 
 <br>
 
