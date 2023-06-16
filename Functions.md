@@ -201,6 +201,16 @@ used to create looping animations
 
 <br>
 
+## AddThing(thing) -> void
+adds a thing to the internal list
+
+<br>
+
+## RemoveThing(thing) -> void
+removes a thing from the internal list
+
+<br>
+
 ## ThingSetPos(thing, vector) -> void
 sets the position of a thing
 
