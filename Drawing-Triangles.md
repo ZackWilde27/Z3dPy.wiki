@@ -57,8 +57,9 @@ z3dpy.TkDrawTriFLB(tri, canvas)
 ```python
 z3dpy.PgPixelShader(tri, pixelArray, pygame)
 ```
+This one shows off the speed of Python, or should I say lack thereof
 
-
+<br>
 
 But, you may need to draw them manually, in which case:
 
