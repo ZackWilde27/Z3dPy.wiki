@@ -7,14 +7,15 @@ Meshes have their own position and rotation, so think of it like a global and lo
 Translation happens after rotation, so positional offsets are in world space, not considering rotation.
 
 ```python
-# z3dpy.LoadMesh(filename)
+# LoadMesh(filename)
 myMesh = z3dpy.LoadMesh("z3dpy/mesh/susanne.obj")
-# optionally you can specify location and scale:
-# z3dpy.LoadMesh(filename, x, y, z, sclX, sclY, sclZ)
 
+# Thing(meshList, x, y, z)
 myThing = z3dpy.Thing([myMesh], 25, 1, 7)
 
+# ThingSetRot(thing, vector)
 z3dpy.ThingSetRot(myThing, [90, 0, 0])
+
 print(z3dpy.ThingGetPos(myThing))
 ```
 
