@@ -6,6 +6,8 @@ Meshes have their own position and rotation, so think of it like a global and lo
 
 Translation happens after rotation, so positional offsets are in world space, not considering rotation.
 
+## Creating Things
+
 ```python
 # LoadMesh(filename)
 myMesh = z3dpy.LoadMesh("z3dpy/mesh/susanne.obj")
@@ -19,21 +21,71 @@ z3dpy.ThingSetRot(myThing, [90, 0, 0])
 print(z3dpy.ThingGetPos(myThing))
 ```
 
+## Hitboxes
+
 Things can be given a hitbox for gathering collisions:
 
 ```python
 z3dpy.ThingSetupHitbox(myThing)
 
-# Now we can customize the hitbox
+
 # ThingSetCollision(thing, type, id, radius, height)
 z3dpy.ThingSetCollision(myThing, 2, 0, 1, 1)
+# These are also optional parameters for ThingSetupHitbox()
+
+# Type:
+# 0 is sphere, 1 is cylinder, and 2 is cube
+# I'd go with cube as it's the most stable
+
+# Id:
+# 2 things will only collide if their IDs match.
+
+# Radius:
+# Radius of the sphere/cylinder or length/width of cube
+
+# Height:
+# Height of cylinder or cube
+
+
+# Now collisions can be handled either manually or with the physics system.
+
+# Manually:
+for collision in z3dpy.GatherCollisions([myThing, myOtherThing]):
+    thing1 = collision[0]
+    thing2 = collision[1]
+    # Your code here
+
 ```
 Details can be found on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">collisions</a> page
+
+## Physics
 
 Things can also be given a physics body for simulating physics:
 
 ```python
 z3dpy.ThingSetupPhysics(myThing)
+
+while True:
+    # HandlePhysicsFloor(thingList, floorHeight)
+    z3dpy.HandlePhysicsFloor([myThing], 0)
 ```
+
+The physics system also does collisions.
+
+```python
+z3dpy.ThingSetupPhysics(myThing)
+
+z3dpy.ThingSetupHitbox(myThing)
+
+while True:
+    # HandlePhysicsFloor(thingList, floorHeight)
+    z3dpy.HandlePhysicsFloor([myThing], 0)
+
+    # PhysicsCollisions(thingList)
+    z3dpy.PhysicsCollisions([myThing, myOtherThing])
+```
+
+PhysicsCollisions() will GatherCollisions(), then applies an outward force to whichever ones have physics bodies
+
 Details can be found on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">physics</a> page
  
