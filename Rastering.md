@@ -30,7 +30,7 @@ for tri in RasterPt2(triangleList):
 
 Or if you want custom rastering, the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a> can be used to replace these functions
 
-<br><br>
+<br>
 
 Raster() uses an internal list of things, which can be manipulated with AddThing() and RemoveThing()
 ```python
