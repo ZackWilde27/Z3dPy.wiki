@@ -58,7 +58,7 @@ for tri in zp.RasterMeshList([myMesh]):
 pygame.display.flip()
 ```
 
-That is enough to draw one frame, next is to chuck it in a loop.
+Lastly, chuck it in a loop.
 
 ```python
 # This only needs to be done per frame if the camera's going to move.
