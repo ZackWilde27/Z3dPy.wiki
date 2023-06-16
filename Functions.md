@@ -781,7 +781,7 @@ returns a list of triangles to draw to the screen, given a list of meshes, and a
 
 sorting method has 3 options: triSortAverage, triSortFurthest, and triSortClosest.
 
-reverseSort is wether or not to reverse sorting. Should be True, except when using the PixelShader
+reverseSort is wether or not to reverse sorting. Should be True, except when using the PgPixelShader
 
 <br>
 
@@ -790,13 +790,23 @@ returns a list of triangles to draw to the screen, given a list of things, and a
 
 <br>
 
-## RasterThingsStatic(thingList, *sortingMethod, *reverseSort) -> triangle list
-same thing as RasterThings() but skips calculating rotation.
+## Raster(*sortingMethod, *reverseSort) -> triangle list
+same thing as RasterThings() but uses the internal list
 
 <br>
 
-## DebugRasterThings(thingList, *sortingMethod, *reverseSort) -> triangle list
+## DebugRaster(*train, *sortingMethod, *reverseSort) -> triangle list
 returns a list of triangles to draw to the screen, including hitboxes, lights, rays, and other debug things.
+
+<br>
+
+## CRaster(*sortingMethod, *reverseSort) -> triangle list
+returns a list of triangles to draw to the screen, rendered with the C++ extension
+
+<br>
+
+## CRasterThings(*sortingMethod, *reverseSort) -> triangle list
+same as RasterThings(), but using the C++ extension
 
 <br>
 
