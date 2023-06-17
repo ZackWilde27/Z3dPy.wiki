@@ -21,34 +21,26 @@ Up vector normally remains the same, but it can also be changed
 ```python
 # Third person camera
 
-
-# Function Version:
 z3dpy.CameraSetTargetLocation(myCamera, z3dpy.ThingGetPos(myCharacter))
-
-# OOP Version:
-myCamera.SetTargetLocation(myCharacter.pos)
-
 
 # First person camera
 
-
-# Function Version:
 z3dpy.CameraSetTargetVector(myCamera, [0, 0, 1])
 
-
-# OOP Version:
-myCamera.SetTargetVector(z3dpy.Vector(0, 0, 1))
-
-
-
-# Function version also has SetTargetFP(), which uses the camera rotation to get the target.
+# For an easier First person camera, I've also added SetTargetFP()
+# Uses camera's rotation values to determine target
 z3dpy.CameraSetTargetFP(myCamera)
+
+
+# OOP Versions:
+myCamera.SetTargetLocation(myCharacter.pos)
+
+myCamera.SetTargetVector(z3dpy.Vector(0, 0, 1))
 ```
 
 You'll need to update the camera target per frame, although technically it only needs to update when the spot it's looking at should update.
 
 ## FOV / Aspect Ratio
-Function version only
 
 Because of the switch to how-projection, FOV and Aspect Ratio are handled by constants. To change either of these, calculate new constants:
 
