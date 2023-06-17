@@ -63,9 +63,9 @@ Update 2
 
 * The default triSortAverage sorts triangles by their center point's distance from the camera, which can cause mistakes with larger triangles. Sorting method can be specified when calling raster functions
 
-* -Y is up, I know.
+* -Y is up
 
-* I'm Canadian, it's spelled colour.
+* I'm Canadian, so functions involving colour are spelled like that.
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/OOP-Wiki">Object-Oriented Version</a>
 
