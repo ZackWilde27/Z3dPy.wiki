@@ -16,7 +16,7 @@ If you want a first person camera, use CameraSetTargetFP(camera) or CameraSetTar
 
 If you want a third person camera, use CameraSetTargetLocation(camera, vector)
 
-Up vector normally remains the same, but if your game needs it: CameraSetUpVector(camera, vector)
+Up vector normally remains the same, but it can also be changed
 
 ```python
 # Third person camera
