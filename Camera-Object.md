@@ -45,9 +45,7 @@ myCamera.SetTargetVector(z3dpy.Vector(0, 0, 1))
 z3dpy.CameraSetTargetFP(myCamera)
 ```
 
-If your target is a static vector, the camera will continue looking at the same spot when the camera moves.
-
-You'll need to update the camera target when the camera moves, or per frame.
+You'll need to update the camera target per frame, although technically it only needs to update when the spot it's looking at should update.
 
 ## FOV / Aspect Ratio
 Function version only
