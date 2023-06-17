@@ -25,6 +25,7 @@ z3dpy.CameraSetTargetLocation(myCamera, z3dpy.ThingGetPos(myCharacter))
 
 # First person camera
 
+# SetTargetVector() takes a normalized vector, meaning it goes from -1 to 1 to indicate direction.
 z3dpy.CameraSetTargetVector(myCamera, [0, 0, 1])
 
 # For an easier First person camera, I've also added SetTargetFP()
@@ -38,7 +39,7 @@ myCamera.SetTargetLocation(myCharacter.pos)
 myCamera.SetTargetVector(z3dpy.Vector(0, 0, 1))
 ```
 
-You'll need to update the camera target per frame, although technically it only needs to update when the spot it's looking at should update.
+You'll need to update the target per frame if the camera's going to move, or it'll continue looking at the same spot.
 
 ## FOV / Aspect Ratio
 
