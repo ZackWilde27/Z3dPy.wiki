@@ -6,7 +6,11 @@ Update 2
 
 ### Basics
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object">Camera Object</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started - PyGame</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Getting Started - Tkinter</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object">Cameras</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Things">Things</a>
 
