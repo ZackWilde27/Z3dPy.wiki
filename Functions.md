@@ -975,7 +975,7 @@ Shortcut instead of VectorSub-ing each point
 <br>
 
 ## TriangleMul(triangle, vector) -> triangle
-You probably get the point
+You get the point
 
 <br>
 
