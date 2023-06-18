@@ -18,7 +18,7 @@ To draw rays, add them to the internal rays list, then call DebugRaster()
 z3dpy.rays.append(myRay)
 
 for tri in z3dpy.DebugRaster():
-    # Debug triangles, like rays and lights will have an id of -1
+    # Debug items will have an id of -1
     if z3dpy.TriGetId(tri) == -1:
         z3dpy.PgDrawTriOutl(tri, [1, 0, 0], screen, pygame)
     else:
