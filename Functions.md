@@ -203,13 +203,13 @@ used to create looping animations
 
 <br>
 
-## AddThing(thing) -> void
-adds a thing to the internal list
+## AddThing(thing *iLayer) -> void
+adds a thing to the internal list, defaulting to the third layer
 
 <br>
 
-## RemoveThing(thing) -> void
-removes a thing from the internal list
+## RemoveThing(thing *iLayer) -> void
+removes a thing from the internal list, defaulting to the third layer
 
 <br>
 
