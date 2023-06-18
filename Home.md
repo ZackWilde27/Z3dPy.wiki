@@ -22,7 +22,7 @@ Update 2
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Lighting">Lighting</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">Physics Engine</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">Physics</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">Collisions</a>
 
