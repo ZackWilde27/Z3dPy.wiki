@@ -18,7 +18,7 @@ clock = pygame.time.Clock()
 myCamera = zp.Camera(0, 0, 3, 1280, 720)
 ```
 
-I've found that moving the camera is good enough, no need to change targets.
+I've found that moving the camera is good enough, so I'll leave it facing forwards.
 
 <br>
 
@@ -100,6 +100,9 @@ while True:
 
     # HandlePhysics(thingList, floorHeight)
     zp.HandlePhysics([bird], 5)
+
+    # Make sure the camera continues looking forward when it moves
+    zp.CameraSetTargetVector(myCamera, [0, 0, 1])
 
     zp.SetInternalCamera(myCamera)
     
@@ -233,6 +236,8 @@ while not done:
     zp.ThingSubPos(pipe, [0.2, 0, 0])
     if myList[2].pos.x <= -8:
         SpawnPipePair(rand.random() * 3 + 1)
+
+    zp.CameraSetTargetVector(myCamera, [0, 0, 1])
 
     zp.SetInternalCamera(myCamera)
     
