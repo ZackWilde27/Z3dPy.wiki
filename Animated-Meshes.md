@@ -32,7 +32,7 @@ Inspired by Doom, AI can be handled by setting functions and creating loop point
 def AI():
     if z3dpy.DistanceBetweenVectors(z3dpy.ThingGetPos(myCharacter), z3dpy.ThingGetPos(enemy)) < 50:
         z3dpy.AnimMeshSetFrame(myAnim, 6)
-        AttackPlayer()
+        # Your code here
 
 z3dpy.AnimMeshSetFrameFunc(myAnim, 4, AI)
 
@@ -41,5 +41,3 @@ z3dpy.AnimMeshSetFrameNext(myAnim, 5, 1)
 ```
 
 I wrote this example assuming that frame 1-5 is a walk animation, and 6+ is an attack animation or something
-
-
