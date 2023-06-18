@@ -52,7 +52,11 @@ print(myVector4[2] + myVector4[3])
 A vector containing UV information and normal
 <br>
 
-[0] - [2] are the x, y, and z, [3] is the normal, and [4] is the UV
+[0] - [2] are the x, y, and z
+<br>
+[3] is the normal
+<br>
+[4] is the UV
 
 ```python
 # VectorUV(x, y, z)
@@ -67,7 +71,17 @@ myVectorUV[4] = z3dpy.Vector2(15.0, 30.0)
 A triangle is made up of 3 vectors
 <br>
 
-[0] - [2] are the 3 points, [3] is the normal, [4] is a user variable, [5] is colour, [6] is world position, and [7] is Id
+[0] - [2] are the 3 points
+<br>
+[3] is the normal
+<br>
+[4] is world position
+<br>
+[5] is baked shade
+<br>
+[6] is colour
+<br>
+[7] is id
 
 ```python
 # Tri(v1, v2, v3)
@@ -83,7 +97,19 @@ A mesh is composed of a list of triangles, and has it's own x, y, and z
 
 <br>
 
-[0] is the list of triangles, [1] is the position, [2] is the rotation, [3] is the colour, and [4] is the id
+[0] is the list of triangles
+<br>
+[1] is the position
+<br>
+[2] is the rotation
+<br>
+[3] is the colour
+<br>
+[4] is the id
+<br>
+[5] is always -1 to indicate it's not an animMesh
+<br>
+[6] is the user variable
 
 ```python
 # Mesh(triangleList, x, y, z)
@@ -96,9 +122,52 @@ myMesh[3] = [255, 0, 0]
 ```
 <br>
 
+## z3dpy.Frame(tris, iNext, function)
+A Frame is a simplified mesh for animMeshes.
+
+<br>
+
+[0] is the list of tris
+<br>
+[1] is the frame to jump to (-1 means no change)
+<br>
+[2] is the function that is performed on that frame
+
+## z3dpy.AnimMesh(frames, x, y, z)
+an AnimMesh is the same as a mesh except instead of a list of tris, it's a list of frames.
+
+<br>
+
+[0] is the list of frames
+<br>
+[1] is the position
+<br>
+[2] is rotation
+<br>
+[3] is colour
+<br>
+[4] is id
+<br>
+[5] is frame number
+<br>
+[6] is the user variable
+
+```python
+myAnimMesh = z3dpy.LoadAnimMesh("directory-to-obj.obj")
+
+# Setting location
+myAnimMesh[1] = [25, 30, 35]
+
+# Setting colour
+myAnimMesh[3] = (255, 0, 0)
+
+# Printing the frame that is jumped to after frame 4, or -1
+print(myAnimMesh[0][3][1])
+```
+<br>
+
 ## z3dpy.Thing(meshes, x, y, z)
 A Thing is what you would typically refer to as an object, it can have multiple meshes and supports collisions.
-For a single mesh, simply put it in a list with [myMesh]
 
 Since meshes have their own pos and rot, think of it like a global and relative transform.
 
@@ -110,11 +179,15 @@ Since meshes have their own pos and rot, think of it like a global and relative 
 <br>
 [2] is rotation
 <br>
-[3] is object id
+[3] is hitbox
 <br>
-[4] is the hitbox "object"
+[4] is physics body
 <br>
-[5] is the physics "object"
+[5] is wether or not it's movable
+<br>
+[6] is the internal id
+<br>
+[7] is the user variable
 
 ```python
 # Thing(meshList, x, y, z)
