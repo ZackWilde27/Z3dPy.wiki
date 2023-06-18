@@ -31,12 +31,6 @@ z3dpy.CameraSetTargetVector(myCamera, [0, 0, 1])
 # For an easier First person camera, I've also added SetTargetFP()
 # Uses camera's rotation values to determine target
 z3dpy.CameraSetTargetFP(myCamera)
-
-
-# OOP Versions:
-myCamera.SetTargetLocation(myCharacter.pos)
-
-myCamera.SetTargetVector(z3dpy.Vector(0, 0, 1))
 ```
 
 You'll need to update the target per frame if the camera's going to move, or it'll continue looking at the same spot.
@@ -46,6 +40,8 @@ You'll need to update the target per frame if the camera's going to move, or it'
 Because of the switch to how-projection, FOV and Aspect Ratio are handled by constants. To change either of these, calculate new constants:
 
 ```python
+# FOV is 90 by default
+
 # For an FOV of 75
 z3dpy.FindHowVars(75)
 
@@ -70,17 +66,6 @@ z3dpy.CameraSetNCl(myCamera, 0.5)
 z3dpy.CameraSetFCl(myCamera, 1200)
 
 print(z3dpy.CameraGetNCl(myCamera))
-
-
-# OOP Version:
-
-myCamera.fov = 75
-myCamera.nc = 0.5
-myCamera.fc = 1200
-
-print(myCamera.fov)
-
-print(myCamera.nc)
 
 ```
 
