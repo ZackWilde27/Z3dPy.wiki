@@ -8,7 +8,6 @@ Table of Contents:
     - Rays
     - Trains
     - Cameras
-- Raster Functions
 - Vector Functions
 - VectorUV Functions
 - Triangle Functions
@@ -16,6 +15,7 @@ Table of Contents:
 - Mesh Functions
 - Collisions and Physics Functions
 - Train Functions
+- Raster Functions
 - Drawing and Shader Functions
     - PyGame
     - Tkinter
@@ -38,7 +38,9 @@ These functions are for setting and accessing variables inside "objects"
 <br>
 
 ## TriGetNormal(tri) -> vector
-returns the current normal of the triangle. GetNormal() will calculate a new normal, which after viewing/projecting may not be accurate.
+returns the normal of the triangle.
+
+TriGetNormal() will retrieve the normal, wheras GetNormal() will calculate a new one.
 
 <br>
 
@@ -778,52 +780,6 @@ returns the user variable
 
 <br>
 
-# Raster Functions
-<br>
-
-## SetInternalCamera(camera) -> void
-computes the view matrix for the ViewTriangles stage of rendering. This needs to be done when the camera moves or otherwise changes.
-
-<br>
-
-## RasterMeshList(meshList, *sortingMethod, *reverseSort) -> triangle list
-returns a list of triangles to draw to the screen, given a list of meshes, and a camera to render from.
-
-sorting method has 3 options: triSortAverage, triSortFurthest, and triSortClosest.
-
-reverseSort is wether or not to reverse sorting. Should be True, except when using the PgPixelShader
-
-<br>
-
-## RasterThings(thingList, *sortingMethod, *reverseSort) -> triangle list
-returns a list of triangles to draw to the screen, given a list of things, and a camera to render from.
-
-<br>
-
-## Raster(*sortingMethod, *reverseSort) -> triangle list
-same thing as RasterThings() but uses the internal list
-
-<br>
-
-## DebugRaster(*train, *sortingMethod, *reverseSort) -> triangle list
-returns a list of triangles to draw to the screen, including hitboxes, lights, rays, and other debug things.
-
-<br>
-
-## CRaster(*sortingMethod, *reverseSort) -> triangle list
-returns a list of triangles to draw to the screen, rendered with the C++ extension
-
-<br>
-
-## CRasterThings(*sortingMethod, *reverseSort) -> triangle list
-same as RasterThings(), but using the C++ extension
-
-<br>
-
-Drawing functions can be found <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">here</a>
-
-<br>
-
 <br>
 
 # Vector Functions
@@ -1201,7 +1157,52 @@ will GatherCollisions(), then applies velocity to separate any collisions. Will 
 <br><br>
 
 ## BakeTrain(train, *iPasses, *FStrength, *fAmplitude) -> void
-blurs terrain into smooth hills. overwrites the original. 
+blurs terrain into smooth hills. overwrites the original.
+
+<br><br>
+
+# Raster Functions
+
+<br><br>
+
+## SetInternalCamera(camera) -> void
+computes the view matrix for the ViewTriangles stage of rendering. This needs to be done when the camera moves or otherwise changes.
+
+<br>
+
+## RasterMeshList(meshList, *sortingMethod, *reverseSort) -> triangle list
+returns a list of triangles to draw to the screen, given a list of meshes, and a camera to render from.
+
+sorting method has 3 options: triSortAverage, triSortFurthest, and triSortClosest.
+
+reverseSort is wether or not to reverse sorting. Should be True, except when using the PgPixelShader
+
+<br>
+
+## RasterThings(thingList, *sortingMethod, *reverseSort) -> triangle list
+returns a list of triangles to draw to the screen, given a list of things, and a camera to render from.
+
+<br>
+
+## Raster(*sortingMethod, *reverseSort) -> triangle list
+same thing as RasterThings() but uses the internal list
+
+<br>
+
+## DebugRaster(*train, *sortingMethod, *reverseSort) -> triangle list
+returns a list of triangles to draw to the screen, including hitboxes, lights, rays, and other debug things.
+
+<br>
+
+## CRaster(*sortingMethod, *reverseSort) -> triangle list
+returns a list of triangles to draw to the screen, rendered with the C++ extension
+
+<br>
+
+## CRasterThings(*sortingMethod, *reverseSort) -> triangle list
+same as RasterThings(), but using the C++ extension
+
+<br>
 
 <br><br>
 
@@ -1245,6 +1246,11 @@ draws a triangle to a PyGame surface. multiplies the float by the triangle's col
 
 ## PgDrawTriOutl(tri, vector, surface, pygame) -> void
 draws a triangle to a PyGame surface. only draws the outline and converts 0-1 to 0-255
+
+<br>
+
+## PgPixelShader(tri, pixelArray, pygame) -> void
+draws a textured triangle to a PyGame pixel array. Still early on and definitely not the fastest.
 
 <br>
 
