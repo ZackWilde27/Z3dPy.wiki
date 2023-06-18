@@ -37,7 +37,7 @@ You'll need to update the target per frame if the camera's going to move, or it'
 
 ## FOV / Aspect Ratio
 
-Because of the switch to how-projection, FOV and Aspect Ratio are handled by constants. To change either of these, calculate new constants:
+Because of the switch to how-projection, FOV and aspect ratio are handled by constants. To change either of these, calculate new constants:
 
 ```python
 # FOV is 90 by default
