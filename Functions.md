@@ -23,8 +23,13 @@ Table of Contents:
     - "Rastering"
 - Custom Pipeline Functions
 
-Legend:
+<br><br>
+
+### Legend:
+
 Arguments marked with a * are optional
+
+Functions that modify will return a new object, without changing the originals. such as VectorAdd(), and TriAdd()
 
 <br>
 
@@ -778,13 +783,12 @@ sets the user variable of a camera
 ## CameraGetUserVar(camera) -> any
 returns the user variable
 
-<br>
-
-<br>
+<br><br>
 
 # Vector Functions
+Almost all of these return new vectors, does not modify the original
 
-<br>
+<br><br>
 
 ## VectorAdd(vector1, vector2) -> vector
 returns the sum of the vectors
@@ -924,12 +928,12 @@ shortcut for using a max() on each axis.
 ## VectorMinF(v, f) -> vector
 shortcut for using a min() on each axis.
 
-<br>
+<br><br>
 
 # VectorUV Functions
 The second vector does not have to be a vectorUV. The first vector's normal and UV are carried.
 
-<br>
+<br><br>
 
 ## VectorUVAdd(v1, v2) -> VectorUV
 adds the second vector to the first.
@@ -959,10 +963,12 @@ divides the first vector by the second
 ## VectorUVDivF(v, f) -> VectorUV
 divides the vectorUV by a float
 
-<br>
+<br><br>
 
 # Triangle Functions
-<br>
+Most of these return new triangles, does not modify the original
+
+<br><br>
 
 ## TriangleAdd(triangle, vector) -> triangle
 Shortcut instead of VectorAdd-ing each point
