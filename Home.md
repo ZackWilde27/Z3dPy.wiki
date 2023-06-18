@@ -54,10 +54,6 @@ Update 2
 
 ## Examples
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started - PyGame</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Getting Started - Tkinter</a>
-
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flappy-Bird-Demo">Flappy Bird Demo</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a>
