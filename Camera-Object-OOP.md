@@ -12,7 +12,7 @@ By default, the Up Vector is up along the y axis, and the target is forward alon
 
 ## Targets
 
-If you want a first person camera, use CameraSetTargetFP(camera) or CameraSetTargetVector(camera, vector)
+If you want a first person camera, use CameraSetTargetVector(camera, vector)
 
 If you want a third person camera, use CameraSetTargetLocation(camera, vector)
 
