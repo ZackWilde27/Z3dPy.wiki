@@ -4,9 +4,9 @@
 myCamera = z3dpy.Camera(0, 0, 0, 1280, 720)
 ```
 
-Camera rotation is determined by it's Target and Up Vector. The rot parameter has no effect, unless you are using SetTargetFP().
+Camera rotation is determined by it's target and up vector. The rot parameter has no effect, unless you are using SetTargetFP().
 
-By default, the Up Vector is up along the y axis, and the target is forward along the Z axis.
+By default, the up vector is up along the y axis, and the target is forward along the Z axis.
 
 <br>
 
@@ -28,7 +28,7 @@ z3dpy.CameraSetTargetLocation(myCamera, z3dpy.ThingGetPos(myCharacter))
 # SetTargetVector() takes a normalized vector, meaning it goes from -1 to 1 to indicate direction.
 z3dpy.CameraSetTargetVector(myCamera, [0, 0, 1])
 
-# For an easier First person camera, I've also added SetTargetFP()
+# For an easier first person camera, I've also added SetTargetFP()
 # Uses camera's rotation values to determine target
 z3dpy.CameraSetTargetFP(myCamera)
 ```
@@ -58,7 +58,7 @@ z3dpy.SetHowVars(0.7330638661047614, 1.3032245935576736)
 
 ## Other
 
-By default, the near clip is 0.1, and the farClip is 1500, but these can all be changed:
+By default, the near clip is 0.1, and the far clip is 1500, but these can all be changed:
 ```python
 # Function Version:
 
