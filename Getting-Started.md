@@ -34,20 +34,24 @@ Rendering in Z3dPy is done in 3 steps:
 - Raster the meshes
 - Draw the triangles
 
-The drawing stage has several different functions depending on the desired shading.
+Rastering and Drawing have different functions for certain use-cases
 
 ```python
-# Set Internal Camera
+# Set the internal camera
 zp.SetInternalCamera(myCamera)
 
-# Raster the meshes
+# Rastering
 for tri in zp.RasterMeshList([myMesh]):
+    # Drawing Triangles
+    zp.PgDrawTriF(tri, 1.0, screen, pygame)
+```
 
-    # Draw the triangles
-    zp.PgDrawTriRGBF(tri, zp.TriGetNormal(tri), screen, pygame)
+In this case, I want the colour of the triangle to represent it's normal value:
 
-# Also update the display afterwards
-pygame.display.flip()
+```python
+for tri in zp.RasterMeshList([myMesh]):
+    normal = zp.TriGetNormal(tri)
+    zp.PgDrawTriRGBF(tri, normal, screen, pygame)
 ```
 
 Lastly, chuck it in a loop.
