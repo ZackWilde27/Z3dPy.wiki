@@ -1052,8 +1052,8 @@ Shortcut for multiplying a matrix by each point of a triangle
 
 <br>
 
-## PointAtMatrix(camera) -> matrix
-I realize the problem, I'm working on it
+## PointAtMatrix(pos, target, up) -> matrix
+returns a point at matrix, given a position, target location, and up direction
 
 <br>
 
