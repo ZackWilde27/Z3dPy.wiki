@@ -14,7 +14,7 @@ screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 ```
 
-Next we create our camera object. width and height should match the output screen
+Next create a camera, matching the pygame surface.
 
 ```python
 # Create our camera (x, y, z, width, height)
