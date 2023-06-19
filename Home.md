@@ -32,7 +32,7 @@ Updated Wiki Counter: 5
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPyFast">C++ Extension</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPyFast">Z3dpyFast</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Debug-Rastering">Debug Drawing</a>
 
