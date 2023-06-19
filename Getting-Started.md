@@ -1,5 +1,7 @@
 # Getting Started
 
+![example](https://user-images.githubusercontent.com/115175938/235257884-063d22ae-835d-45e8-8036-5a4bb22a548c.gif)
+
 We'll import the engine and use pygame for our screen.
 
 ```python
@@ -105,10 +107,3 @@ while True:
     
     zp.MeshAddRot(myMesh, [1, 4, 3])
 ```
-and that's all you need, now you should have a spinning monkey in front of you. Don't mind the dithering, it's a GIF
-![example](https://user-images.githubusercontent.com/115175938/235257884-063d22ae-835d-45e8-8036-5a4bb22a548c.gif)
-<br>
-Everything is coloured with it's normal direction, so X is red, Y is green, Z is blue.
-
-<br> 
-To do flat shading, isolate one of these axis to shade accordingly.
