@@ -16,9 +16,6 @@ Next create a camera, matching the tkinter canvas.
 ```python
 # z3dpy.Camera(x, y, z, screenWidth, screenHeight)
 myCamera = zp.Camera(0, 0, 0, 1280, 720)
-
-# Since the camera isn't going to move we can set the internal camera now
-zp.SetInternalCamera(myCamera)
 ```
 
 Now load a mesh to draw, I'll use the built-in susanne.
@@ -86,7 +83,7 @@ canvas.pack()
 # z3dpy.Camera(x, y, z, screenWidth, screenHeight)
 myCamera = zp.Camera(0, 0, 0, 1280, 720)
 
-# Since the camera isn't going to move we can set the internal camera now
+# Since the camera isn't going to move we can set the internal camera outside the loop
 zp.SetInternalCamera(myCamera)
 
 # LoadMesh(filename, x, y, z)
