@@ -1,6 +1,6 @@
 DebugRaster() will visualize rays, lights, hitboxes, and dots for debugging.
 
-Debug triangles will have an id of -1, so drawing them differently can be done in two ways:
+Debug triangles will have an id of -1, so drawing them differently can be done like so:
 
 ```python
 for tri in z3dpy.DebugRaster():
