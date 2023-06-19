@@ -21,7 +21,7 @@ Next create a camera, matching the pygame surface.
 myCamera = zp.Camera(0, 0, 0, 1280, 720)
 ```
 
-Now we load our mesh, I'll use the built-in susanne
+Now load a mesh to draw, I'll use the built-in susanne.
 
 ```python
 # Use the LoadMesh function to load an OBJ file (filename, x, y, z)
