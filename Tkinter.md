@@ -55,6 +55,9 @@ for tri in zp.RasterMeshList([myMesh]):
 
 Lastly, chuck it in a loop:
 ```python
+# Since the camera isn't going to move we can set the internal camera outside the loop
+zp.SetInternalCamera(myCamera)
+
 while True:
     # Render 3D
     for tri in zp.RasterMeshList([myMesh]):
