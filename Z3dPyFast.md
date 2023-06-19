@@ -1,7 +1,7 @@
 I'm working on re-writing render functions in C++ to speed up the engine. The original functions will remain.
 
 ## "Could not find z3dpyfast"
-To install the C++ extension, go into the z3dpyfast folder, and find the pre-compiled version for your OS
+To install the C++ extension, go into the z3dpyfast folder, and find the pre-compiled version for your OS, or compile the source for your machine
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/fbe7069c-e533-4514-a83c-6ecd8d33755b)
 
