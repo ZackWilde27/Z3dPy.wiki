@@ -8,7 +8,7 @@ for tri in z3dpy.DebugRaster():
         # Drawing debug things with a red outline
         z3dpy.PgDrawTriOutl(tri, [1, 0, 0], screen, pygame)
     else:
-        # Normal drawing
+        # Everything else
         z3dpy.PgDrawTriFL(tri, screen, pygame)
 ```
 
