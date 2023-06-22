@@ -30,6 +30,8 @@ Updated Wiki Counter: 0
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Animated-Meshes">Animated Meshes</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Particle-System">Particles</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPyFast">Z3dpyFast</a>
