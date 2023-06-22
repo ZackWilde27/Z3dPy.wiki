@@ -249,8 +249,8 @@ while True:
     z3dpy.HandlePhysics([myCharacter], 2)
 ```
 
-## z3dpy.Camera(x, y, z, width, height)
-Camera object for rendering triangles.
+## z3dpy.Cam(x, y, z, width, height)
+Camera object, for rendering.
 
 <br>
 
@@ -276,9 +276,9 @@ Camera object for rendering triangles.
 ```python
 switch = True
 
-# Camera(x, y, z, screenWidth, screenHeight)
-myCamera = z3dpy.Camera(0, 0, 0, 1280, 720)
-myOtherCamera = z3dpy.Camera(15.0, 5.0, 0.0, 1280, 720)
+# Cam(x, y, z, screenWidth, screenHeight)
+myCamera = z3dpy.Cam(0, 0, 0, 1280, 720)
+myOtherCamera = z3dpy.Cam(15.0, 5.0, 0.0, 1280, 720)
 
 # Setting the target of each camera to the other camera's location
 myCamera[7] = myOtherCamera[0]
@@ -288,4 +288,52 @@ if switch:
     cameraToUse = myCamera
 else:
     cameraToUse = myOtherCamera
+```
+
+## z3dpy.Emitter(vPosition, mshTemplate, iMax, vVelocity, fLifetime, bActive)
+Emitter object, for spawning particles.
+
+<br>
+
+[0] is the tuple of currently active particles
+<br>
+[1] is position
+<br>
+[2] is the template mesh
+<br>
+[3] is the velocity
+<br>
+[4] is the max # of particles
+<br>
+[5] is the lifetime
+<br>
+[6] is wether or not it's active
+<br>
+
+```python
+myEmitter = z3dpy.Emitter([0, 0, 0], myMesh, 150, [0, -5, 2], 15.0, True)
+
+myEmitter[1] = z3dpy.ThingGetPos(thatTree)
+
+print(myEmitter[6])
+```
+
+## z3dpy.Part(vPosition, vVelocity, fTime)
+Particle object, spawned through emitters with TickEmitters().
+
+<br>
+
+[0] is the time left
+<br>
+[1] is position
+<br>
+[2] is velocity
+<br>
+
+```python
+myParticle = z3dpy.Part([0, 0, 0], [0, -5, 0], 5.0)
+
+myParticle[1] = z3dpy.VectorAdd(myParticle[1], myParticle[2])
+
+print(myParticle[0])
 ```
