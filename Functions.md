@@ -1,12 +1,14 @@
 Table of Contents:
 - Object Functions
+    - Universal
     - Triangles
     - Meshes
     - AnimMeshes
     - Things
     - Lights
     - Rays
-    - Trains
+    - Emitters
+    - Particles
     - Cameras
 - Vector Functions
 - VectorUV Functions
@@ -38,7 +40,65 @@ These functions are for setting and accessing variables inside "objects"
 
 <br>
 
+## Universal
+
+<br>
+
+## GetPos(any) -> vector
+returns the position of a Thing, Camera, Mesh/AnimMesh, Light, Ray, Particle, or Emitter
+
+<br>
+
+## SetPos(any, vector) -> void
+sets the position of a Thing, Camera, Mesh/AnimMesh, Light, Ray, Particle, or Emitter
+
+<br>
+
+## GetRot(any) -> vector
+returns the rotation of a Thing, Camera, or Mesh/AnimMesh
+
+<br>
+
+## SetRot(any, vector) -> void
+sets the rotation of a Thing, Camera, or Mesh/AnimMesh
+
+<br>
+
+## GetList(any) -> list or tuple
+returns the list from a Thing, Emitter, Mesh/AnimMesh, or Frame.
+
+<br>
+For Things it's a list of meshes
+<br>
+For Emitters it's a tuple of active particles
+<br>
+For Meshes/Frames it's a tuple of tris
+<br>
+For AnimMeshes it's a list of frames
+
+<br>
+
+## SetList(any, list) -> void
+sets the list of a Thing, Emitter, Mesh/AnimMesh, or Frame.
+
+<br>
+
 ## Triangles
+
+<br>
+
+## TriGetP1(tri)
+returns the first point of a triangle.
+
+<br>
+
+## TriGetP2(tri)
+returns the second point of a triangle.
+
+<br>
+
+## TriGetP3(tri)
+returns the third point of a triangle.
 
 <br>
 
@@ -98,13 +158,18 @@ sets the id of a triangle (set automatically during rasterization)
 
 <br>
 
+## MeshGetTris(mesh)
+returns the mesh's list of triangles
+
+<br>
+
 ## MeshSetTris(mesh, tris) -> void
 Sets the tris of the given mesh
 
 <br>
 
-## MeshGetTris(mesh)
-returns the mesh's list of triangles
+## MeshGetPos(mesh) -> vector
+returns the position of the given mesh
 
 <br>
 
@@ -113,8 +178,8 @@ Sets the position of the given mesh
 
 <br>
 
-## MeshGetPos(mesh) -> vector
-returns the position of the given mesh
+## MeshGetRot(mesh) -> vector
+returns the rotation of the mesh
 
 <br>
 
@@ -143,8 +208,8 @@ Divides mesh rotation by the x, y and z separately
 
 <br>
 
-## MeshGetRot(mesh) -> vector
-returns the rotation of the mesh
+## MeshGetColour(mesh) -> vector
+returns the colour of the mesh
 
 <br>
 
@@ -153,8 +218,8 @@ sets the colour of the mesh
 
 <br>
 
-## MeshGetColour(mesh) -> vector
-returns the colour of the mesh
+## MeshGetId(mesh) -> int
+returns the id of the mesh
 
 <br>
 
@@ -163,12 +228,10 @@ sets the id of the mesh
 
 <br>
 
-## MeshGetId(mesh) -> int
-returns the id of the mesh
 
-<br>
 
 ## AnimMeshes
+AnimMeshes are just meshes with some unique functions
 
 <br>
 
@@ -213,8 +276,38 @@ adds a thing to the internal list, defaulting to the third layer
 
 <br>
 
+## AddThings(thingList, *iLayer) -> void
+adds a list of things to the internal list, defaulting to the third layer
+
+<br>
+
+## CAddThing(thing) -> void
+adds a thing to C++'s internal list. Also adds it to Python list.
+
+<br>
+
 ## RemoveThing(thing *iLayer) -> void
 removes a thing from the internal list, defaulting to the third layer
+
+<br>
+
+## ThingGetPos(thing) -> vector
+returns the position of the mesh
+
+<br>
+
+## ThingGetPosX(thing) -> float
+returns the x position of a thing
+
+<br>
+
+## ThingGetPosY(thing) -> float
+returns the y position of a thing
+
+<br>
+
+## ThingGetPosZ(thing) -> float
+returns the z position of a thing
 
 <br>
 
@@ -253,23 +346,8 @@ adds to the z position of a thing
 
 <br>
 
-## ThingGetPos(thing) -> vector
-returns the position of the mesh
-
-<br>
-
-## ThingGetPosX(thing) -> float
-returns the x position of a thing
-
-<br>
-
-## ThingGetPosY(thing) -> float
-returns the y position of a thing
-
-<br>
-
-## ThingGetPosZ(thing) -> float
-returns the z position of a thing
+## ThingGetRot(thing) -> vector
+returns the rotation of a thing
 
 <br>
 
@@ -298,26 +376,6 @@ divides a thing's rotation by a vector
 
 <br>
 
-## ThingSetPitch(thing, deg) -> void
-sets the pitch of a thing
-
-<br>
-
-## ThingSetRoll(thing, deg) -> void
-sets the roll of a thing
-
-<br>
-
-## ThingSetYaw(thing, deg) -> void
-sets the yaw of a thing
-
-<br>
-
-## ThingGetRot(thing) -> vector
-returns the rotation of a thing
-
-<br>
-
 ## ThingGetPitch(thing) -> float
 returns the pitch of a thing
 
@@ -333,13 +391,48 @@ returns the yaw of a thing
 
 <br>
 
-## ThingSetId(thing, id) -> void
-sets the id of a thing
+## ThingSetPitch(thing, deg) -> void
+sets the pitch of a thing
+
+<br>
+
+## ThingSetRoll(thing, deg) -> void
+sets the roll of a thing
+
+<br>
+
+## ThingSetYaw(thing, deg) -> void
+sets the yaw of a thing
 
 <br>
 
 ## ThingGetId(thing) -> int
 returns the id of a thing
+
+<br>
+
+## ThingSetId(thing, id) -> void
+sets the id of a thing
+
+<br>
+
+## ThingGetMovable(thing) -> bool
+returns wether or not a thing is movable
+
+<br>
+
+## ThingSetMovable(thing, bMovable) -> void
+sets wether or not a thing is movable
+
+<br>
+
+## ThingGetUserVar(thing) -> any
+returns the user variable of a thing
+
+<br>
+
+## ThingSetUserVar(thing, any) -> void
+sets the user variable of a thing
 
 <br>
 
@@ -483,6 +576,36 @@ returns the bounciness of a thing
 
 <br>
 
+## ThingGetRotVelocity(thing) -> vector
+returns the rotational velocity of a thing
+
+<br>
+
+## ThingSetRotVelocity(thing, vector) -> void
+sets the rotational velocity of a thing
+
+<br>
+
+## ThingAddRotVelocity(thing, vector) -> void
+adds to the rotational velocity of a thing
+
+<br>
+
+## ThingGetRotAccel(thing) -> vector
+returns the rotational acceleration of a thing
+
+<br>
+
+## ThingSetRotAccel(thing, vector) -> void
+sets the rotational acceleration of a thing
+
+<br>
+
+## ThingAddRotAccel(thing, vector) -> void
+adds to the rotational acceleration of a thing
+
+<br>
+
 ## ThingStop(thing) -> void
 sets velocity and acceleration of a thing to 0
 
@@ -561,11 +684,6 @@ sets the start position of a ray
 
 <br>
 
-## RayGetDirection(ray) -> vector
-returns the direction of a ray
-
-<br>
-
 ## RayGetEnd(ray) -> vector
 returns the end position of a ray
 
@@ -576,8 +694,111 @@ sets the end position of a ray
 
 <br>
 
+## RayGetDirection(ray) -> vector
+returns the direction of a ray
+
+<br>
+
 ## RayGetLength(ray) -> float
 returns the length of a ray
+
+<br>
+
+## Emitters
+
+<br>
+
+## EmitterGetPos(emitter) -> vector
+returns the position of an emitter
+
+<br>
+
+## EmitterSetPos(emitter, vector) -> void
+sets the position of an emitter
+
+<br>
+
+## EmitterGetTemplate(emitter) -> mesh
+returns the template mesh of an emitter
+
+<br>
+
+## EmitterSetTemplate(emitter, mesh) -> void
+sets the template mesh of an emitter
+
+<br>
+
+## EmitterGetVelocity(emitter) -> vector
+returns the starting velocity of an emitter
+
+<br>
+
+## EmitterSetVelocity(emitter, vector) -> void
+sets the starting velocity of an emitter
+
+<br>
+
+## EmitterGetMax(emitter) -> int
+returns the max number of particles for an emitter
+
+<br>
+
+## EmitterSetMax(emitter, iMax) -> void
+sets the max number of particles for an emitter
+
+<br>
+
+## EmitterGetLifetime(emitter) -> float
+returns the particle lifetime of an emitter
+
+<br>
+
+## EmitterSetLifetime(emitter, float) -> void
+sets the particle lifetime of an emitter
+
+<br>
+
+## EmitterGetActive(emitter) -> bool
+returns wether or not an emitter is active
+
+<br>
+
+## EmitterSetActive(emitter, bActive) -> void
+sets wether or not an emitter is active
+
+<br>
+
+## Particles
+
+<br>
+
+## PartGetTime(particle) -> float
+returns the time left of a particle
+
+<br>
+
+## PartSetTime(particle, float) -> void
+sets the time left of a particle. I made a mistake and it says iLayer, but it's a float.
+
+<br>
+
+## PartGetPos(particle) -> vector
+returns the position of a particle
+
+<br>
+
+## PartSetPos(particle, vector) -> void
+sets the position of a particle
+
+<br>
+
+## PartGetVelocity(particle) -> vector
+returns the velocity of a particle
+
+<br>
+
+## PartSetVelocity(particle, vector) -> void
+sets the velocity of a particle
 
 <br>
 
@@ -585,203 +806,218 @@ returns the length of a ray
 
 <br>
 
-## CameraSetPos(cam, vector) -> void
-sets the position of a camera
-
-<br>
-
-## CameraSetPosX(cam, x) -> void
-sets the x position of a camera
-
-<br>
-
-## CameraSetPosY(cam, y) -> void
-sets the y position of a camera
-
-<br>
-
-## CameraSetPosZ(cam, z) -> void
-sets the z position of a camera
-
-<br>
-
-## CameraAddPos(cam, vector) -> void
-adds the vector to the camera's position
-
-<br>
-
-## CameraSubPos(cam, vector) -> void
-subtracts position from the camera
-
-<br>
-
-## CameraMulPos(cam, vector) -> void
-multiplies the camera's position by a vector
-
-<br>
-
-## CameraDivPos(cam, vector) -> void
-divides the camera's position by a vector
-
-<br>
-
-## CameraDivPosF(cam, f) -> void
-divides the camera's position by a float
-
-<br>
-
-## CameraGetPos(cam) -> vector
+## CamGetPos(cam) -> vector
 returns the position of a camera
 
 <br>
 
-## CameraGetPosX(camera) -> float
+## CamGetPosX(camera) -> float
 returns the x position of a camera
 
 <br>
 
-## CameraGetPosY(camera) -> float
+## CamGetPosY(camera) -> float
 returns the y position of a camera
 
 <br>
 
-## CameraGetPosZ(camera) -> float
+## CamGetPosZ(camera) -> float
 returns the z position of a camera
 
 <br>
 
-## CameraGetPitch(cam) -> float
+## CamSetPos(cam, vector) -> void
+sets the position of a camera
+
+<br>
+
+## CamSetPosX(cam, x) -> void
+sets the x position of a camera
+
+<br>
+
+## CamSetPosY(cam, y) -> void
+sets the y position of a camera
+
+<br>
+
+## CamSetPosZ(cam, z) -> void
+sets the z position of a camera
+
+<br>
+
+## CamAddPos(cam, vector) -> void
+adds the vector to the camera's position
+
+<br>
+
+## CamSubPos(cam, vector) -> void
+subtracts position from the camera
+
+<br>
+
+## CamMulPos(cam, vector) -> void
+multiplies the camera's position by a vector
+
+<br>
+
+## CamDivPos(cam, vector) -> void
+divides the camera's position by a vector
+
+<br>
+
+## CamDivPosF(cam, f) -> void
+divides the camera's position by a float
+
+<br>
+
+## CamChase(cam, vLocation, *fSpeed)
+causes a camera to "chase" a location rather than directly setting.
+
+<br>
+
+## CamGetPitch(cam) -> float
 returns the pitch of a camera
 
 <br>
 
-## CameraGetRoll(cam) -> float
+## CamGetRoll(cam) -> float
 returns the roll of a camera
 
 <br>
 
-## CameraGetYaw(cam) -> float
+## CamGetYaw(cam) -> float
 returns the yaw of a camera
 
 <br>
 
-## CameraSetPitch(cam, deg) -> void
+## CamSetPitch(cam, deg) -> void
 sets the pitch of a camera
 
 <br>
 
-## CameraSetRoll(cam, deg) -> void
+## CamSetRoll(cam, deg) -> void
 sets the roll of a camera
 
 <br>
 
-## CameraSetYaw(cam, deg) -> void
+## CamSetYaw(cam, deg) -> void
 sets the yaw of a camera
 
 <br>
 
-## CameraSetRot(cam, vector) -> void
-sets the rotation of a camera
-
-<br>
-
-## CameraAddRot(cam, vector) -> void
-adds rotation to a camera
-
-<br>
-
-## CameraSubRot(cam, vector) -> void
-subtracts rotation from a camera
-
-<br>
-
-## CameraMulRot(cam, vector) -> void
-multiplies the rotation of a camera by a vector
-
-<br>
-
-## CameraDivRot(cam, vector) -> void
-divides the rotation of a camera by a vector
-
-<br>
-
-## CameraDivRotF(cam, f) -> void
-divides the rotation of a camera by a float
-
-<br>
-
-## CameraGetRot(cam) -> vector
+## CamGetRot(cam) -> vector
 returns the rotation of a camera
 
 <br>
 
-## CameraGetScH(cam) -> int
-returns the screen height of the camera
+## CamSetRot(cam, vector) -> void
+sets the rotation of a camera
 
 <br>
 
-## CameraGetScW(cam) -> int
-returns the screen width of the camera
+## CamAddRot(cam, vector) -> void
+adds rotation to a camera
 
 <br>
 
-## CameraSetNCl(cam, f) -> void
-sets the near clip of a camera
+## CamSubRot(cam, vector) -> void
+subtracts rotation from a camera
 
 <br>
 
-## CameraGetNCl(cam) -> float
+## CamMulRot(cam, vector) -> void
+multiplies the rotation of a camera by a vector
+
+<br>
+
+## CamDivRot(cam, vector) -> void
+divides the rotation of a camera by a vector
+
+<br>
+
+## CamDivRotF(cam, f) -> void
+divides the rotation of a camera by a float
+
+<br>
+
+## CamGetScH(cam) -> int
+returns the screen height of a camera
+
+<br>
+
+## CamSetScH(cam, iScH) -> void
+sets the screen height of a camera
+
+<br>
+
+## CamGetScW(cam) -> int
+returns the screen width of a camera
+
+<br>
+
+## CamSetScW(cam, iScW) -> void
+sets the screen width of a camera
+
+<br>
+
+## CamGetNCl(cam) -> float
 returns the near clip of a camera
 
 <br>
 
-## CameraSetFCl(cam, f) -> void
-sets the far clip of a camera
+## CamSetNCl(cam, f) -> void
+sets the near clip of a camera
 
 <br>
 
-## CameraGetFCl(cam) -> float
+## CamGetFCl(cam) -> float
 returns the far clip of a camera
 
 <br>
 
-## CameraSetTargetLocation(cam, vector) -> void
-sets the location a camera will look at
+## CamSetFCl(cam, f) -> void
+sets the far clip of a camera
 
 <br>
 
-## CameraSetTargetVector(cam, vector) -> void
-sets the direction a camera will look
-
-<br>
-
-## CameraSetTargetFP(cam) -> void
-uses the camera's rotation to determine target direction, for an easy first person camera.
-
-<br>
-
-## CameraGetTargetLocation(cam) -> vector
+## CamGetTargetLoc(cam) -> vector
 returns the location a camera is looking at.
 
 <br>
 
-## CameraGetTargetVector(cam) -> vector
+## CamSetTargetLoc(cam, vector) -> void
+sets the location a camera will look at
+
+<br>
+
+## CamGetTargetDir(cam) -> vector
 returns the direction a camera is looking
 
 <br>
 
-## CameraGetRightVector(cam) -> vector
+## CamSetTargetDir(cam, vector) -> void
+sets the direction a camera will look
+
+<br>
+
+## CamSetTargetFP(cam) -> void
+uses the camera's rotation to determine target direction, for an easy first person camera.
+
+<br>
+
+## CamGetRightVector(cam) -> vector
 returns the direction to the right of the camera.
 
 <br>
 
-## CameraSetUserVar(camera, any) -> void
-sets the user variable of a camera
+## CamGetUserVar(camera) -> any
+returns the user variable
 
 <br>
 
-## CameraGetUserVar(camera) -> any
-returns the user variable
+## CamSetUserVar(camera, any) -> void
+sets the user variable of a camera
 
 <br><br>
 
@@ -816,7 +1052,7 @@ returns the first vector divided by the second
 <br>
 
 ## VectorDivF(vector, float) -> vector
-returns the vector, divided by the float
+returns a vector, divided by the float
 
 <br>
 
@@ -831,7 +1067,7 @@ returns the dot product of 2 vectors
 <br>
 
 ## VectorFloor(vector) -> vector
-returns the vector with each axis math.floor()'d
+returns a vector with each axis math.floor()'d
 
 <br>
 
@@ -877,6 +1113,11 @@ returns the negated vector
 
 ## VectorPureDirection(vector) -> vector
 returns a vector with the strongest axis being 1, others are 0
+
+<br>
+
+## VectorZero(vector, fThreshold) -> vector
+returns a vector where all axis below the threshold are 0
 
 <br>
 
@@ -970,26 +1211,26 @@ Most of these return new triangles, does not modify the original
 
 <br><br>
 
-## TriangleAdd(triangle, vector) -> triangle
+## TriAdd(triangle, vector) -> triangle
 Shortcut instead of VectorAdd-ing each point
 
 <br>
 
-## TriangleSub(triangle, vector) -> triangle
+## TriSub(triangle, vector) -> triangle
 Shortcut instead of VectorSub-ing each point
 
 <br>
 
-## TriangleMul(triangle, vector) -> triangle
+## TriMul(triangle, vector) -> triangle
 You get the point
 
 <br>
 
-## TriangleMulF(triangle, float) -> triangle
+## TriMulF(triangle, float) -> triangle
 
 <br>
 
-## TriangleDivF(triangle, float) -> triangle
+## TriDivF(triangle, float) -> triangle
 
 <br>
 
@@ -998,23 +1239,23 @@ Calculates the normal of a triangle. (TriangleGetNormal() will return the curren
 
 <br>
 
-## TriangleAverage(triangle) -> vector
+## TriAverage(triangle) -> vector
 returns the center point of the triangle
 
 <br>
 
-## TriangleClipAgainstPlane(planePosition, planeNormal, tri)
+## TriClipAgainstPlane(planePosition, planeNormal, tri)
 returns a list of triangles, either containing the original triangle if it's in front of the plane, split up triangles that clip the plane, or no triangles if it's behind the plane.
 
 <br>
 
-## TriangleClipAgainstZ(tri, camera)
-does a TriangleClipAgainstPlane(), for the camera's near clip plane
+## TriClipAgainstZ(tri, camera)
+does a TriClipAgainstPlane(), for the camera's near clip plane
 
 <br>
 
-## TriangleClipAgainstScreenEdges(tri, camera)
-does a TriangleClipAgainstPlane(), for all 4 edges of the screen.
+## TriClipAgainstScreenEdges(tri, camera)
+does a TriClipAgainstPlane(), for all 4 edges of the screen.
 
 <br>
 
@@ -1099,8 +1340,13 @@ rotates all the meshes triangles in the z axis
 
 <br>
 
-## LoadMesh(filename, x, y, z, *sclX, *sclY, *sclZ) -> mesh
-returns a mesh, using the filename, with a scale of 1
+## LoadMesh(filename, *x, *y, *z, *sclX, *sclY, *sclZ) -> mesh
+loads the mesh from filename and returns it. If the filename is not found, loads the NOPE mesh
+
+<br>
+
+## LoadAnimMesh(filename, *x, *y, *z, *sclX, *sclY, *sclZ) -> mesh
+loads the animMesh from filename and returns it.
 
 <br>
 
