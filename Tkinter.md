@@ -14,8 +14,8 @@ canvas.pack()
 
 Next create a camera, matching the tkinter canvas.
 ```python
-# z3dpy.Camera(x, y, z, screenWidth, screenHeight)
-myCamera = zp.Camera(0, 0, 0, 1280, 720)
+# z3dpy.Cam(x, y, z, screenWidth, screenHeight)
+myCamera = zp.Cam(0, 0, 0, 1280, 720)
 ```
 
 Now load a mesh to draw, I'll use the built-in susanne.
@@ -35,7 +35,7 @@ Rastering and Drawing have different functions for certain use-cases
 
 ```python
 # Set the internal camera
-zp.SetInternalCamera(myCamera)
+zp.SetInternalCam(myCamera)
 
 # Rastering
 for tri in zp.RasterMeshList([myMesh]):
@@ -56,7 +56,7 @@ for tri in zp.RasterMeshList([myMesh]):
 Lastly, chuck it in a loop:
 ```python
 # Since the camera isn't going to move we can set the internal camera outside the loop
-zp.SetInternalCamera(myCamera)
+zp.SetInternalCam(myCamera)
 
 while True:
     # Render 3D
@@ -84,10 +84,10 @@ canvas = tk.Canvas(width=1280, height=720, background="black")
 canvas.pack()
 
 # z3dpy.Camera(x, y, z, screenWidth, screenHeight)
-myCamera = zp.Camera(0, 0, 0, 1280, 720)
+myCamera = zp.Cam(0, 0, 0, 1280, 720)
 
 # Since the camera isn't going to move we can set the internal camera outside the loop
-zp.SetInternalCamera(myCamera)
+zp.SetInternalCam(myCamera)
 
 # LoadMesh(filename, x, y, z)
 myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
