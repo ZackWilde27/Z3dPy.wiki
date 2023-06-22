@@ -1,7 +1,7 @@
-# z3dpy.Camera(x, y, z, screenWidth, screenHeight)
+# z3dpy.Cam(x, y, z, screenWidth, screenHeight)
 
 ```python
-myCamera = z3dpy.Camera(0, 0, 0, 1280, 720)
+myCamera = z3dpy.Cam(0, 0, 0, 1280, 720)
 ```
 
 Camera rotation is determined by it's target and up vector. The rot parameter has no effect, unless you are using SetTargetFP().
@@ -12,25 +12,25 @@ By default, the up vector is up along the y axis, and the target is forward alon
 
 ## Targets
 
-If you want a first person camera, use CameraSetTargetFP(camera) or CameraSetTargetVector(camera, vector)
+If you want a first person camera, use CamSetTargetFP(camera) or CamSetTargetDir(camera, vector)
 
-If you want a third person camera, use CameraSetTargetLocation(camera, vector)
+If you want a third person camera, use CamSetTargetLoc(camera, vector)
 
 Up vector normally remains the same, but it can also be changed
 
 ```python
 # Third person camera
 
-z3dpy.CameraSetTargetLocation(myCamera, z3dpy.ThingGetPos(myCharacter))
+z3dpy.CamSetTargetLoc(myCamera, z3dpy.ThingGetPos(myCharacter))
 
 # First person camera
 
 # SetTargetVector() takes a normalized vector, meaning it goes from -1 to 1 to indicate direction.
-z3dpy.CameraSetTargetVector(myCamera, [0, 0, 1])
+z3dpy.CamSetTargetDir(myCamera, [0, 0, 1])
 
 # For an easier first person camera, I've also added SetTargetFP()
 # Uses camera's rotation values to determine target
-z3dpy.CameraSetTargetFP(myCamera)
+z3dpy.CamSetTargetFP(myCamera)
 ```
 
 You'll need to update the target per frame if the camera's going to move, or it'll continue looking at the same spot.
@@ -62,10 +62,10 @@ By default, the near clip is 0.1, and the far clip is 1500, but these can all be
 ```python
 # Function Version:
 
-z3dpy.CameraSetNCl(myCamera, 0.5)
-z3dpy.CameraSetFCl(myCamera, 1200)
+z3dpy.CamSetNCl(myCamera, 0.5)
+z3dpy.CamSetFCl(myCamera, 1200)
 
-print(z3dpy.CameraGetNCl(myCamera))
+print(z3dpy.CamGetNCl(myCamera))
 
 ```
 
