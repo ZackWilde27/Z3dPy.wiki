@@ -95,5 +95,7 @@ while True:
 ```
 
 PhysicsCollisions() will GatherCollisions(), then applies velocity to push them apart. 
+
 <br>
-Will only push things that have a PhysicsBody, so you can put things that don't have physics in there
+
+Will only push things that have a PhysicsBody. When a non-physics thing is encountered, it'll use BasicHandleCollisions().
