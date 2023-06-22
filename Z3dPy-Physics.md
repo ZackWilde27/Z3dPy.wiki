@@ -61,9 +61,9 @@ z3dpy.airDrag = 0.02
 
 <br>
 
-If you want to change the gravity direction or strength, it can be accessed with the z3dpy.gravityDir variable
+If you want to change the gravity direction or strength, it can be accessed with the z3dpy.gravity variable
 ```python
-z3dpy.gravityDir = [0, 9.8, 0]
+z3dpy.gravity = [0, 9.8, 0]
 ```
 
 <br>
