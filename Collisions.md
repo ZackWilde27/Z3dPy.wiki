@@ -43,7 +43,10 @@ Height determines the height of the cube or cylinder
 
 <br>
 
-From here you can add physics and use the built-in collision system, but if you want your own routine, that can easily be done with GatherCollisions()
+From here you have 3 options:
+- BasicHandleCollisions()
+- PhysicsCollisions()
+- or manually with GatherCollisions()
 
 ```python
 # GatherCollisions(thingList)
@@ -52,7 +55,8 @@ From here you can add physics and use the built-in collision system, but if you 
 for collision in z3dpy.GatherCollisions([myCharacter, thatTree]):
     firstThing = collision[0]
     secondThing = collision[1]
-    # Collision routine
+    # custom collision routine, or just
+    z3dpy.BasicHandleCollisions(collision)
 ```
 GatherCollisions() will return a reference to the things, so everything will propagate back to the original thing
 
