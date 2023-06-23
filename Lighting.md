@@ -3,10 +3,11 @@
 Say we have this basic Raster pipeline:
 ```python
 for tri in zp.Raster():
-    zp.PgDrawTriF(tri, zp.TriGetNormal(tri)[2], screen, pygame)
+    nrm = z3dpy.TriGetNormal(tri)
+    zp.PgDrawTriF(tri, nrm[2], screen, pygame)
 ```
 
-To enable dynamic lighting, replace DrawTriF with DrawTriFL()
+To enable dynamic lighting, use DrawTriFL() instead
 
 ```python
 for tri in z3dpy.Raster():
@@ -25,7 +26,11 @@ z3dpy.lights.append(myLight)
 
 Triangles should be lit by their distance and direction towards the light source.
 
+<br>
+
 ## Baked Lighting
+
+Baking lighting will do all of the lighting calculations before the game starts, and save it for cheaply accessing later.
 
 To do baked lighting, assuming the above has been completed, call BakeLighting() after defining the lights, and replace DrawTriFL() with DrawTriFLB()
 
@@ -35,8 +40,23 @@ myLight = z3dpy.Light_Point(0, 0, 0, 0.5, 250)
 
 z3dpy.lights.append(myLight)
 
+# BakeLighting(thingList)
 z3dpy.BakeLighting(things)
 
 for tri in z3dpy.Raster():
     z3dpy.PgDrawTriFLB(tri, screen, pygame)
 ```
+
+BakeLighting() has an optional flag to specify expensive lighting calculations, which use ray collisions to create shadows.
+
+```python
+
+# Expensive lighting
+z3dpy.BakeLighting(things, True)
+
+# Cheap lighting (default)
+z3dpy.BakeLighting(things, False)
+
+```
+
+Keep in mind it is all still flat lighting, so flat-lit shadows may look strange in certain cases.
