@@ -21,6 +21,20 @@ z3dpy.ThingSetRot(myThing, [90, 0, 0])
 print(z3dpy.ThingGetPos(myThing))
 ```
 
+Objects with multiple colours can be made by separating a mesh into pieces.
+
+```python
+
+sword_metal = z3dpy.LoadMesh("directory-to-obj.obj")
+sword_wood = z3dpy.LoadMesh("directory-to-obj.obj")
+
+z3dpy.MeshSetColour(sword_metal, [219, 219, 219])
+z3dpy.MeshSetColour(sword_wood, [190, 128, 82])
+
+sword = z3dpy.Thing([sword_metal, sword_wood], 0, 0, 0)
+
+```
+
 ## Hitboxes
 
 Things can be given a hitbox for gathering collisions:
