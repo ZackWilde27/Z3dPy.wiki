@@ -1,5 +1,3 @@
-## Basic Collisions
-
 Say we have myCharacter and thatTree as things, and a basic draw loop:
 
 ```python
@@ -43,10 +41,9 @@ Height determines the height of the cube or cylinder
 
 <br>
 
-From here you have 3 options:
-- BasicHandleCollisions()
-- PhysicsCollisions()
-- or manually with GatherCollisions()
+## BasicHandleCollisions()
+
+BasicHandleCollisions() requires two things that are colliding, so first GatherCollisions()
 
 ```python
 # GatherCollisions(thingList)
@@ -60,12 +57,15 @@ for collision in z3dpy.GatherCollisions([myCharacter, thatTree]):
 ```
 GatherCollisions() will return a reference to the things, so everything will propagate back to the original thing
 
-## Physics Collisions
+<br>
 
-The default collision handler uses the physics engine, for details on setting it up, see the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">physics</a> page.
+## PhysicsCollisions(things)
+
+PhysicsCollisions() does the gathering, and decides how to handle collisions.
+
+It requires one or more things to have physics bodies. For this demonstration, myCharacter is the physics body and everything else is static.
 
 ```python
-myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
 
 z3dpy.ThingSetupHitbox(myCharacter)
 
@@ -81,7 +81,9 @@ while True:
     pygame.display.flip()
 ```
 
-Now that we're using the physics engine, add the PhysicsCollisions() function to our loop
+Now that we're using the physics engine, add the PhysicsCollisions() function to our loop.
+
+Make sure it comes after HandlePhysics() so things are never drawn colliding.
 
 ```python
 while True:
