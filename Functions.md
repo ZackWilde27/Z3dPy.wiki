@@ -1102,7 +1102,7 @@ returns true if the vectors are equal
 <br>
 
 ## VectorCompare(vector1, vector2) -> bool
-returns wether or not vector1 is greater than vector2
+returns wether or not vector1 is greater than vector2, in terms of magnitude, regardless of sign
 
 <br>
 
