@@ -1,6 +1,6 @@
 <br>
 
-**Everything is a list or tuple for the sake of speed, so most of the time there are two ways to retrieve variables: Functions, and accessing the lists directly. To see the object functions, see the functions page**
+**Everything is a list or tuple for the sake of speed, so most of the time there are two ways to retrieve variables: object functions, or accessing the lists directly. To see the object functions, see the functions page**
 
 <br>
 
