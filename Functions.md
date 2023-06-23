@@ -1102,7 +1102,7 @@ returns true if the vectors are equal
 <br>
 
 ## VectorCompare(vector1, vector2) -> bool
-returns wether or not vector1 is greater than vector2, in terms of magnitude, regardless of sign
+returns wether or not vector1 is greater than vector2, in terms of absolute magnitude
 
 <br>
 
@@ -1152,12 +1152,12 @@ returns the normalized vector
 <br>
 
 ## VectorMax(v1, v2) -> vector
-returns the vector with the greatest absolute magnitude
+returns the vector with the greatest absolute magnitude, returns the original, not new
 
 <br>
 
 ## VectorMin(v1, v2) -> vector
-returns the vector with the least absolute magnitute
+returns the vector with the least absolute magnitute, returns the original, not new
 
 <br>
 
@@ -1270,7 +1270,7 @@ returns the furthest point from the camera. Used when sorting triangles.
 <br>
 
 # Matrix Functions
-My version of a matrix is just a list of lists, so to set or retrive a value it's myMatrix[x][y]
+My version of a matrix is just a list of lists, to set or retrive a value it's myMatrix[x][y]
 <br>
 
 ## VecMatrixMul(vectorUV, matrix) -> vectorUV
@@ -1402,7 +1402,7 @@ same as HandlePhysicsFloor() except uses a train to determine height.
 ## PhysicsCollisions(thingList) -> void
 will GatherCollisions(), then applies velocity to separate any collisions. Will only push objects that have a physics body.
 
-<br><br>
+<br><br><br>
 
 # Train Functions
 
@@ -1411,7 +1411,7 @@ will GatherCollisions(), then applies velocity to separate any collisions. Will 
 ## BakeTrain(train, *iPasses, *FStrength, *fAmplitude) -> void
 blurs terrain into smooth hills. overwrites the original.
 
-<br><br>
+<br><br><br>
 
 # Raster Functions
 
@@ -1454,9 +1454,7 @@ returns a list of triangles to draw to the screen, rendered with the C++ extensi
 ## CRasterThings(*sortingMethod, *reverseSort) -> triangle list
 same as RasterThings(), but using the C++ extension
 
-<br>
-
-<br><br>
+<br><br><br>
 
 # Drawing and Shader Functions
 
@@ -1582,7 +1580,7 @@ returns a tuple of lines to draw, given a triangle. Each line is a ray, with a s
 ## TriToPixels(tri) -> tuple
 returns a tuple of pixels to draw, given a triangle. Each line is a Vector2, with an x and y
 
-<br><br>
+<br><br><br>
 
 # Custom Render Pipeline Functions
 
