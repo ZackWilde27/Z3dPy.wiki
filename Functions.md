@@ -31,7 +31,7 @@ Table of Contents:
 
 Arguments marked with a * are optional
 
-Functions that modify will return a new object, without changing the originals. such as VectorAdd(), and TriAdd()
+Functions that modify will return a new object, without changing the originals. such as VectorAdd(), and TriAdd(). If it returns void, it modifies the input.
 
 <br>
 
