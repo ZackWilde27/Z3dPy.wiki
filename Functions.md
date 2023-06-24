@@ -55,12 +55,12 @@ sets the position of a Thing, Mesh/AnimMesh, Light, Ray, Particle, or Emitter
 <br>
 
 ## GetRot(any) -> vector
-returns the rotation of a Thing, Camera, or Mesh/AnimMesh
+returns the rotation of a Thing, or Mesh/AnimMesh
 
 <br>
 
 ## SetRot(any, vector) -> void
-sets the rotation of a Thing, Camera, or Mesh/AnimMesh
+sets the rotation of a Thing, or Mesh/AnimMesh
 
 <br>
 
