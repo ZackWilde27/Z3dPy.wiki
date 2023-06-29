@@ -20,8 +20,6 @@ clock = pygame.time.Clock()
 myCamera = zp.Camera(0, 0, 3, 1280, 720)
 ```
 
-I've found that moving the camera is good enough, so I'll leave it facing forwards.
-
 <br>
 
 Next we create all the Things.
@@ -110,8 +108,9 @@ while True:
     
     # Draw the screen
     for tri in zp.Raster():
-        # DrawTriS() will use the lighting angle given to "shade" the triangle with it's colour.
+        # DrawTriS() will use the tri's colour with the float given to "shade" the triangle.
         normal = zp.TriGetNormal(tri)
+        # Averaging the normal facing towards the camera, and facing up, so it's like an angled light source
         zp.PgDrawTriS(tri, max((normal[2] + normal[1]) / 2, 0), screen, pygame)
 
     # Update display
