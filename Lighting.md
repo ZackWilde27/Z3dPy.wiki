@@ -41,7 +41,10 @@ myLight = z3dpy.Light_Point(0, 0, 0, 0.5, 250)
 z3dpy.lights.append(myLight)
 
 # BakeLighting(thingList)
-z3dpy.BakeLighting(things)
+z3dpy.BakeLighting([myThing, thatTree, David])
+# Or you could put in a layer
+# Bakes everything on the third/default layer
+z3dpy.BakeLighting(zp.layers[2])
 
 for tri in z3dpy.Raster():
     z3dpy.PgDrawTriFLB(tri, screen, pygame)
