@@ -31,11 +31,11 @@ def CustomRenderPipeline(meshList, camera):
 
 Transform rotates all triangles of a mesh, given the angle. This is done first while it's still at 0, 0, 0 so we can rotate objects around their origin.
 
-Translate moves all the triangles in world space, given the coordinates.
+Translate moves all the triangles in world space to their given coordinates.
 
 View will move and distort triangles so that they appear in front of our camera, like they would if the camera was actually the one moving.
 
-Projected takes the View triangles, and flattens them to produce a 2D version of the entire scene.
+Project takes the View triangles, and flattens them to produce a 2D version for the screen.
 
 <br>
 
