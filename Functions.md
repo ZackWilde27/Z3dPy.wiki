@@ -1432,7 +1432,7 @@ reverseSort is wether or not to reverse sorting. Should be True, except when usi
 <br>
 
 ## RasterThings(thingList, *sortingMethod, *reverseSort) -> triangle list
-returns a list of triangles to draw to the screen, given a list of things, and a camera to render from.
+returns a list of triangles to draw to the screen, given a list of things. sorts using z3dpy.triSortAverage by default
 
 <br>
 
@@ -1562,8 +1562,8 @@ returns the shade of a triangle, cheaply retrived from it's shade variable
 
 <br>
 
-## BakeLighting(thingList) -> void
-saves the FlatLighting() calculation to each triangle's shade variable.
+## BakeLighting(thingList, *bExpensive) -> void
+saves the lighting calculations to each triangle's shade variable. optional parameter to specify expensive lighting.
 
 <br>
 
@@ -1591,22 +1591,22 @@ The above functions do pretty much everything in one function. Does all the matr
 <br>
 
 ## TransformTris(triangleList, rotation) -> triangle list
-returns a list of rotated triangles. given a list of triangles, the new rotation, and camera object.
+returns a list of rotated triangles. given a list of triangles, the a rotation.
 
 <br>
 
 ## TranslateTris(triangleList, position) -> triangle list
-returns a list of translated triangles, given a list of triangles, the new position, and camera object.
+returns a list of translated triangles, given a list of triangles, and their coordinates.
 
 <br>
 
 ## ViewTris(triangleList) -> triangle list
-returns the list of viewed triangles, given a list of triangles, and camera object.
+returns the list of viewed triangles, given a list of triangles.
 
 <br>
 
 ## ProjectTris(triangleList) -> triangle list
-returns the list of projected triangles, given a list of triangles, and camera object.
+returns the list of projected triangles, given a list of triangles.
 
 <br>
 
