@@ -38,6 +38,6 @@ if hit[0]:
     print(hit[2])
 ```
 
-Simple will check for collisions using the hitbox
+Simple will check for collisions using the triangles of the hitbox
 
 Complex will check for collisions using the triangles of the mesh
