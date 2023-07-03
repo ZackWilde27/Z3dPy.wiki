@@ -69,7 +69,7 @@ Updated Wiki Counter: 3
 
 * I'm Canadian, so functions involving colour are spelled like that.
 
-* I don't know why, but on Windows, running a script through Visual Studio Code is a lot slower than IDLE.
+* I don't know why, but on Windows, running a script through Visual Studio Code can cause issues, and it's slower.
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/OOP-Wiki">Object-Oriented Version</a>
 
