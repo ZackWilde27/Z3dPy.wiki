@@ -71,6 +71,16 @@ Updated Wiki Counter: 3
 
 * I don't know why, but on Windows, running a script through Visual Studio Code can cause issues, and it's slower.
 
+## Known Issues
+
+* The pixel shaders' UV works fine within the 0-1 square, but seems to have problems outside that.
+
+* Rays sometimes disappear because they are really small triangles, and the default render pipeline culls back-faces.
+
+* Lights seem to have a much bigger radius in the Z direction.
+
+* Tri world position is slightly off for some reason. This may cause incorrect shadows with ExpensiveLightingCalc().
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/OOP-Wiki">Object-Oriented Version</a>
 
 
