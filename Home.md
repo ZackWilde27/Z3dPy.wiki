@@ -73,13 +73,19 @@ Updated Wiki Counter: 3
 
 ## Known Issues
 
-* The pixel shaders' UV works fine within the 0-1 square, but seems to have problems outside that.
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d) means I don't know the why yet.
 
-* Rays sometimes disappear because they are really small triangles, and the default render pipeline culls back-faces.
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a0b09a29-711f-4f98-b394-6a2e4b48ec90) means I'm working on it, or it may already be fixed in the nightly version
 
-* Lights seem to have a much bigger radius in the Z direction.
 
-* Tri world position is slightly off for some reason. This may cause incorrect shadows with ExpensiveLightingCalc().
+
+* The pixel shaders' UV works fine within the 0-1 square, but seems to have problems outside that. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
+
+* Rays sometimes disappear because they are really small triangles, and the default render pipeline culls back-faces. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a0b09a29-711f-4f98-b394-6a2e4b48ec90)
+
+* Lights seem to have a much bigger radius in the Z direction. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
+
+* Tri world position is slightly off for some reason. This may cause incorrect shadows with ExpensiveLightingCalc(). ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/OOP-Wiki">Object-Oriented Version</a>
 
