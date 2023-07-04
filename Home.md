@@ -60,6 +60,10 @@ Updated Wiki Counter: 3
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a>
 
+<br>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/OOP-Wiki">Object-Oriented Version's Wiki</a>
+
 
 ## Quirks
 
@@ -86,8 +90,6 @@ Updated Wiki Counter: 3
 * Lights seem to have a much bigger radius in the Z direction. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
 
 * Tri world position is slightly off for some reason. This may cause incorrect shadows with ExpensiveLightingCalc(). ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/OOP-Wiki">Object-Oriented Version</a>
 
 
 
