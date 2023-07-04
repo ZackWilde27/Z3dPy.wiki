@@ -33,6 +33,12 @@ Arguments marked with a * are optional
 
 Functions that modify will return a new object, without changing the originals. such as VectorAdd(), and TriAdd(). If it returns void, it modifies the input.
 
+Quite a few parameters specify the type of variable expected, with a starting letter:
+<br>
+f for float, i for integer, v for vector, msh for mesh.
+
+Normalized parameters use capital letters, like F or V, expecting an input between 0-1 or -1 to 1
+
 <br>
 
 # Object Functions
