@@ -1,6 +1,6 @@
 # Z3dPy v0.2.4 Wiki
 
-Updated Wiki Counter: 3
+Updated Wiki Counter: 4
 
 ## Documentation
 
@@ -11,6 +11,8 @@ Updated Wiki Counter: 3
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Getting Started - Tkinter</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object">Cameras</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Meshes">Meshes</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Things">Things</a>
 
