@@ -9,49 +9,6 @@ Translation happens after rotation, so local vs global offsets are in world spac
 ```python
 
 myThing = z3dpy.Thing([myMesh, myOtherMesh], 12.0, 45.0, 23.52)
-
-# [0] is the list of meshes
-myThing[0][0] = myOtherOtherMesh
-
-
-# [1] is position
-myThing[1] = [0.0, 0.0, 0.0]
-z3dpy.ThingGetPos(myThing)
-z3dpy.ThingSetPos(myThing, [0.0, 0.0, 0.0])
-
-
-# [2] is rotation
-myThing[2] = [0.0, 0.0, 0.0]
-z3dpy.ThingGetRot(myThing)
-z3dpy.ThingSetRot(myThing, [0.0, 0.0, 0.0])
-
-
-# [3] is hitbox
-myThing[3] = z3dpy.Hitbox()
-z3dpy.ThingSetupHitbox(myThing)
-
-
-# [4] is physics body
-myThing[4] = z3dpy.PhysicsBody()
-z3dpy.ThingSetupPhysics(myThing)
-
-
-# [5] is wether or not it's movable
-myThing[5] = False
-z3dpy.ThingGetMovable(myThing)
-z3dpy.ThingSetMovable(myThing, False)
-
-
-# [6] is internal id (should not be changed as it stores the index for RemoveThing())
-myThing[6] = 0
-z3dpy.ThingGetId(myThing)
-z3dpy.ThingSetId(myThing, 0)
-
-
-# [7] is user variable (due to the loose nature of python, it can be anything)
-myThing[7] = True
-z3dpy.ThingGetUserVar(myThing)
-z3dpy.ThingSetUserVar(myThing, [0.0, 0.0, 0.0])
 ```
 
 ## Creating Things
