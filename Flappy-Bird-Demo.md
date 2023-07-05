@@ -13,11 +13,11 @@ import random as rand
 
 # PyGame Stuff
 pygame.init()
-screen = pygame.display.set_mode((1280, 720))
+screen = zp.PgScreen(1280, 720, "#88E5FF", pygame)
 clock = pygame.time.Clock()
 
-# Camera(x, y, z, width, height)
-myCamera = zp.Camera(0, 0, 3, 1280, 720)
+# Camera(x, y, z)
+myCamera = zp.Camera(0, 0, 3)
 ```
 
 <br>
@@ -154,10 +154,10 @@ import random as rand
 
 # PyGame Stuff
 pygame.init()
-screen = pygame.display.set_mode((1280, 720))
+screen = zp.PgScreen(1280, 720, "black", pygame)
 clock = pygame.time.Clock()
 
-myCamera = zp.Camera(0, 0, 0, 1280, 720)
+myCamera = zp.Camera(0, 0, 0)
 
 # Use the LoadMesh function to load an OBJ file
 birdBody = zp.LoadMesh("mesh/bird.obj")
