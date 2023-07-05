@@ -1,4 +1,4 @@
-# z3dpy.Cam(x, y, z)
+# z3dpy.Cam(x, y, z, *ScW, *ScH)
 
 ```python
 myCamera = z3dpy.Cam(0.0, 0.0, 0.0)
