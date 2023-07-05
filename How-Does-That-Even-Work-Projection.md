@@ -5,8 +5,20 @@ I call it: How-Does-That-Even-Work Projection
 By default, the FOV is 90, but to calculate the constants for other FOVs, call FindHowVars()
 
 ```python
+# FindHowVars(FOV, *aspect)
 z3dpy.FindHowVars(75)
 ```
+
+<br>
+
+Aspect ratio can also be changed with the optional parameter:
+<br>
+Put height over width as a fraction, so 21:9 becomes 9/21
+```python
+z3dpy.FindHowVars(75, 9/21)
+```
+
+<br>
 
 FindHowVars() takes some time, so afterwards, take note of the printed results and call SetHowVars() instead
 
@@ -15,8 +27,3 @@ FindHowVars() takes some time, so afterwards, take note of the printed results a
 z3dpy.SetHowVars(0.733063872892536, 1.303224560042964)
 ```
 
-Aspect ratio can be changed with an optional parameter:
-```python
-z3dpy.FindHowVars(75, 9/21)
-```
-Put height over width as a fraction, so 21:9 becomes 9/21
