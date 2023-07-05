@@ -53,9 +53,10 @@ z3dpy.TkDrawTriFLB(tri, canvas)
 
 ```
 
-0.2.0 includes an in-progress version of my texture shader:
+0.2.0+ includes an in-progress version of my texture shader:
 ```python
-z3dpy.PgPixelShader(tri, pixelArray, pygame)
+z3dpy.PgPixelShader(tri, pixelArray, *texture)
+z3dpy.TkPixelShader(tri, canvas, *texture)
 ```
 This one shows off the speed of Python, or should I say lack thereof
 
