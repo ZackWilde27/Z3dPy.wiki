@@ -154,7 +154,7 @@ import random as rand
 
 # PyGame Stuff
 pygame.init()
-screen = zp.PgScreen(1280, 720, "black", pygame)
+screen = zp.PgScreen(1280, 720, "#88E5FF", pygame)
 clock = pygame.time.Clock()
 
 myCamera = zp.Camera(0, 0, 0)
