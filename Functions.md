@@ -15,6 +15,7 @@ Table of Contents:
 - Triangle Functions
 - Matrix Functions
 - Mesh Functions
+- Thing Functions
 - Collisions and Physics Functions
 - Train Functions
 - Raster Functions
@@ -51,22 +52,22 @@ These functions are for setting and accessing variables inside "objects"
 <br>
 
 ## GetPos(any) -> vector
-returns the position of a Thing, Mesh/AnimMesh, Light, Ray, Particle, or Emitter
+returns the position of a Thing, Mesh/AnimMesh, Cam, Light, Ray, Particle, or Emitter
 
 <br>
 
 ## SetPos(any, vector) -> void
-sets the position of a Thing, Mesh/AnimMesh, Light, Ray, Particle, or Emitter
+sets the position of a Thing, Mesh/AnimMesh, Cam, Light, Ray, Particle, or Emitter
 
 <br>
 
 ## GetRot(any) -> vector
-returns the rotation of a Thing, or Mesh/AnimMesh
+returns the rotation of a Thing, Cam, or Mesh/AnimMesh
 
 <br>
 
 ## SetRot(any, vector) -> void
-sets the rotation of a Thing, or Mesh/AnimMesh
+sets the rotation of a Thing, Cam, or Mesh/AnimMesh
 
 <br>
 
@@ -274,26 +275,6 @@ used to create looping animations
 <br>
 
 ## Things
-
-<br>
-
-## AddThing(thing *iLayer) -> void
-adds a thing to the internal list, defaulting to the third layer
-
-<br>
-
-## AddThings(thingList, *iLayer) -> void
-adds a list of things to the internal list, defaulting to the third layer
-
-<br>
-
-## CAddThing(thing) -> void
-adds a thing to C++'s internal list. Also adds it to Python list.
-
-<br>
-
-## RemoveThing(thing *iLayer) -> void
-removes a thing from the internal list, defaulting to the third layer
 
 <br>
 
@@ -774,6 +755,16 @@ sets wether or not an emitter is active
 
 <br>
 
+## EmitterGetGravity(emitter) -> vector
+returns the emitter's gravity
+
+<br>
+
+## EmitterSetGravity(emitter, vector) -> void
+sets the emitter's gravity
+
+<br>
+
 ## Particles
 
 <br>
@@ -944,26 +935,6 @@ divides the rotation of a camera by a vector
 
 ## CamDivRotF(cam, f) -> void
 divides the rotation of a camera by a float
-
-<br>
-
-## CamGetScH(cam) -> int
-returns the screen height of a camera
-
-<br>
-
-## CamSetScH(cam, iScH) -> void
-sets the screen height of a camera
-
-<br>
-
-## CamGetScW(cam) -> int
-returns the screen width of a camera
-
-<br>
-
-## CamSetScW(cam, iScW) -> void
-sets the screen width of a camera
 
 <br>
 
@@ -1175,6 +1146,11 @@ shortcut for using a max() on each axis.
 ## VectorMinF(v, f) -> vector
 shortcut for using a min() on each axis.
 
+<br>
+
+## RotTo(vRot, VTarget) -> vector
+returns the target direction rotated, used to get anything's up, forward, right, or anything-in-between vector
+
 <br><br>
 
 # VectorUV Functions
@@ -1378,6 +1354,37 @@ returns the built-in susanne mesh
 
 ## NewZ3dPy(*x, *y, *z) -> mesh
 returns the built-in z3dpy mesh
+
+<br><br>
+
+# Thing Functions
+
+<br><br>
+
+## AddThing(thing, *iLayer) -> void
+adds a thing to the specified layer (third layer by default)
+
+<br>
+
+## AddThings(thingList, *iLayer) -> void
+adds a list of things to the specified layer (third layer by default)
+
+<br>
+
+## RemoveThing(thing, *iLayer) -> void
+removes a thing from the specified layer (third layer by default)
+
+<br>
+
+## GatherThings() -> list
+returns a list of all things in all layers.
+
+<br>
+
+## AddDupe(thing, position, rotation, *iLayer) -> dupe
+Adds a dupe to the global list in the iLayer, and returns it.
+<br>
+If iLayer is -1, doesn't add to global list.
 
 <br><br>
 
