@@ -69,14 +69,15 @@ Lastly, chuck it in a loop:
 zp.SetInternalCam(myCamera)
 
 while True:
+    # Clear the screen
+    canvas.delete("all")
+
     # Render 3D
     for tri in zp.RasterMeshList([myMesh]):
         zp.TkDrawTriRGBF(tri, zp.TriGetNormal(tri), canvas)
 
     # Update display afterwards
     root.update()
-    # Clear the screen for the next loop
-    canvas.delete("all")
 
     # Rotate Mesh
     # MeshAddRot(mesh, vector)
@@ -102,14 +103,16 @@ zp.SetInternalCam(myCamera)
 myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 
 while True:
+    # Clear the screen
+    canvas.delete("all")
+
     # Render 3D
     for tri in zp.RasterMeshList([myMesh]):
         zp.TkDrawTriRGBF(tri, zp.TriGetNormal(tri), canvas)
 
     # Update display afterwards
     root.update()
-    canvas.delete("all")
-
+    
     # Rotate Mesh
     zp.MeshAddRot(myMesh, [1, 4, 5])
 ```
