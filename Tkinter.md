@@ -31,6 +31,7 @@ Now load a mesh to draw, I'll use the built-in susanne.
 ```python
 # LoadMesh(filename, x, y, z)
 myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
+# Z is forward in this case, so it's placed in front of the camera
 ```
 
 <br>
