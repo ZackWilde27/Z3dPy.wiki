@@ -4,6 +4,9 @@ Updated Wiki Counter: 4
 
 ## Documentation
 
+### Legend (goes for the whole wiki):
+Parameters marked with a * are optional
+
 ### Basics
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started - PyGame</a>
