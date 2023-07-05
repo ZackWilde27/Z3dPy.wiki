@@ -1,31 +1,16 @@
 I'll be explaining the various stages of the render pipeline:
 
 ```python
-import z3dpy as zp
+def MyRenderPipeline(mesh):
 
-def CustomRenderPipeline(meshList, camera):
-    zp.SetInternalCamera(camera)
-    projected = []
-    for m in meshList:
-        transformed = zp.TransformTris(zp.MeshGetTris(m), zp.GetMeshRot(m))
-        for t in transformed:
-            # Code that runs for each transformed triangle
+    transformed = z3dpy.TransformTris(zp.MeshGetTris(mesh), zp.GetMeshRot(mesh))
 
-        translated = zp.TranslateTris(transformed, zp.GetMeshPos(m))
-        for r in translated:
-            # Code that runs for each translated triangle
+    translated = z3dpy.TranslateTris(transformed, zp.GetMeshPos(mesh))
 
-        for i in zp.ViewTris(translated):
-            # Code that runs for each viewed triangle
+    viewed = z3dpy.ViewTris(translated)
 
-            viewed.append(i)
+    projected = z3dpy.ProjectTris(viewed)
 
-    viewed.sort(reverse = True, key = zp.triSort)    
-    projected = zp.ProjectTris(viewed)
-        for s in projected:
-            # Code that runs for each projected triangle
-
-    
     return projected
 ```
 
