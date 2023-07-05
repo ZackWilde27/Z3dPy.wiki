@@ -220,6 +220,26 @@ z3dpy.ThingSetUserVar(myThing, [0.0, 0.0, 0.0])
 
 <br>
 
+## z3dpy.Dupe(iIndex, vPos, vRot)
+A Dupe is a copy of a Thing, has it's own position and rotation but for everything else it points at the index of the OG
+
+<br>
+
+# [0] is the index of the original Thing
+# [1] is position
+# [2] is rotation
+# [3]-[5] are unused, they're user vars now
+# [6] is -1 to indicate it's a dupe
+```python
+z3dpy.AddThing(thatTree)
+
+z3dpy.AddDupe(thatTree, [3, 5, 0], [0, 45, 0])
+z3dpy.AddDupe(thatTree, [3, 5, 0], [0, 45, 0])
+z3dpy.AddDupe(thatTree, [3, 5, 0], [0, 45, 0])
+```
+
+<br>
+
 ## z3dpy.Hitbox(type, id, radius, height)
 Hitbox object given to Things for collision.
 <br>
