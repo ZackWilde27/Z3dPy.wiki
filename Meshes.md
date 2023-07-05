@@ -2,6 +2,7 @@
 # Mesh(triTuple, x, y, z)
 myMesh = zp.Mesh((thatTri, theOtherTri), 1.0, 2.0, 3.0)
 
+# LoadMesh(filename, *x, *y, *z, *sclX, *sclY, *sclZ)
 myMesh = zp.LoadMesh("directory-to-obj.obj")
 ```
 
