@@ -225,17 +225,22 @@ A Dupe is a copy of a Thing, has it's own position and rotation but for everythi
 
 <br>
 
-# [0] is the index of the original Thing
-# [1] is position
-# [2] is rotation
-# [3]-[5] are unused, they're user vars now
-# [6] is -1 to indicate it's a dupe
+[0] is the index of the original Thing
+<br>
+[1] is position
+<br>
+[2] is rotation
+<br>
+[3]-[5] are unused, they're user vars now
+<br>
+[6] is -1 to indicate it's a dupe
+
 ```python
 z3dpy.AddThing(thatTree)
 
 z3dpy.AddDupe(thatTree, [3, 5, 0], [0, 45, 0])
-z3dpy.AddDupe(thatTree, [3, 5, 0], [0, 45, 0])
-z3dpy.AddDupe(thatTree, [3, 5, 0], [0, 45, 0])
+z3dpy.AddDupe(thatTree, [6, 2, 1], [0, 20, 0])
+z3dpy.AddDupe(thatTree, [8, 1, 2], [0, 60, 0])
 ```
 
 <br>
