@@ -8,17 +8,30 @@ We'll import the engine and use pygame for our screen.
 import z3dpy as zp
 import pygame
 
-# Just some PyGame stuff
+# Initialize PyGame
 pygame.init()
-screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 ```
 
-Next create a camera, matching the pygame surface.
+In 0.2.6+, the screenSize is now global instead of inside cameras.
+Use PgScreen() to automatically set the size while setting display mode.
 
 ```python
-# Create our camera (x, y, z, width, height)
-myCamera = zp.Cam(0, 0, 0, 1280, 720)
+# PgScreen(width, height, bgCol, pygame)
+screen = zp.PgScreen(1280, 720, "black", pygame)
+
+# It's equivalent to this:
+screen = pygame.display.set_mode((1280, 720))
+screen.fill("black")
+zp.screenSize = (1280, 720)
+
+```
+
+Next create a camera, with the desired location
+
+```python
+# Create our camera (x, y, z)
+myCamera = zp.Cam(0, 0, 0)
 ```
 
 Now load a mesh to draw, I'll use the built-in susanne.
@@ -84,11 +97,11 @@ import pygame
 
 # Just some PyGame stuff
 pygame.init()
-screen = pygame.display.set_mode((1280, 720))
+screen = zp.PgScreen(1280, 720, "black", pygame)
 clock = pygame.time.Clock()
 
-# Create our camera (x, y, z, width, height)
-myCamera = zp.Cam(0, 0, 0, 1280, 720)
+# Create our camera (x, y, z)
+myCamera = zp.Cam(0, 0, 0)
 
 # Use the LoadMesh function to load an OBJ file (filename, x, y, z)
 myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
