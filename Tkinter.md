@@ -29,7 +29,7 @@ myCamera = zp.Cam(0, 0, 0)
 
 Now load a mesh to draw, I'll use the built-in susanne.
 ```python
-# LoadMesh(filename, x, y, z)
+# LoadMesh(filename, *x, *y, *z, *sclX, *sclY, *sclZ)
 myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 # Z is forward in this case, so it's placed in front of the camera
 ```
@@ -99,7 +99,7 @@ myCamera = zp.Cam(0, 0, 0)
 # Since the camera isn't going to move we can set the internal camera outside the loop
 zp.SetInternalCam(myCamera)
 
-# LoadMesh(filename, x, y, z)
+# LoadMesh(filename, *x, *y, *z, *sclX, *sclY, *sclZ)
 myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", 0, 0, 2)
 
 while True:
