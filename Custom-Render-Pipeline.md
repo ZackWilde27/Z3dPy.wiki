@@ -56,7 +56,7 @@ def CustomRenderPipeline(thingList, camera):
             for c in zp.TransformTris(m[0], zp.MeshGetRot(m))
 
                 # Comparing the triangle's facing direction to the camera's target
-                if zp.VectorDoP(zp.GetNormal(c), zp.CameraGetTargetDir(camera) > -0.4):
+                if zp.VectorDoP(zp.TriGetNormal(c), zp.CameraGetTargetDir(camera) > -0.4):
 
                     prepared.append(c)
                     
