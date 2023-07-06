@@ -293,6 +293,8 @@ while True:
     z3dpy.HandlePhysics([myCharacter], 2)
 ```
 
+<br>
+
 ## z3dpy.Cam(x, y, z, width, height)
 Camera object, for rendering.
 
@@ -356,6 +358,8 @@ z3dpy.CamGetUserVar(myCamera)
 z3dpy.CamSetUserVar(myCamera, [0.0, 0.0, 0.0])
 ```
 
+<br>
+
 ## z3dpy.Emitter(vPosition, mshTemplate, iMax, vVelocity, fLifetime, bActive)
 Emitter object, for spawning particles.
 
@@ -384,6 +388,8 @@ myEmitter[1] = z3dpy.ThingGetPos(thatTree)
 print(myEmitter[6])
 ```
 
+<br>
+
 ## z3dpy.Part(vPosition, vVelocity, fTime)
 Particle object, spawned through emitters with TickEmitters().
 
@@ -402,4 +408,28 @@ myParticle = z3dpy.Part([0, 0, 0], [0, -5, 0], 5.0)
 myParticle[1] = z3dpy.VectorAdd(myParticle[1], myParticle[2])
 
 print(myParticle[0])
+```
+
+<br>
+
+## Hit
+Hits don't have a function, they are returned by RayIntersect functions
+
+[0] is whether or not it hit
+<br>
+[1] is location of hit
+<br>
+[2] is normalized distance along line
+<br>
+[3] is normal of the hit triangle
+<br>
+
+```python
+
+myHit = z3dpy.RayIntersectThingComplex(myRay, myThing)
+
+if myHit[0]:
+    print(myHit[1])
+    print(myHit[2] * z3dpy.RayGetLength(myRay))
+
 ```
