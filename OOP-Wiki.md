@@ -7,6 +7,8 @@ The pages that aren't listed are pretty much the same as the function version, o
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Camera-Object-OOP">Cameras</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles-OOP">Drawing Triangles</a>
+
 ### Reference
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Classes-OOP">Classes</a>
