@@ -20,6 +20,7 @@ z3dpy.rays.append(myRay)
 for tri in z3dpy.DebugRaster():
     # Debug items will have an id of -1
     if z3dpy.TriGetId(tri) == -1:
+        # DrawTriOutl() converts 0-1 to 0-255
         z3dpy.PgDrawTriOutl(tri, [1, 0, 0], screen, pygame)
     else:
         z3dpy.PgDrawTriFL(tri, screen, pygame)
