@@ -10,21 +10,15 @@ import pygame
 
 # Initialize PyGame
 pygame.init()
+pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 ```
 
 In 0.2.6+, the screenSize is now global instead of inside cameras.
-Use PgScreen() to automatically set the size while setting display mode.
 
 ```python
-# PgScreen(width, height, bgCol, pygame)
-screen = zp.PgScreen(1280, 720, "black", pygame)
-
-# It's equivalent to this:
-screen = pygame.display.set_mode((1280, 720))
-screen.fill("black")
+# Has to match the output screen
 zp.screenSize = (1280, 720)
-
 ```
 
 Next create a camera, with the desired location
@@ -97,8 +91,10 @@ import pygame
 
 # Just some PyGame stuff
 pygame.init()
-screen = zp.PgScreen(1280, 720, "black", pygame)
+screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
+
+zp.screenSize = (1280, 720)
 
 # Create our camera (x, y, z)
 myCamera = zp.Cam(0, 0, 0)
