@@ -92,7 +92,7 @@ Parameters marked with a * are optional
 
 * Lights seem to have a much bigger radius in the Z direction. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
 
-* Tri world position is slightly off for some reason. This may cause incorrect shadows with ExpensiveLightingCalc(). ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
+* Tri world position is slightly off for some reason. This may cause incorrect shadows with ExpensiveLightingCalc(). ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a0b09a29-711f-4f98-b394-6a2e4b48ec90)
 
 
 
