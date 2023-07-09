@@ -45,6 +45,8 @@ Parameters marked with a * are optional
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Debug-Rastering">Debug Drawing</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/RotTo">RotTo()</a>
+
 ### Misc
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Best-Practices">Best Practices</a>
