@@ -3,6 +3,8 @@ Considering we're on GitHub, you may already know, but just so we're all on the 
 ## What is a Normal?
 A normal is a vector where all axis are -1 to 1, indicating direction along the particular axis.
 
+A triangle's normal for example indicates the direction it's facing.
+
 <br>
 
 ## What is a Matrix?
