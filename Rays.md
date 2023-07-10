@@ -37,6 +37,14 @@ if hit[0]:
 hit = z3dpy.RayIntersectThingComplex(myRay, thatTree)
 if hit[0]:
     print(hit[2])
+
+hit = z3dpy.RayIntersectMesh(myRay, myMesh)
+if hit[0]:
+    print(hit[3])
+
+hit = z3dpy.RayIntersectTri(myRay, thatTri)
+if hit[0]:
+    print("Yep")
 ```
 
 Simple will check for collisions using the triangles of the hitbox
