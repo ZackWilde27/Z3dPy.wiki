@@ -30,8 +30,6 @@ z3dpy.TickEmitters([myEmitter])
 
 ```
 
-Emitters will only spawn particles if they are active.
-
 <br>
 
 
