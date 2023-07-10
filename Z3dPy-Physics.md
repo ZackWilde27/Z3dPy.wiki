@@ -1,4 +1,4 @@
-The Z3dPy Physics Engine is quite basic but good enough for most applications.
+The Z3dPy Physics Engine is quite basic but can get the job done.
 
 Say we have a Thing object for our character, and a basic draw loop:
 ```python
