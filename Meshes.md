@@ -28,15 +28,14 @@ for tri in z3dpy.RasterMeshList([myMesh]):
 If materials are exported with your OBJ, LoadMesh() will separate each material into it's own mesh, returning a list.
 
 ```python
-myMesh = z3dpy.LoadMesh("dir-to-obj-with-mat.obj")
+myMeshList = z3dpy.LoadMesh("dir-to-obj-with-mat.obj")
 
 # Colour each material
-z3dpy.MeshSetColour(myMesh[0], [255, 0, 0])
-z3dpy.MeshSetColour(myMesh[1], [0, 255, 0])
-z3dpy.MeshSetColour(myMesh[2], [0, 0, 255])
+z3dpy.MeshSetColour(myMeshList[0], [255, 0, 0])
+z3dpy.MeshSetColour(myMeshList[1], [0, 255, 0])
+z3dpy.MeshSetColour(myMeshList[2], [0, 0, 255])
 
-# Because it's already a list, it doesn't need brackets
-myThing = z3dpy.Thing(myMesh, 0, 0, 0)
+myThing = z3dpy.Thing(myMeshList, 0, 0, 0)
 ```
 
 <br>
