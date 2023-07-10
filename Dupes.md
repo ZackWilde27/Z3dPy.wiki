@@ -1,7 +1,6 @@
-Dupes are copies of a Thing, it has a unique position and rotation, but for everything else it will borrow from the original.
+Dupes are duplicates of a Thing, it has a unique position and rotation, but for everything else it will borrow from the original.
 
-The structure of a Dupe is the same as a Thing, so Thing functions should be used for acessing variables
-
+The structure of a Dupe is the same as a Thing, so Thing functions should be used for accessing variables
 <br>
 
 ### Using the internal list
