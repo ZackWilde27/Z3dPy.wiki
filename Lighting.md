@@ -18,7 +18,7 @@ If you run this, everything is dark, because there are no lights yet.
 
 At the start of the script, when defining objects, create lights and append them to the z3dpy.lights list like so:
 ```python
-# Light_Point(x, y, z, strength, radius, colour)
+# Light_Point(x, y, z, strength, radius, *colour)
 myLight = z3dpy.Light_Point(0, 0, 0, 0.8, 250, (255, 0, 0))
 
 z3dpy.lights.append(myLight)
@@ -35,15 +35,15 @@ Baking lighting will do all of the lighting calculations before the game starts,
 To do baked lighting, assuming the above has been completed, call BakeLighting() after defining the lights, and replace DrawTriFL() with DrawTriFLB()
 
 ```python
-# Light_Point(x, y, z, strength, radius)
+# Light_Point(x, y, z, strength, radius, *colour)
 myLight = z3dpy.Light_Point(0, 0, 0, 0.8, 250, (255, 0, 0))
 
 z3dpy.lights.append(myLight)
 
-# BakeLighting(thingList)
-z3dpy.BakeLighting([myThing, thatTree, David])
+# BakeLighting(thingList, *expensive)
+z3dpy.BakeLighting([myThing, myOtherThing])
 # Or you could put in a layer
-# Bakes everything on the third/default layer
+# Bakes everything on the default layer
 z3dpy.BakeLighting(zp.layers[2])
 
 for tri in z3dpy.Raster():
@@ -55,10 +55,7 @@ BakeLighting() has an optional flag to specify expensive lighting calculations, 
 ```python
 
 # Expensive lighting
-z3dpy.BakeLighting(things, True)
-
-# Cheap lighting (default)
-z3dpy.BakeLighting(things, False)
+z3dpy.BakeLighting([myThing, myOtherThing], True)
 
 ```
 
