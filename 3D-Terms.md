@@ -17,5 +17,5 @@ A vector can be either a location, or direction.
 
 Location refers to raw coordinates, where x, y, and z is the location in world space.
 
-Direction refers to a normal, where x, y, and z are -1 to 1 to indicate direction.
+Direction refers to a normal.
 
