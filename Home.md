@@ -7,11 +7,20 @@ Updated Wiki Counter: 4
 ### Legend:
 Parameters marked with a * are optional
 
-### Basics
+## Examples
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started - PyGame</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Getting Started - Tkinter</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flappy-Bird-Demo">Flappy Bird Demo</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a>
+
+
+### Basics
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/3D-Terms">3D Terminology</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Cameras">Cameras</a>
 
@@ -60,12 +69,6 @@ Parameters marked with a * are optional
 <a href="https://github.com/ZackWilde27/pythonRasterizer/wiki/Classes">Classes</a>
 
 <a href="https://github.com/ZackWilde27/pythonRasterizer/wiki/Functions">Functions</a>
-
-## Examples
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flappy-Bird-Demo">Flappy Bird Demo</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a>
 
 <br>
 
