@@ -4,7 +4,7 @@ Updated Wiki Counter: 4
 
 ## Documentation
 
-### Legend (goes for the whole wiki):
+### Legend:
 Parameters marked with a * are optional
 
 ### Basics
