@@ -26,7 +26,7 @@ for tri in z3dpy.DebugRaster():
         z3dpy.PgDrawTriFL(tri, screen, pygame)
 ```
 
-Rays also support collisions.
+For collisions, use RayIntersect functions.
 
 ```python
 hit = z3dpy.RayIntersectThingSimple(myRay, myCharacter)
