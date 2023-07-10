@@ -13,8 +13,10 @@ import random as rand
 
 # PyGame Stuff
 pygame.init()
-screen = zp.PgScreen(1280, 720, "#88E5FF", pygame)
+screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
+
+zp.screenSize = (1280, 720)
 
 # Camera(x, y, z)
 myCamera = zp.Camera(0, 0, 3)
