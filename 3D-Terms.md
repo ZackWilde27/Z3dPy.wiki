@@ -1,4 +1,4 @@
-Considering we're on GitHub, this page may not be needed, but just so we're all on the same page:
+Considering we're on GitHub, you may already know, but just so we're all on the same page:
 
 ## What is a Normal?
 A normal is a vector where all axis are -1 to 1, indicating direction along the particular axis.
