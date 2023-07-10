@@ -8,16 +8,13 @@ import tkinter as tk
 import z3dpy as zp
 
 root = tk.Tk()
-```
-
-In 0.2.6+ screenSize is now global instead of inside cameras. Use TkScreen() to automatically set the screenSize while creating the canvas.
-
-```python
-canvas = zp.TkScreen(1280, 720, "black", tk)
-
-# It's equivalent to:
 canvas = tk.Canvas(width=1280, height=720, background="black")
 canvas.pack()
+```
+
+In 0.2.6+ screenSize is now global instead of inside cameras.
+
+```python
 zp.screenSize = (1280, 720)
 ```
 
