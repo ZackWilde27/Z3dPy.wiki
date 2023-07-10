@@ -237,7 +237,7 @@ while not done:
 
     # Moving Pipe Pairs
     zp.ThingSubPos(pipe, [0.2, 0, 0])
-    if myList[2].pos.x <= -8:
+    if zp.ThingGetPosX(pipe) <= -8:
         SpawnPipePair(rand.random() * 3 + 1)
 
     zp.CameraSetTargetVector(myCamera, [0, 0, 1])
