@@ -5,7 +5,7 @@
 myMesh = z3dpy.Mesh((thatTri, theOtherTri), 1.0, 2.0, 3.0)
 
 # LoadMesh(filename, *x, *y, *z, *sclX, *sclY, *sclZ)
-myMesh = z3dpy.LoadMesh("directory-to-obj.obj")
+myMesh = z3dpy.LoadMesh("directory-to-obj.obj", 0.0, 0.0, 0.0, 1.0, 1.0, 1.0)
 ```
 
 Meshes contain all the triangles that make up an object, as well as storing it's own information.
@@ -55,18 +55,20 @@ zp.MeshSetId(myMesh, 2)
 
 # Then...
 
-for tri in zp.RasterMeshList([myMesh]):
-    print(zp.TriGetId(tri))
+for tri in z3dpy.RasterMeshList([myMesh]):
+    print(z3dpy.TriGetId(tri))
 
     # Drawing certain things differently can be done like so:
-    match zp.TriGetId(tri):
+    match z3dpy.TriGetId(tri):
         case 0:
             # Dynamic Flat Lighting
-            zp.TkDrawTriFL(tri, canvas)
+            z3dpy.TkDrawTriFL(tri, canvas)
         case 1:
             # Simple Z shading
-            zp.TkDrawTriF(tri, zp.TriGetNormal(tri)[2], canvas)
+            z3dpy.TkDrawTriF(tri, zp.TriGetNormal(tri)[2], canvas)
         case 2:
             # Baked lighting
-            zp.TkDrawTriFLB(tri, canvas)
+            z3dpy.TkDrawTriFLB(tri, canvas)
 ```
+
+<br>
