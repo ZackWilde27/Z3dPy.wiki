@@ -40,6 +40,8 @@ Parameters marked with a * are optional
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">Collisions</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Pixel-Shaders">Pixel Shaders</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Dupes">Dupes</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Trains">Trains</a>
