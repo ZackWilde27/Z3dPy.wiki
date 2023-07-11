@@ -14,8 +14,8 @@ Now create an emitter with some info about starting particles
 
 ```python
 
-# Emitter(position, template, maximum, velocity, lifetime, active)
-myEmitter = z3dpy.Emitter([0, 0, 0], myMesh, 100, [0, -5, 0], 15.0, True)
+# Emitter(position, template, maximum, velocity, lifetime, gravity)
+myEmitter = z3dpy.Emitter([0, 0, 0], myMesh, 100, [0, -5, 0], 15.0, [0, 9.8, 0])
 
 ```
 
