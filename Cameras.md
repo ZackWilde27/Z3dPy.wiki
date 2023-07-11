@@ -45,6 +45,8 @@ z3dpy.CamSetTargetFP(myCamera)
 
 You'll need to update the target per frame if the camera's going to move, or it'll continue looking at the same spot.
 
+<br>
+
 ## FOV / Aspect Ratio
 
 Because of the switch to how-projection, FOV and aspect ratio are handled by constants. To change either of these, calculate new constants:
@@ -66,6 +68,8 @@ z3dpy.FindHowVars(90, 3/4)
 z3dpy.SetHowVars(0.7330638661047614, 1.3032245935576736)
 ```
 
+<br>
+
 ## Other
 
 By default, the near clip is 0.1, and the far clip is 1500, but these can all be changed:
@@ -78,6 +82,4 @@ z3dpy.CamSetFCl(myCamera, 1200)
 print(z3dpy.CamGetNCl(myCamera))
 
 ```
-
-<br>
 
