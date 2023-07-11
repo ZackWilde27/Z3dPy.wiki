@@ -1,6 +1,6 @@
 # Z3dPy v0.2.6 Wiki
 
-Updated Wiki Counter: 6
+Updated Wiki Counter: 7
 
 ## Documentation
 
