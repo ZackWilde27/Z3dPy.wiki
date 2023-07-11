@@ -22,13 +22,13 @@ iLayer must be the same as the original thing. I used default in both cases
 ### Using your own list:
 ```python
 myList = [myChar, thatTree]
-# iIndex is the index of the original,
-# for thatTree, it's 1
+
 
 # Dupe(iIndex, vPos, vRot)
+# iIndex is the index of the original in your list
 myDupe = z3dpy.Dupe(1, [1.0, 2.0, 3.0], [4.0, 5.0, 6.0])
 
-# RasterThings() looks in the input list for the original
+# Add the dupe to your list
 myList.append(myDupe)
 
 for tri in z3dpy.RasterThings(myList):
