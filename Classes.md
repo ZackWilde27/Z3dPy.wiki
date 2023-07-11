@@ -166,56 +166,38 @@ print(myAnimMesh[0][3][1])
 ```
 <br>
 
-## z3dpy.Thing(meshes, x, y, z)
+## z3dpy.Thing(meshList, x, y, z)
 A Thing is what you would typically refer to as an object, it can have multiple meshes and supports collisions.
 
 Since meshes have their own pos and rot, think of it like a global and relative transform.
 
 <br>
 
+[0] is the list of meshes
+<br>
+[1] is position
+<br>
+[2] is rotation
+<br>
+[3] is hitbox
+<br>
+[4] is physics body
+<br>
+[5] is bMovable
+<br>
+[6] is the internal id
+<br>
+[7] is the user variable 
+
 ```python
-# [0] is the list of meshes
-myThing[0][0] = myOtherOtherMesh
+myThing = z3dpy.Thing([myMesh, myOtherMesh], 0.0, 0.0, 0.0)
 
-
-# [1] is position
-myThing[1] = [0.0, 0.0, 0.0]
-z3dpy.ThingGetPos(myThing)
-z3dpy.ThingSetPos(myThing, [0.0, 0.0, 0.0])
-
-
-# [2] is rotation
-myThing[2] = [0.0, 0.0, 0.0]
-z3dpy.ThingGetRot(myThing)
-z3dpy.ThingSetRot(myThing, [0.0, 0.0, 0.0])
-
-
-# [3] is hitbox
-myThing[3] = z3dpy.Hitbox()
-z3dpy.ThingSetupHitbox(myThing)
-
-
-# [4] is physics body
-myThing[4] = z3dpy.PhysicsBody()
-z3dpy.ThingSetupPhysics(myThing)
-
-
-# [5] is wether or not it's movable
 myThing[5] = False
-z3dpy.ThingGetMovable(myThing)
-z3dpy.ThingSetMovable(myThing, False)
 
+myThing[3] = z3dpy.Hitbox()
 
-# [6] is internal id (should not be changed as it stores the index for RemoveThing())
-myThing[6] = 0
-z3dpy.ThingGetId(myThing)
-z3dpy.ThingSetId(myThing, 0)
+print(myThing[1])
 
-
-# [7] is user variable (due to the loose nature of python, it can be anything)
-myThing[7] = True
-z3dpy.ThingGetUserVar(myThing)
-z3dpy.ThingSetUserVar(myThing, [0.0, 0.0, 0.0])
 ```
 
 <br>
@@ -245,7 +227,7 @@ z3dpy.AddDupe(thatTree, [8, 1, 2], [0, 60, 0])
 
 <br>
 
-## z3dpy.Hitbox(type, id, radius, height)
+## z3dpy.Hitbox(*type, *id, *radius, *height)
 Hitbox object given to Things for collision.
 <br>
 All of the arguments are optional, by default creates a 1x1x1 cube
@@ -295,72 +277,48 @@ while True:
 
 <br>
 
-## z3dpy.Cam(x, y, z, width, height)
+## z3dpy.Cam(x, y, z, *width, *height)
 Camera object, for rendering.
 
 <br>
 
+[0] is the user variable
+<br>
+[1] is the position
+<br>
+[2] is rotation
+<br>
+[3] is near clip
+<br>
+[4] is far clip
+<br>
+[5] is target location
+<br>
+[6] is up vector
+<br>
+
 ```python
-# [0] is position
-myCamera[0] = [0.0, 0.0, 0.0]
-z3dpy.CamGetPos(myCamera)
-z3dpy.CamSetPos(myCamera, [0.0, 0.0, 0.0])
+myCamera = z3dpy.Cam(0, 0, 0)
 
+myOtherCamera = z3dpy.Cam(5, 15, 25)
 
-# [1] is rotation
-myCamera[1] = [0.0, 0.0, 0.0]
-z3dpy.CamGetRot(myCamera)
-z3dpy.CamSetRot(myCamera, [0.0, 0.0, 0.0])
+# Cameras pointing at eachother
+myCamera[5] = myOtherCamera[1]
+myOtherCamera[5] = myCamera[1]
 
+print(myCamera[2])
 
-# [2] is screen height
-myCamera[2] = 720
-z3dpy.CamGetScH(myCamera)
-z3dpy.CamSetScH(myCamera, 1080)
+cam = True
 
-
-# [3] is screen width
-myCamera[3] = 1280
-z3dpy.CamGetScW(myCamera)
-z3dpy.CamSetScW(myCamera, 1920)
-
-
-# [4] is near clip
-myCamera[4] = 0.1
-z3dpy.CamGetNCl(myCamera)
-z3dpy.CamSetNCl(myCamera, 0.5)
-
-
-# [5] is far clip
-myCamera[5] = 1500
-z3dpy.CamGetFCl(myCamera)
-z3dpy.CamSetFCl(myCamera, 1200)
-
-
-# [6] is target location
-myCamera[6] = [0.0, 2.0, 5.0]
-z3dpy.CamGetTargetLoc(myCamera)
-z3dpy.CamSetTargetLoc(myCamera, [0.0, 2.0, 6.0])
-
-z3dpy.CamGetTargetDir(myCamera)
-z3dpy.CamSetTargetDir(myCamera, [0.0, 0.0, 1.0])
-
-
-# [7] is up vector (for some reason, up is +Y in terms of up vectors)
-myCamera[7] = [0.0, 1.0, 0.0]
-z3dpy.CamGetUpVector(myCamera)
-z3dpy.CamSetUpVector(myCamera, [1.0, 0.0, 0.0])
-
-
-# [8] is the user variable (due to the loose nature of python, it can be anything.)
-myCamera[8] = True
-z3dpy.CamGetUserVar(myCamera)
-z3dpy.CamSetUserVar(myCamera, [0.0, 0.0, 0.0])
+if cam:
+    z3dpy.SetInternalCam(myCamera)
+else:
+    z3dpy.SetInternalCam(myOtherCamera)
 ```
 
 <br>
 
-## z3dpy.Emitter(vPosition, mshTemplate, iMax, vVelocity, fLifetime, bActive)
+## z3dpy.Emitter(vPosition, mshTemplate, iMax, vVelocity, fLifetime, vGravity)
 Emitter object, for spawning particles.
 
 <br>
@@ -381,7 +339,7 @@ Emitter object, for spawning particles.
 <br>
 
 ```python
-myEmitter = z3dpy.Emitter([0, 0, 0], myMesh, 150, [0, -5, 2], 15.0, True)
+myEmitter = z3dpy.Emitter([0, 0, 0], myMesh, 150, [0, -5, 2], 15.0, [0, 9.8, 0])
 
 myEmitter[1] = z3dpy.ThingGetPos(thatTree)
 
