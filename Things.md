@@ -11,6 +11,8 @@ Translation happens after rotation, so local vs global offsets are in world spac
 myThing = z3dpy.Thing([myMesh, myOtherMesh], 12.0, 45.0, 23.52)
 ```
 
+<br>
+
 ## Creating Things
 
 ```python
@@ -39,6 +41,8 @@ z3dpy.MeshSetColour(sword_wood, [190, 128, 82])
 sword = z3dpy.Thing([sword_metal, sword_wood], 0, 0, 0)
 
 ```
+
+<br>
 
 ## Hitboxes
 
@@ -76,6 +80,8 @@ for collision in z3dpy.GatherCollisions([myThing, myOtherThing]):
 
 ```
 Details can be found on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">collisions</a> page
+
+<br>
 
 ## Physics
 
