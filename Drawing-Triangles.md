@@ -1,6 +1,6 @@
 Once you've got your rastered triangles:
 ```python
-for tri in z3dpy.Raster()
+for tri in z3dpy.Raster():
 ```
 
 My library has shortcuts for drawing triangles to a pygame or tkinter screen.
