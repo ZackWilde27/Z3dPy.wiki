@@ -1,4 +1,4 @@
-RotTo(vRot, VTarget) simply rotates a vector, but it has a few use-cases:
+RotTo(vRot, VTarget) simply rotates a vector, but it can do more:
 
 ### Forward, Up, and Right Vectors
 
