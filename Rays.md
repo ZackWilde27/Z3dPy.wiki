@@ -37,11 +37,13 @@ for tri in z3dpy.DebugRaster():
 For collisions, use RayIntersect functions.
 
 ```python
+# Simple checks for collisions against the hitbox of the Thing
 hit = z3dpy.RayIntersectThingSimple(myRay, myCharacter)
 # Hit: [0] is wether or not it hit. [1] is location, [2] is distance, and [3] is normal
 if hit[0]:
     print(hit[1])
 
+# Complex checks for collisions against each triangle of each mesh of the Thing
 hit = z3dpy.RayIntersectThingComplex(myRay, thatTree)
 if hit[0]:
     print(hit[2])
@@ -55,6 +57,6 @@ if hit[0]:
     print("Yep")
 ```
 
-Simple will check for collisions using the triangles of the hitbox
-
-Complex will check for collisions using the triangles of the mesh
+When calculating Thing/Mesh collisions, it's triangles are automatically transformed and translated to match their location in world-space
+<br>
+(Mesh triangles are always located relative to 0, 0, 0 until rendering)
