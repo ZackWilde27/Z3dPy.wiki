@@ -11,6 +11,10 @@ myRay = z3dpy.Ray(start, end)
 print(z3dpy.RayGetDirection(myRay))
 ```
 
+<br>
+
+## Drawing
+
 To draw rays, add them to the internal rays list, then call DebugRaster()
 
 ```python
@@ -25,6 +29,10 @@ for tri in z3dpy.DebugRaster():
     else:
         z3dpy.PgDrawTriFL(tri, screen, pygame)
 ```
+
+<br>
+
+## Collisions
 
 For collisions, use RayIntersect functions.
 
