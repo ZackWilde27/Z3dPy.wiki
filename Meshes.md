@@ -1,3 +1,4 @@
+
 ```python
 # Mesh(triTuple, x, y, z)
 myMesh = z3dpy.Mesh((thatTri, theOtherTri), 1.0, 2.0, 3.0)
@@ -7,6 +8,8 @@ myMesh = z3dpy.LoadMesh("directory-to-obj.obj")
 ```
 
 Meshes contain all the triangles that make up an object, as well as storing it's own information.
+
+<br>
 
 ## Colour
 
