@@ -1,4 +1,4 @@
-The Z3dPy Pixel Shader draws textured triangles
+The Z3dPy Pixel Shader draws textured triangles, with a performance cost.
 
 <br>
 
