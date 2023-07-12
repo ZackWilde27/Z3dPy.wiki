@@ -1,3 +1,15 @@
+# z3dpy.AniMesh(frameList, x, y, z)
+
+<br>
+
+## Creating
+
+With Blender, each frame of the timeline is exported as an OBJ, it doesn't matter how it was animated or made, since it's all vertex animation.
+
+<br>
+
+## Loading
+
 Exporting OBJs as an animation will create a file for each frame.
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a2a49455-83d6-42ce-a71e-01df490d6432)
@@ -25,6 +37,10 @@ while True:
     z3dpy.ThingIncFrames(enemy)
 
 ```
+
+<br>
+
+## AI
 
 Inspired by Doom, AI can be handled by setting functions and creating loop points.
 
