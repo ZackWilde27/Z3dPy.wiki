@@ -370,6 +370,32 @@ print(myParticle[0])
 
 <br>
 
+## z3dpy.Light_Point(x, y, z, FStrength, fRadius, *vColour)
+Point Light
+
+[0] is position
+<br>
+[1] is strength
+<br>
+[2] is radius
+<br>
+[3] is colour
+<br>
+[4] is internal id - even I'm confused about that, hold on.
+<br>
+[5] is user variable
+<br>
+
+```python
+myLight = z3dpy.Light_Point(1.0, 2.0, 3.0, 0.8, 15, (255, 0, 0))
+
+myLight[3] = (0, 0, 255)
+myLight[2] = 1500
+myLight[0] = [4.0, 5.0, 6.0]
+```
+
+<br>
+
 ## Hit
 Hits don't have a function, they are returned by RayIntersect functions
 
@@ -377,7 +403,7 @@ Hits don't have a function, they are returned by RayIntersect functions
 <br>
 [1] is location of hit
 <br>
-[2] is normalized distance along line
+[2] is distance of hit along ray, normalized.
 <br>
 [3] is normal of the hit triangle
 <br>
