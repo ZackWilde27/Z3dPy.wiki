@@ -2,13 +2,20 @@ The Z3dPy Pixel Shader draws textured triangles, with a performance cost.
 
 <br>
 
+## Mesh
+
+I'd use the uvpln.obj that comes with the pixel shader, as it tends to 
+
+<br>
+
 ## Textures
 
-Right now, the only way to avoid writing textures manually is using PgLoadTexture(filename, pygame)
+Right now, the only way to avoid writing textures manually is using PgLoadTexture()
 
 You'll need NumPy installed.
 
 ```python
+# PgLoadTexture(filename, pygame)
 myTexture = z3dpy.PgLoadTexture("z3dpy/textures/thatOne.png", pygame)
 ```
 
@@ -17,20 +24,20 @@ But textures can be written manually, with enough patience.
 Textures are a matrix, or list of lists, creating a grid.
 
 ```python
-myTexture = [[[255, 255, 255, True], [0, 0, 0, True]], [[0, 0, 0, True], [255, 255, 255, True]]]
+myTexture = (((255, 255, 255, True), (0, 0, 0, True)), ((0, 0, 0, True), (255, 255, 255, True)))
 ```
 
 It might be easier to visualize if I write it like this:
 
 ```python
-myTexture = [
-                [[255, 255, 255, True], [0, 0, 0, True]], 
-                [[0, 0, 0, True], [255, 255, 255, True]]
-            ]
+myTexture = (
+                ((255, 255, 255, True), (0, 0, 0, True)), 
+                ((0, 0, 0, True), (255, 255, 255, True))
+            )
 ```
 It's a 2x2 black and white checker pattern
 
-Each colour has a transparency bool. False pixels are not drawn.
+Each texel has a transparency bool. False ones are not drawn.
 
 <br>
 
