@@ -1,10 +1,6 @@
 The Z3dPy Pixel Shader draws textured triangles, with a performance cost.
 
-<br>
-
-## Mesh
-
-I'd use the uvpln.obj that comes with the pixel shader, as it tends to 
+I'd recommend using the uvpln.obj that comes with the pixel shader, as the UV calculations aren't the most stable
 
 <br>
 
@@ -47,6 +43,11 @@ If you are using PyGame, convert your surface into a pixel array
 ```python
 screen = pygame.display.set_mode((1280, 720))
 screenArray = pygame.PixelArray(screen)
+```
+
+In order for the depth buffer to work, the screen needs to be filled with black.
+```python
+screen.fill("black")
 ```
 
 Now that you've got a texture, use PixelShader instead of DrawTri
