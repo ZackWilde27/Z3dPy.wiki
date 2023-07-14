@@ -19,18 +19,6 @@ for tri in RasterMeshList(meshList, *sortingMethod, *bReverseSort):
 
 for tri in RasterThings(thingList, *sortingMethod, *bReverseSort):
     # Raster a list of things. Automatically renders static based on thing's isMovable
-
-for tri in RasterPt1(triangleList, position, rotation, id, colour):
-    # Part 1 of the lower-level rastering. Does the Transformation, Translation, and Viewing.
-
-for tri in RasterPt1BF(triangleList, position, id, colour):
-    # Part 1 of the lower-level rastering. Skips back-face culling.
-
-for tri in RasterPt1Static(triangleList, position, id, colour):
-    # Part 1 of the lower-level rastering. Skips Transformation.
-
-for tri in RasterPt2(triangleList):
-    # Part 2 of lower-level rastering. Does the Projection.
 ```
 
 Or if you want custom rastering, the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a> can be used to replace these functions
