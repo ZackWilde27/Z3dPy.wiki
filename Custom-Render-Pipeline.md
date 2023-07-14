@@ -11,7 +11,7 @@ Instead of rastering all the triangles at once, we can split it up into the vari
 
 ```python
 
-def CustomRenderPipeline(thingList, camera):
+def myRenderPipeline(thingList, camera):
     zp.SetInternalCamera(camera)
     projected = []
     for t in thingList:
@@ -32,6 +32,7 @@ def CustomRenderPipeline(thingList, camera):
             for i in viewed:
                 # Code that runs for each viewed triangle
 
+
     projected = zp.ProjectTris(viewed)
     for s in projected:
         # Code that runs for each projected triangle
@@ -39,12 +40,13 @@ def CustomRenderPipeline(thingList, camera):
     return projected
 
 # Now, when drawing the screen:
-for tri in CustomRenderPipeline([myThing], myCamera):
+for tri in myRenderPipeline([myThing], myCamera):
 ```
+
 The built-in raster functions do quite a lot of extra features that speed things up, like clipping, and making sure that triangles facing away from the camera are not rendered.
 
 ```python
-def CustomRenderPipeline(thingList, camera):
+def myRenderPipeline(thingList, camera):
     zp.SetInternalCamera(camera)
     prepared = []
     projected = []
@@ -57,18 +59,16 @@ def CustomRenderPipeline(thingList, camera):
 
                 # Comparing the triangle's facing direction to the camera's target
                 if zp.VectorDoP(zp.TriGetNormal(c), zp.CameraGetTargetDir(camera) > -0.4):
-
                     prepared.append(c)
                     
             for r in zp.ViewTris(zp.TranslateTris(prepared, zp.MeshGetPos(m)))
 
                 # Clipping triangles behind the camera
                 for i in zp.TriClipAgainstZ(r):
-
                     viewed.append(i)
 
     # Sorting triangles by their center point's distance from the camera
-    viewed.sort(reverse=True, key=zp.triSortAverage)
+    viewed.sort(key=zp.triSortAverage, reverse=True)
         
     for s in zp.ProjectTris(viewed):
 
