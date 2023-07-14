@@ -23,6 +23,9 @@ for tri in RasterThings(thingList, *sortingMethod, *bReverseSort):
 for tri in RasterPt1(triangleList, position, rotation, id, colour):
     # Part 1 of the lower-level rastering. Does the Transformation, Translation, and Viewing.
 
+for tri in RasterPt1BF(triangleList, position, id, colour):
+    # Part 1 of the lower-level rastering. Skips back-face culling.
+
 for tri in RasterPt1Static(triangleList, position, id, colour):
     # Part 1 of the lower-level rastering. Skips Transformation.
 
