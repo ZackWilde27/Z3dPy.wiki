@@ -5,7 +5,8 @@ Updated Wiki Counter: 7
 ## Documentation
 
 ### Legend:
-Parameters marked with a * are optional
+- Parameters marked with a * are optional
+- Most arguments have a letter denoting type, capitals mean normalized.
 
 ## Examples
 
