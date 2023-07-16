@@ -15,7 +15,7 @@ print(z3dpy.RayGetDirection(myRay))
 
 ## Drawing
 
-To draw rays, add them to the internal rays list, then call DebugRaster()
+To draw rays, add them to the internal rays list, and they will be drawn with DebugRaster()
 
 ```python
 # Rays in the global list will be drawn with DebugRaster()
@@ -39,7 +39,7 @@ For collisions, use RayIntersect functions.
 ```python
 # Simple checks for collisions against the hitbox of the Thing
 hit = z3dpy.RayIntersectThingSimple(myRay, myCharacter)
-# Hit: [0] is wether or not it hit. [1] is location, [2] is distance, and [3] is normal
+# Hit: [0] is wether or not it hit. [1] is location, [2] is distance of the hit along the ray (normalized), and [3] is the normal of the triangle that was hit
 if hit[0]:
     print(hit[1])
 
