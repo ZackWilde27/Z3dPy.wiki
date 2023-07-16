@@ -8,17 +8,6 @@ Updated Wiki Counter: 7
 - Parameters marked with a * are optional
 - Most arguments have a letter denoting type, capitals mean normalized.
 
-## Examples
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started - PyGame</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Getting Started - Tkinter</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flappy-Bird-Demo">Flappy Bird Demo</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a>
-
-
 ### Basics
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/3D-Terms">3D Terminology</a>
@@ -65,7 +54,19 @@ Updated Wiki Counter: 7
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Pipeline-Stages">Custom Pipeline Stages</a>
 
+<br>
 
+## Examples
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started - PyGame</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Getting Started - Tkinter</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flappy-Bird-Demo">Flappy Bird Demo</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a>
+
+<br>
 
 ## Reference
 
@@ -77,6 +78,7 @@ Updated Wiki Counter: 7
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/OOP-Wiki">Object-Oriented Version's Wiki</a>
 
+<br>
 
 ## Quirks
 
@@ -88,6 +90,8 @@ Updated Wiki Counter: 7
 
 * I don't know why, but on Windows, running a script through Visual Studio Code will fail to load meshes from the z3dpy folder. Not to mention it's slower.
 
+<br>
+
 ## Known Issues
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d) means I don't know the why yet.
@@ -96,7 +100,7 @@ Updated Wiki Counter: 7
 
 
 
-* The pixel shaders' UV works fine within the 0-1 square, but seems to have problems outside that. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
+* The pixel shaders' UV works fine with the built-in uvpln.obj, but seems to have problems outside that. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
 
 * Lights seem to have a much bigger radius in the Z direction. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a0b09a29-711f-4f98-b394-6a2e4b48ec90)
 
