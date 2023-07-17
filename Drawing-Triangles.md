@@ -68,29 +68,17 @@ But, you may need to draw them manually, in which case:
 ```python
 white = (255, 255, 255)
 
-# Function Version:
 pygame.draw.polygon(screen, white, [(tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1])])
-
-# OOP Version:
-pygame.draw.polygon(screen, white, [(tri.p1.x, tri.p1.y), (tri.p2.x, tri.p2.y), (tri.p3.x, tri.p3.y)])
 ```
 
 ## Tkinter
 ```python
-# Function version:
 canvas.create_polygon([tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]], fill='white')
-
-# OOP Version:
-canvas.create_polygon([tri.p1.x, tri.p1.y, tri.p2.x, tri.p2.y, tri.p3.x, tri.p3.y], fill='white')
 ```
 
 ## Graphics.py
 ```python
-# Function version:
 points = [Point(tri[0][0], tri[0][1]), Point(tri[1][0], tri[1][1]), Point(tri[2][0], tri[2][1])]
-
-# OOP version:
-points = [Point(tri.p1.x, tri.p1.y), Point(tri.p2.x, tri.p2.y), Point(tri.p3.x, tri.p3.y)]
 
 triangle = Polygon(points)
 triangle.setFill('white')
