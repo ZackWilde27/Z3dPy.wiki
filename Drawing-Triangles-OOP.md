@@ -22,3 +22,26 @@ z3dpyOOP.PgDrawTriangleRGBF(tri, VColour, surface, pygame)
 # Same as RGBF, but draws an outline
 z3dpyOOP.PgDrawTriangleOutl(tri, VColour, surface, pygame)
 ```
+
+But, you may need to draw them manually, in which case:
+
+## PyGame
+```python
+white = (255, 255, 255)
+
+pygame.draw.polygon(screen, white, [(tri.p1.x, tri.p1.y), (tri.p2.x, tri.p2.y), (tri.p3.x, tri.p3.y)])
+```
+
+## Tkinter
+```python
+canvas.create_polygon([tri.p1.x, tri.p1.y, tri.p2.x, tri.p2.y, tri.p3.x, tri.p3.y], fill='white')
+```
+
+## Graphics.py
+```python
+points = [Point(tri.p1.x, tri.p1.y), Point(tri.p2.x, tri.p2.y), Point(tri.p3.x, tri.p3.y)]
+
+triangle = Polygon(points)
+triangle.setFill('white')
+triangle.draw(win)
+```
