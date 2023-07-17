@@ -20,3 +20,18 @@ For a first person camera, roll isn't really needed that often, so RotateX -> Ro
 
 ## Matrixes
 Multiplying matrixes together is not nearly as costly as multiplying a matrix to a vector, so if you're using multiple matrixes, multiply them together before multiplying with the vector.
+
+<br>
+
+## Meshes
+
+While the culling routine makes sure that triangles facing away from the camera are removed immediately, it's still faster to not even deal with the
+tris in the first place.
+
+For example, my flappy bird clone always shows the bird from one angle so...
+
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/606d0bbb-fd4c-49a0-b2ff-bb2e9e41df01)
+
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/9cd2c02a-c7da-4ad0-ba4b-8ea205587735)
+
+
