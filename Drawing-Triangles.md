@@ -58,7 +58,7 @@ z3dpy.TkDrawTriFLB(tri, canvas)
 z3dpy.PgPixelShader(tri, pixelArray, *texture)
 z3dpy.TkPixelShader(tri, canvas, *texture)
 ```
-This one shows off the speed of Python, or should I say lack thereof
+These show off the speed of Python, or should I say lack thereof
 
 <br>
 
