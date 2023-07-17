@@ -1,4 +1,4 @@
-RotTo(vRot, VTarget) simply rotates a vector, but it can do more:
+RotTo(vRot, VTarget) simply rotates a vector, but it can also get anything's up, forward, or right vector:
 
 ### Forward, Up, and Right Vectors
 
@@ -14,13 +14,4 @@ up = z3dpy.RotTo(z3dpy.MeshGetRot(myMesh), [0, -1, 0])
 # Get the right vector of a Mesh inside a Thing:
 rot = z3dpy.VectorAdd(z3dpy.MeshGetRot(myMesh), z3dpy.ThingGetRot(myThing))
 right = z3dpy.RotTo(rot, [1, 0, 0])
-```
-
-### Rotating Vectors
-
-It can also be used the other way around to add rotation.
-
-```python
-# Rotating the camera's target direction
-newDir = z3dpy.RotTo([1, 2, 3], z3dpy.CamGetTargetDir(myCam))
 ```
