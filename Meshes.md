@@ -5,7 +5,7 @@
 myMesh = z3dpy.Mesh((thatTri, theOtherTri), 1.0, 2.0, 3.0)
 
 # LoadMesh(filename, *x, *y, *z, *sclX, *sclY, *sclZ)
-myMesh = z3dpy.LoadMesh("directory-to-obj.obj", 0.0, 0.0, 0.0, 1.0, 1.0, 1.0)
+myMesh = z3dpy.LoadMesh("directory-to-obj.obj")
 ```
 
 Meshes contain all the triangles that make up an object, as well as storing it's own information.
@@ -14,7 +14,7 @@ Meshes contain all the triangles that make up an object, as well as storing it's
 
 ## Colour
 
-Each mesh has a unique colour, this is copied to it's triangles when rastering.
+Tris have the colour of the mesh they came from.
 
 ```python
 z3dpy.MeshSetColour(myMesh, [255, 0, 0])
@@ -27,14 +27,15 @@ for tri in z3dpy.RasterMeshList([myMesh]):
     # DrawTriS() will use this colour to "shade" a triangle
     z3dpy.PgDrawTriS(tri, z3dpy.TriGetNormal(tri)[2], screen, pygame)
 ```
-![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/6c60f1cf-278d-4944-8b99-4ba88c6d3062)
 
 If materials are exported with your OBJ, LoadMesh() will separate each material into it's own mesh, returning a list.
+
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/6c60f1cf-278d-4944-8b99-4ba88c6d3062)
 
 ```python
 myMeshList = z3dpy.LoadMesh("dir-to-obj-with-mat.obj")
 
-# Colour each material
+# Colour each material (it doesn't read the mtl file yet)
 z3dpy.MeshSetColour(myMeshList[0], [255, 0, 0])
 z3dpy.MeshSetColour(myMeshList[1], [0, 255, 0])
 z3dpy.MeshSetColour(myMeshList[2], [0, 0, 255])
