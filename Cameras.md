@@ -16,8 +16,6 @@ z3dpy.screenSize = (1280, 720)
 
 Camera rotation is determined by it's target and up vector. The rot parameter has no effect, unless you are using SetTargetFP().
 
-By default, the up vector is up along the y axis, and the target is forward along the Z axis.
-
 <br>
 
 ## Targets
@@ -44,6 +42,24 @@ z3dpy.CamSetTargetFP(myCamera)
 ```
 
 You'll need to update the target per frame if the camera's going to move, or it'll continue looking at the same spot.
+
+I'd recommend something like this:
+
+```python
+while True:
+    # Update Cam Position
+    z3dpy.CamSetPos(myCamera, [1.0, 2.0, 3.0])
+
+    # Update Cam Target
+    z3dpy.CamSetTarget(myCamera, z3dpy.ThingGetPos(myCharacter))
+
+    # SetInternalCam
+    z3dpy.SetInternalCam(myCamera)
+
+    # Raster
+    for tri in z3dpy.Raster():
+        #...
+```
 
 <br>
 
