@@ -42,9 +42,6 @@ z3dpy.lights.append(myLight)
 
 # BakeLighting(thingList, *expensive)
 z3dpy.BakeLighting([myThing, myOtherThing])
-# Or you could put in a layer
-# Bakes everything on the default layer
-z3dpy.BakeLighting(zp.layers[2])
 
 for tri in z3dpy.Raster():
     z3dpy.PgDrawTriFLB(tri, screen, pygame)
