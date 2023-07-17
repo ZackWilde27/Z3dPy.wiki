@@ -1,4 +1,4 @@
-Here are some tips and tricks to explain some of the inner workings. This will continue to update.
+Just some tips I thought I'd mention. This will continue to update.
 
 ## Internal Camera
 Setting the internal camera basically means calculating the view matrix. Anything involving matrixes gets costly, so it should be called as sparingly as possible.
@@ -13,8 +13,6 @@ If you've got a static camera, you can call it once at the start and then leave 
 When rotating vectors by all 3 axis, the order of operations is:
 
 RotateX -> RotateZ -> RotateY
-
-For a first person camera, roll isn't really needed that often, so RotateX -> RotateY usually works fine.
 
 <br>
 
