@@ -113,7 +113,7 @@ returns the third point of a triangle.
 ## TriGetNormal(tri) -> vector
 returns the normal of the triangle.
 
-TriGetNormal() will retrieve the normal, wheras GetNormal() will calculate a new one.
+TriGetNormal() will retrieve the stored normal, wheras GetNormal() will calculate a new one.
 
 <br>
 
