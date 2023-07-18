@@ -103,9 +103,6 @@ while True:
     # HandlePhysicsFloor(thingList, floorHeight)
     zp.HandlePhysicsFloor([bird], 5)
 
-    # Make sure the camera continues looking forward when it moves
-    zp.CamSetTargetDir(myCamera, [0, 0, 1])
-
     zp.SetInternalCam(myCamera)
     
     # Draw the screen
@@ -137,6 +134,9 @@ if zp.CamGetPos(myCamera)[1] > zp.ThingGetPos(bird)[1]:
 else:
     zp.CamSetPosY(zp.ThingGetPosY(bird))
 zp.CamSetPosX(myCamera, zp.ThingGetPosX(bird))
+
+# Make sure the camera continues looking forward when it moves
+zp.CamSetTargetDir(myCamera, [0, 0, 1])
 
 # Tilting Bird
 zp.ThingSetRot(bird, [0, 0, min(zp.ThingGetVelocityY(bird) * 2, 40)])
