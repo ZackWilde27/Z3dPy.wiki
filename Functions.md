@@ -141,13 +141,13 @@ sets the world position of a triangle (set automatically during rasterization)
 
 <br>
 
-## TriGetShade(tri) -> float
-returns the baked shade of the triangle
+## TriGetShade(tri) -> vector
+returns the baked lighting colour of the triangle
 
 <br>
 
-## TriSetShade(tri, FShade) -> void
-sets the baked shade of a triangle, from 0-1
+## TriSetShade(tri, VColour) -> void
+sets the baked lighting colour of a triangle
 
 <br>
 
@@ -602,6 +602,11 @@ sets velocity and acceleration of a thing to 0
 
 <br>
 
+## LightGetType(light) -> int
+returns the type of light. (0 for point, 1 for sun)
+
+<br>
+
 ## LightGetPos(light) -> vector
 returns the position of a light
 
@@ -647,13 +652,23 @@ sets the radius of a thing
 
 <br>
 
-## LightSetUserVar(light, any) -> void
-sets the user variable of a light
+## LightGetColour(light) -> vector
+returns the colour of a light
+
+<br>
+
+## LightSetColour(light, vColour) -> void
+sets the colour of a light.
 
 <br>
 
 ## LightGetUserVar(light) -> any
 returns the user variable of a light
+
+<br>
+
+## LightSetUserVar(light, any) -> void
+sets the user variable of a light
 
 <br>
 
@@ -688,6 +703,16 @@ returns the direction of a ray
 
 ## RayGetLength(ray) -> float
 returns the length of a ray
+
+<br>
+
+## RayGetIsArrow(ray) -> bool
+returns wether or not the ray is an arrow
+
+<br>
+
+## RaySetIsArrow(ray, bIsArrow) -> void
+sets wether or not the ray is an arrow
 
 <br>
 
@@ -1008,6 +1033,11 @@ returns the sum of the vectors
 
 <br>
 
+## VectorAddF(vector, float) -> vector
+returns a vector with the float added to each axis
+
+<br>
+
 ## VectorSub(vector1, vector2) -> vector
 returns the first vector subtracted by the second vector
 
@@ -1030,6 +1060,16 @@ returns the first vector divided by the second
 
 ## VectorDivF(vector, float) -> vector
 returns a vector, divided by the float
+
+<br>
+
+## VectorMod(vector1, vector2) -> vector
+returns a vector with each axis modulo'd individually
+
+<br>
+
+## VectorModF(vector, float) -> void
+returns a vector with each axis modulo'd by the float.
 
 <br>
 
@@ -1148,6 +1188,11 @@ shortcut for using a min() on each axis.
 
 <br>
 
+## WrapRot(vRot) -> vector
+returns a rot with each axis wrapped to 0-359
+
+<br>
+
 ## RotTo(vRot, VTarget) -> vector
 returns the target direction rotated, used to get anything's up, forward, right, or anything-in-between vector
 
@@ -1242,12 +1287,17 @@ does a TriClipAgainstPlane(), for all 4 edges of the screen.
 <br>
 
 ## triSortAverage(triangle) -> float
-returns the average point's distance from the camera. Used when sorting triangles
+returns the average point's distance from the camera. A key for sorting triangles.
 
 <br>
 
 ## triSortFurthest(triangle) -> float
-returns the furthest point from the camera. Used when sorting triangles.
+returns the furthest point from the camera. A key for sorting triangles.
+
+<br>
+
+## triSortClosest(triangle) -> float
+returns the closest point from the camera. A key for sorting triangles.
 
 <br>
 
@@ -1424,6 +1474,11 @@ will GatherCollisions(), then applies velocity to separate any collisions. Will 
 ## BakeTrain(train, *iPasses, *FStrength, *fAmplitude) -> void
 blurs terrain into smooth hills. overwrites the original.
 
+<br>
+
+## TrainInterpolate(train, x, y) -> float
+returns the height at a certain location, interpolating between values.
+
 <br><br><br>
 
 # Raster Functions
@@ -1444,7 +1499,7 @@ reverseSort is wether or not to reverse sorting. Should be True, except when usi
 
 <br>
 
-## RasterThings(thingList, *sortingMethod, *reverseSort) -> triangle list
+## RasterThings(thingList, *emittersList, *sortingMethod, *reverseSort) -> triangle list
 returns a list of triangles to draw to the screen, given a list of things. sorts using z3dpy.triSortAverage by default
 
 <br>
@@ -1575,8 +1630,8 @@ returns the shade of a triangle, cheaply retrived from it's shade variable
 
 <br>
 
-## BakeLighting(thingList, *bExpensive) -> void
-saves the lighting calculations to each triangle's shade variable. optional parameter to specify expensive lighting.
+## BakeLighting(thingList, *bExpensive, *lightList, *shadowcasterList) -> void
+saves the lighting calculations to each triangle's shade variable. optional parameter to specify expensive lighting. Shadowcasters is the list of Things to check for collisions.
 
 <br>
 
@@ -1599,27 +1654,30 @@ returns a tuple of pixels to draw, given a triangle. Each line is a Vector2, wit
 
 <br><br>
 
-The above functions do pretty much everything in one function. Does all the matrix math for camera positioning and object rotation, projects them to the camera coordinates, and sorts based on depth. But what if you want more control?
+<br>
+
+## TransformTris(triangleList, pos, target, up) -> triangle list
+rotates triangles in world space, given a position, target location, and up direction.
 
 <br>
 
-## TransformTris(triangleList, rotation) -> triangle list
-returns a list of rotated triangles. given a list of triangles, the a rotation.
+## WTransformTris(triangleList, rot) -> triangle list
+the old method of transforming triangles
 
 <br>
 
-## TranslateTris(triangleList, position) -> triangle list
-returns a list of translated triangles, given a list of triangles, and their coordinates.
+## TranslateTris(triangleList, pos) -> triangle list
+the old method of translating triangles
 
 <br>
 
 ## ViewTris(triangleList) -> triangle list
-returns the list of viewed triangles, given a list of triangles.
+moves and distorts triangles in front of [0, 0, 0] as if the camera was moving.
 
 <br>
 
 ## ProjectTris(triangleList) -> triangle list
-returns the list of projected triangles, given a list of triangles.
+projects a list of triangles to 2D
 
 <br>
 
