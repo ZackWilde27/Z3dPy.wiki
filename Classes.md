@@ -4,6 +4,10 @@
 
 <br>
 
+# Basic
+
+<br>
+
 ## z3dpy.Vector(x, y, z)
 Standard 3 point vector, could also be used as RGB
 <br>
@@ -92,6 +96,10 @@ print(myTriangle[0][2])
 ```
 <br>
 
+# Meshes
+
+<br>
+
 ## z3dpy.Mesh(triangles, x, y, z)
 A mesh is composed of a list of triangles, and has it's own x, y, and z
 
@@ -123,7 +131,7 @@ myMesh[3] = [255, 0, 0]
 <br>
 
 ## z3dpy.Frame(tris, iNext, function)
-A Frame is a simplified mesh for animMeshes.
+A Frame is a simplified mesh for animMeshes. Created automatically with LoadAniMesh()
 
 <br>
 
@@ -133,8 +141,10 @@ A Frame is a simplified mesh for animMeshes.
 <br>
 [2] is the function that is performed on that frame
 
-## z3dpy.AnimMesh(frames, x, y, z)
-an AnimMesh is the same as a mesh except instead of a list of tris, it's a list of frames.
+<br>
+
+## z3dpy.AniMesh(frames, x, y, z)
+an AniMesh is the same as a mesh except animated. Instead of a list of tris, it's a list of frames.
 
 <br>
 
@@ -153,7 +163,7 @@ an AnimMesh is the same as a mesh except instead of a list of tris, it's a list 
 [6] is the user variable
 
 ```python
-myAnimMesh = z3dpy.LoadAnimMesh("directory-to-obj.obj")
+myAnimMesh = z3dpy.LoadAniMesh("directory-to-obj.obj")
 
 # Setting location
 myAnimMesh[1] = [25, 30, 35]
@@ -164,6 +174,11 @@ myAnimMesh[3] = (255, 0, 0)
 # Printing the frame that is jumped to after frame 4, or -1
 print(myAnimMesh[0][3][1])
 ```
+
+<br>
+
+# Things
+
 <br>
 
 ## z3dpy.Thing(meshList, x, y, z)
@@ -198,31 +213,6 @@ myThing[3] = z3dpy.Hitbox()
 
 print(myThing[1])
 
-```
-
-<br>
-
-## z3dpy.Dupe(iIndex, vPos, vRot)
-A Dupe is a copy of a Thing, has it's own position and rotation but for everything else it points at the index of the OG
-
-<br>
-
-[0] is the index of the original Thing
-<br>
-[1] is position
-<br>
-[2] is rotation
-<br>
-[3]-[5] are unused, they're user vars now
-<br>
-[6] is -1 to indicate it's a dupe
-
-```python
-z3dpy.AddThing(thatTree)
-
-z3dpy.AddDupe(thatTree, [3, 5, 0], [0, 45, 0])
-z3dpy.AddDupe(thatTree, [6, 2, 1], [0, 20, 0])
-z3dpy.AddDupe(thatTree, [8, 1, 2], [0, 60, 0])
 ```
 
 <br>
@@ -277,6 +267,35 @@ while True:
 
 <br>
 
+## z3dpy.Dupe(iIndex, vPos, vRot)
+A Dupe is a duplicate of a Thing, has it's own position and rotation but for everything else it points at the index of the OG
+
+<br>
+
+[0] is the index of the original Thing
+<br>
+[1] is position
+<br>
+[2] is rotation
+<br>
+[3]-[5] are unused, they're user vars now
+<br>
+[6] is -1 to indicate it's a dupe
+
+```python
+z3dpy.AddThing(thatTree)
+
+z3dpy.AddDupe(thatTree, [3, 5, 0], [0, 45, 0])
+z3dpy.AddDupe(thatTree, [6, 2, 1], [0, 20, 0])
+z3dpy.AddDupe(thatTree, [8, 1, 2], [0, 60, 0])
+```
+
+<br>
+
+# Camera
+
+<br>
+
 ## z3dpy.Cam(x, y, z, *width, *height)
 Camera object, for rendering.
 
@@ -318,6 +337,10 @@ else:
 
 <br>
 
+# Particles
+
+<br>
+
 ## z3dpy.Emitter(vPosition, mshTemplate, iMax, vVelocity, fLifetime, vGravity)
 Emitter object, for spawning particles.
 
@@ -349,7 +372,7 @@ print(myEmitter[6])
 <br>
 
 ## z3dpy.Part(vPosition, vVelocity, fTime)
-Particle object, spawned through emitters with TickEmitters().
+Particle object, spawned through emitters with HandleEmitters().
 
 <br>
 
@@ -370,36 +393,76 @@ print(myParticle[0])
 
 <br>
 
+# Lights
+
+<br>
+
 ## z3dpy.Light_Point(x, y, z, FStrength, fRadius, *vColour)
 Point Light
 
-[0] is position
+[0] is type (0 for point light)
 <br>
-[1] is strength
+[1] is position
 <br>
-[2] is radius
+[2] is strength
 <br>
-[3] is colour
+[3] is radius
 <br>
-[4] is internal id - even I'm confused about that, hold on.
+[4] is colour
 <br>
-[5] is user variable
+[5] is internal id - forgot to remove it, dang it.
+<br>
+[6] is user variable
 <br>
 
 ```python
 myLight = z3dpy.Light_Point(1.0, 2.0, 3.0, 0.8, 15, (255, 0, 0))
 
-myLight[3] = (0, 0, 255)
-myLight[2] = 1500
-myLight[0] = [4.0, 5.0, 6.0]
+myLight[4] = (0, 0, 255)
+myLight[3] = 1500
+myLight[1] = [4.0, 5.0, 6.0]
 ```
 
 <br>
 
+## z3dpy.Light_Sun(vDirection, FStrength, fRadius, *vColour)
+Sun Light
+
+[0] is type (1 for sun light)
+<br>
+[1] is position
+<br>
+[2] is strength
+<br>
+[3] is radius
+<br>
+[4] is colour
+<br>
+[5] is internal id
+<br>
+[6] is user variable
+<br>
+
+```python
+myLight = z3dpy.Light_Sun((0.0, 1.0, 1.0), 0.8, 0, (255, 0, 0))
+
+myLight[4] = (0, 0, 255)
+myLight[1] = [1.0, 0.5, 0.75]
+```
+
+<br>
+
+# Collision
+
+<br>
+
 ## Hit
+
 Hits don't have a function, they are returned by RayIntersect functions
 
 [0] is whether or not it hit
+<br>
+and if so:
 <br>
 [1] is location of hit
 <br>
