@@ -4,16 +4,6 @@
 myCamera = z3dpy.Cam(0.0, 0.0, 0.0)
 ```
 
-For backwards compatibility, screenHeight and screenWidth are optional parameters, which will set the global screenSize before returning the camera
-
-```python
-myCam = z3dpy.Cam(0, 0, 0, 1280, 720)
-
-# It's equivalent to:
-myCam = z3dpy.Cam(0, 0, 0)
-z3dpy.screenSize = (1280, 720)
-```
-
 Camera rotation is determined by it's target and up vector. The rot parameter has no effect, unless you are using SetTargetFP().
 
 <br>
@@ -97,5 +87,15 @@ z3dpy.CamSetFCl(myCamera, 1200)
 
 print(z3dpy.CamGetNCl(myCamera))
 
+```
+
+For backwards compatibility, screenHeight and screenWidth are optional parameters in Cam(), which will set the global screenSize before returning the camera
+
+```python
+myCam = z3dpy.Cam(0, 0, 0, 1280, 720)
+
+# It's equivalent to:
+myCam = z3dpy.Cam(0, 0, 0)
+z3dpy.screenSize = (1280, 720)
 ```
 
