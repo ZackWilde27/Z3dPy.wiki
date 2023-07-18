@@ -35,7 +35,7 @@ z3dpy.HandleEmitters([myEmitter])
 
 If you used the internal emitters list, Raster() will automatically draw particles on the third layer
 
-But you can also draw them during a custom loop with
+But emitters are part of RasterThings as well, for specifying your own
 
 ```python
 
