@@ -25,6 +25,7 @@ Table of Contents:
     - Lighting
     - "Rastering"
 - Custom Pipeline Functions
+- Misc. Functions
 
 <br><br>
 
@@ -1684,3 +1685,17 @@ projects a list of triangles to 2D
 **These functions should be done in order, so first Transform, then Translate, then View, then Project.**
 
 <br>
+
+<br><br><br>
+
+# Misc. Functions
+
+<br><br>
+
+## ListInterpolate(list, fIndex) -> float
+interpolates between numbers in a list based on fIndex
+
+<br>
+
+## Sign(float) -> 1, 0, or -1
+returns the sign of the input, positive, negative, or 0
