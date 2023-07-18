@@ -456,6 +456,25 @@ myLight[1] = [1.0, 0.5, 0.75]
 
 <br>
 
+## z3dpy.Ray(vStart, vEnd, *bIsArrow)
+
+Rays for drawing or collisions
+
+[0] is wether or not it's drawn as an arrow
+<br>
+[1] is start position
+<br>
+[2] is end position
+<br>
+```python
+myRay = z3dpy.Ray([1.0, 2.0, 3.0], [4.0, 5.0, 6.0], True)
+
+myRay[1] = [0.0, 0.0, 0.0]
+print(myRay[2])
+```
+
+<br>
+
 ## Hit
 
 Hits don't have a function, they are returned by RayIntersect functions
