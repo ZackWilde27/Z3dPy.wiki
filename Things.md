@@ -4,7 +4,7 @@ Things are objects in the game world, have a list of meshes and can be given a h
 
 Since meshes have their own position and rotation, it's like a global and local transform.
 
-Translation happens after rotation, so local vs global offsets are in world space, not considering rotation.
+Translation happens after rotation, so position offsets are in world space, not considering rotation.
 
 ```python
 
