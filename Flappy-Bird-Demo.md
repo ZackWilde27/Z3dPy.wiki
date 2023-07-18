@@ -18,15 +18,15 @@ clock = pygame.time.Clock()
 
 zp.screenSize = (1280, 720)
 
-# Camera(x, y, z)
-myCamera = zp.Camera(0, 0, 3)
+# Cam(x, y, z)
+myCamera = zp.Cam(0, 0, 3)
 ```
 
 <br>
 
 Next we create all the Things.
 
-"Things" in Z3dPy are objects in the game world, they can hold multiple meshes, support physics/collisions, and since each mesh can have a position and rotation, it's like a global vs relative transform.
+"Things" in Z3dPy are objects in the game world, they can hold multiple meshes, support physics/collisions, and more.
 
 To make objects with multiple colours, split up the mesh into pieces, colour them separately, then combine them into a Thing.
 
@@ -85,7 +85,7 @@ def ResetPipePair(z):
 ResetPipePair(-1)
 ```
 
-Now for the draw loop, using the Raster() function, making sure to include HandlePhysics() for our bird
+Now for the draw loop, using the Raster() function, making sure to include HandlePhysicsFloor() for our bird
 
 ```python
 # Raster Loop
@@ -100,20 +100,20 @@ while True:
     # Filling with a sky colour
     screen.fill("#88E5FF")
 
-    # HandlePhysics(thingList, floorHeight)
-    zp.HandlePhysics([bird], 5)
+    # HandlePhysicsFloor(thingList, floorHeight)
+    zp.HandlePhysicsFloor([bird], 5)
 
     # Make sure the camera continues looking forward when it moves
-    zp.CameraSetTargetVector(myCamera, [0, 0, 1])
+    zp.CamSetTargetDir(myCamera, [0, 0, 1])
 
-    zp.SetInternalCamera(myCamera)
+    zp.SetInternalCam(myCamera)
     
     # Draw the screen
     for tri in zp.Raster():
         # DrawTriS() will use the tri's colour with the float given to "shade" the triangle.
         normal = zp.TriGetNormal(tri)
         # Averaging the normal facing towards the camera, and facing up, so it's like an angled light source
-        zp.PgDrawTriS(tri, max((normal[2] + normal[1]) / 2, 0), screen, pygame)
+        zp.PgDrawTriS(tri, (normal[2] + normal[1]) / 2, screen, pygame)
 
     # Update display
     pygame.display.flip()
@@ -129,14 +129,14 @@ keys = pygame.key.get_pressed()
 if keys[pygame.K_e]:
     zp.ThingSetVelocityY(bird, -12)
 
-zp.HandlePhysics([bird], 5)
+zp.HandlePhysicsFloor([bird], 5)
 
 # Locking Camera to Bird kinda
-if zp.CameraGetPos(myCamera)[1] > zp.ThingGetPos(bird)[1]:
-    zp.CameraSubPos(myCamera, [0, 0.25, 0])
+if zp.CamGetPos(myCamera)[1] > zp.ThingGetPos(bird)[1]:
+    zp.CamSubPos(myCamera, [0, 0.25, 0])
 else:
-    zp.CameraSetPosY(zp.ThingGetPosY(bird))
-zp.CameraSetPosX(myCamera, zp.ThingGetPosX(bird))
+    zp.CamSetPosY(zp.ThingGetPosY(bird))
+zp.CamSetPosX(myCamera, zp.ThingGetPosX(bird))
 
 # Tilting Bird
 zp.ThingSetRot(bird, [0, 0, min(zp.ThingGetVelocityY(bird) * 2, 40)])
@@ -226,11 +226,11 @@ while not done:
     zp.HandlePhysics([bird], 5)
 
     # Locking Camera to Bird kinda
-    if zp.CameraGetPos(myCamera)[1] > zp.ThingGetPos(bird)[1]:
-        zp.CameraSubPos(myCamera, [0, 0.25, 0])
+    if zp.CamGetPos(myCamera)[1] > zp.ThingGetPos(bird)[1]:
+        zp.CamSubPos(myCamera, [0, 0.25, 0])
     else:
-        zp.CameraSetPosY(zp.ThingGetPosY(bird))
-    zp.CameraSetPosX(myCamera, zp.ThingGetPosX(bird))
+        zp.CamSetPosY(zp.ThingGetPosY(bird))
+    zp.CamSetPosX(myCamera, zp.ThingGetPosX(bird))
 
     # Tilting Bird
     zp.ThingSetRot(bird, [0, 0, min(zp.ThingGetVelocityY(bird) * 2, 40)])
@@ -240,9 +240,9 @@ while not done:
     if zp.ThingGetPosX(pipe) <= -8:
         SpawnPipePair(rand.random() * 3 + 1)
 
-    zp.CameraSetTargetVector(myCamera, [0, 0, 1])
+    zp.CamSetTargetDir(myCamera, [0, 0, 1])
 
-    zp.SetInternalCamera(myCamera)
+    zp.SetInternalCam(myCamera)
     
     # Draw the screen
     for tri in zp.Raster():
