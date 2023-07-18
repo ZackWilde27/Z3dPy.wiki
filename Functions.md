@@ -52,12 +52,12 @@ These functions are for setting and accessing variables inside "objects"
 <br>
 
 ## GetPos(any) -> vector
-returns the position of a Thing, Mesh/AnimMesh, Cam, Particle, or Emitter
+returns the position of a Thing, Mesh/AnimMesh, Cam, Ray, Light, Particle, or Emitter
 
 <br>
 
 ## SetPos(any, vector) -> void
-sets the position of a Thing, Mesh/AnimMesh, Cam, Particle, or Emitter
+sets the position of a Thing, Mesh/AnimMesh, Cam, Ray, Light, Particle, or Emitter
 
 <br>
 
