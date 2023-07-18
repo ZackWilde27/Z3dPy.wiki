@@ -70,3 +70,25 @@ z3dpy.BakeLighting([myThing, myOtherThing], True)
 ```
 
 Keep in mind it is all still flat lighting, so flat-lit shadows may look strange in certain cases.
+
+<br>
+
+## Doing it manually
+
+To do the lighting calculations manually, use CheapLighting() or ExpensiveLighting()
+
+```python
+# CheapLighting(tri, *lightList)
+lighting = z3dpy.CheapLighting(tri, [myLight])
+```
+
+It doesn't account for the tri's colour, just the lighting, so it needs to be multiplied.
+
+```python
+triColour = z3dpy.VectorMul(z3dpy.TriGetColour(tri), lighting)
+```
+
+Now plug the final colour into DrawTriRGB()
+```python
+z3dpy.PgDrawTriRGB(tri, triColour, screen, pygame)
+```
