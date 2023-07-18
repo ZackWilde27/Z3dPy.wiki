@@ -3,7 +3,7 @@
 Rays are used for debugging, and collisions.
 
 ```python
-start = z3dpy.CameraGetPos(myCamera)
+start = z3dpy.CamGetPos(myCamera)
 end = z3dpy.ThingGetPos(myCharacter)
 
 myRay = z3dpy.Ray(start, end)
