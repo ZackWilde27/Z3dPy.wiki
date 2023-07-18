@@ -25,7 +25,7 @@ To get particles to spawn, call HandleEmitters() during the draw loop
 
 z3dpy.HandleEmitters([myEmitter])
 
-# If you are using the internal list, TickEmitters() doesn't need an argument
+# If you are using the internal list, HandleEmitters() doesn't need an argument
 #z3dpy.emitters.append(myEmitter)
 
 ```
