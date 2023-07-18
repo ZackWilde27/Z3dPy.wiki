@@ -1,4 +1,4 @@
-In this case, when I say Rastering I mean taking the 3D triangle and converting it to 2D. Converting triangles into pixels or lines can be found on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a> page
+In this case, when I say Rastering I mean taking the 3D triangle and converting it to 2D.
 
 ## Functions
 
@@ -12,7 +12,7 @@ for tri in CRaster(*sortingMethod, *bReverseSort):
     # Raster the internal list of things using the C++ extension
 
 for tri in DebugRaster(*train, *sortingMethod, *bReverseSort):
-    # Raster the internal list of things, as well as light sources, hitboxes, and other things.
+    # Raster the internal list of things, as well as visualizing light sources, hitboxes, and other things.
 
 for tri in RasterMeshList(meshList, *sortingMethod, *bReverseSort):
     # Raster a list of meshes
