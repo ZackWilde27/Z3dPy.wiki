@@ -43,6 +43,8 @@ bReverseSort will reverse sorting. Should be True, except when using the pixel s
 Raster() uses an internal list of things, which can be manipulated with AddThing() and RemoveThing()
 ```python
 z3dpy.AddThing(myCharacter)
+z3dpy.AddThings([thatTree, thatOtherTree])
+z3dpy.RemoveThing(thatOtherTree)
 
 # Note: It'll update when OG is changed.
 z3dpy.ThingSetPosX(myCharacter, 5)
