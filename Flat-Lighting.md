@@ -75,20 +75,31 @@ Keep in mind it is all still flat lighting, so flat-lit shadows may look strange
 
 ## Doing it manually
 
-To do the lighting calculations manually, use CheapLighting() or ExpensiveLighting()
+To do dynamic calculations manually, use CheapLighting() or ExpensiveLighting()
 
 ```python
 # CheapLighting(tri, *lightList)
 lighting = z3dpy.CheapLighting(tri, [myLight])
-```
 
-It doesn't account for the tri's colour, just the lighting, so it needs to be multiplied.
+# It doesn't account for the tri's colour, so it needs to be multiplied.
 
-```python
 triColour = z3dpy.VectorMul(z3dpy.TriGetColour(tri), lighting)
 ```
 
 Now plug the final colour into DrawTriRGB()
 ```python
+z3dpy.PgDrawTriRGB(tri, triColour, screen, pygame)
+```
+
+<br>
+
+Baked Lighting is just retriving the baked lighting stored in the triangle.
+```python
+lighting = z3dpy.TriGetShade(tri)
+```
+
+Aside from that, same as dynamic
+```python
+triColour = z3dpy.VectorMul(z3dpy.TriGetColour(tri), lighting)
 z3dpy.PgDrawTriRGB(tri, triColour, screen, pygame)
 ```
