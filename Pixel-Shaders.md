@@ -53,6 +53,7 @@ screen.fill("black")
 Now that you've got a texture, use PixelShader instead of DrawTri
 
 ```python
-for tri in z3dpy.Raster():
+# Make sure reverseSort is False when using the pixel shader
+for tri in z3dpy.Raster(z3dpy.triSortAverage, False):
     z3dpy.PgPixelShader(tri, screenArray, myTexture)
 ```
