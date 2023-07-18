@@ -17,7 +17,7 @@ for tri in DebugRaster(*train, *sortingMethod, *bReverseSort):
 for tri in RasterMeshList(meshList, *sortingMethod, *bReverseSort):
     # Raster a list of meshes
 
-for tri in RasterThings(thingList, *sortingMethod, *bReverseSort):
+for tri in RasterThings(thingList, *emitterList, *sortingMethod, *bReverseSort):
     # Raster a list of things. Automatically renders static based on thing's isMovable
 ```
 
