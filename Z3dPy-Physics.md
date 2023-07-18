@@ -22,11 +22,6 @@ while True:
 
     # HandlePhysicsFloor(thingList, floorHeight)
     z3dpy.HandlePhysicsFloor([myCharacter], 2)
-
-    for tri in RasterThings([myCharacter], myCamera):
-        z3dpy.PgDrawTriF(tri, -zp.TriGetNormal(tri)[2], screen, pygame)
-
-    pygame.display.flip()
 ```
 
 HandlePhysicsFloor() needs a list of things, and a floor height, which things will not fall past. (Gravity is built in)
