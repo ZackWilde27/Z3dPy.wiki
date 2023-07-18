@@ -88,7 +88,7 @@ import tkinter as tk
 import z3dpy as zp
 
 root = tk.Tk()
-# TkScreen creates the canvas and sets the z3dpy screenSize automatically
+# TkScreen creates the canvas and sets the z3dpy screenSize at the same time
 canvas = zp.TkScreen(1280, 720, "black", tk)
 
 # z3dpy.Camera(x, y, z)
