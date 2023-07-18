@@ -22,6 +22,11 @@ myLight = z3dpy.Light_Sun((0.0, 0.0, 1.0), 0.8, 0, (255, 0, 0))
 z3dpy.lights.append(myLight)
 ```
 
+In 0.2.8, worldColour has been introduced, which is the ambient lighting. It's normalized so white is [1.0, 1.0, 1.0]
+```python
+z3dpy.worldColour = (0.1, 0.1, 0.3)
+```
+
 <br>
 
 ## Drawing
