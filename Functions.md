@@ -33,7 +33,7 @@ Table of Contents:
 
 Arguments marked with a * are optional
 
-Functions that modify will return a new object, without changing the originals. such as VectorAdd(), and TriAdd(). If it returns void, it modifies the input.
+Unless it returns void, functions that change an input (such as VectorAdd) will return a new object without updating the originals.
 
 Quite a few parameters specify the type of variable expected, with a starting letter:
 <br>
@@ -1170,12 +1170,12 @@ returns the normalized vector
 <br>
 
 ## VectorMax(v1, v2) -> vector
-returns the vector with the greatest absolute magnitude, returns the original, not new
+shortcut for using a max() on each axis individually.
 
 <br>
 
 ## VectorMin(v1, v2) -> vector
-returns the vector with the least absolute magnitute, returns the original, not new
+shortcut for using a min() on each axis individually.
 
 <br>
 
