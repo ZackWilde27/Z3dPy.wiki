@@ -91,7 +91,7 @@ import pygame
 
 # Just some PyGame stuff
 pygame.init()
-# PgScreen sets the display mode and sets z3dpy screenSize automatically
+# PgScreen sets the display mode and z3dpy screenSize at the same time
 screen = zp.PgScreen(1280, 720, "black", pygame)
 clock = pygame.time.Clock()
 
