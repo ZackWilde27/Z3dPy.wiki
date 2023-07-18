@@ -1,6 +1,6 @@
 Trains are Z3dPy's terrain system, an easy way to replace the flat floor of HandlePhysics()
 
-Say we had this basic scene involving <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Physics">physics</a>:
+Say we had this basic scene involving <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">physics</a>:
 ```python
 z3dpy.AddThing(myCharacter)
 
