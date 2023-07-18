@@ -5,8 +5,8 @@ Say we have a Thing object for our character, and a basic draw loop:
 myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
 
 while True:
-    for tri in Raster():
-        z3dpy.PgDrawTriF(tri, -zp.TriGetNormal(tri)[2], screen, pygame)
+    for tri in z3dpy.Raster():
+        z3dpy.PgDrawTriF(tri, -z3dpy.TriGetNormal(tri)[2], screen, pygame)
 
     pygame.display.flip()
 ```
@@ -14,8 +14,6 @@ while True:
 To enable physics, we need to add a physics body to our character, then add the HandlePhysicsFloor() function to our loop.
 
 ```python
-myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
-
 z3dpy.ThingSetupPhysics(myCharacter)
 
 while True:
@@ -35,7 +33,7 @@ Now we can add a jump button for our character.
 keys = pygame.key.get_pressed()
 
 if keys[pygame.K_e]:
-    zp.ThingSetVelocityY(myCharacter, -12)
+    z3dpy.ThingSetVelocityY(myCharacter, -12)
 ```
 
 Physics Bodies have 4 variables you can change:
