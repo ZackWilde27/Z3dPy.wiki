@@ -20,6 +20,9 @@ z3dpy.ThingSetupPhysics(myCharacter)
 
 while True:
 
+    # Calculate delta to make all systems run at the same rate, regardless of framerate
+    z3dpy.GetDelta()
+
     # HandlePhysicsFloor(thingList, floorHeight)
     z3dpy.HandlePhysicsFloor([myCharacter], 2)
 ```
