@@ -41,7 +41,7 @@ Rendering in Z3dPy is done in 3 steps:
 - Raster the meshes
 - Draw the triangles
 
-Rastering and Drawing have different functions for certain use-cases
+Rastering and Drawing have <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">many different functions</a> for certain use-cases
 
 ```python
 # Set the internal camera
