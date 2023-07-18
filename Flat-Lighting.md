@@ -62,14 +62,16 @@ for tri in z3dpy.Raster():
 
 BakeLighting() has an optional flag to specify expensive lighting calculations, which uses ray collisions to create shadows.
 
+shadowcasters is the list of Things that will cast shadows.
+
 ```python
 
-# Expensive lighting
-z3dpy.BakeLighting([myThing, myOtherThing], True)
+# BakeLighting(*thingList, *bExpensive, *lightList, *shadowcasters)
+z3dpy.BakeLighting([myThing, myOtherThing], True, [myLight, myOtherLight], [myOtherThing])
 
 ```
 
-Keep in mind it is all still flat lighting, so flat-lit shadows may look strange in certain cases.
+Keep in mind, flat-lit shadows may look strange in certain cases.
 
 <br>
 
