@@ -20,7 +20,7 @@ myThing = z3dpy.Thing([myMesh, myOtherMesh], 12.0, 45.0, 23.52)
 myMesh = z3dpy.LoadMesh("z3dpy/mesh/susanne.obj")
 
 # Thing(meshList, x, y, z)
-myThing = z3dpy.Thing([myMesh], 25, 1, 7)
+myThing = z3dpy.Thing([myMesh], 1, 2, 3)
 
 # ThingSetRot(thing, vector)
 z3dpy.ThingSetRot(myThing, [90, 0, 0])
@@ -57,20 +57,21 @@ z3dpy.ThingSetCollision(myThing, 2, 0, 1, 1)
 # These are also optional parameters for ThingSetupHitbox()
 
 # Type:
-# 0 is sphere, 1 is cylinder, and 2 is cube
-# I'd go with cube as it's the most stable
+# 0 is sphere, and 2 is box
+# I'd go with box as it's the most stable
 
 # Id:
 # 2 things will only collide if their IDs match.
 
 # Radius:
-# Radius of the sphere/cylinder or length/width of cube
+# Radius of the sphere or length/width of the box
 
 # Height:
-# Height of cylinder or cube
+# Height of the box
 
 
 # Collisions can be handled either manually or with the physics system.
+# (more on the physics system below)
 
 # Manually:
 for collision in z3dpy.GatherCollisions([myThing, myOtherThing]):
