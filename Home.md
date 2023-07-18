@@ -24,7 +24,7 @@ Updating wiki to 0.2.8...
 
 ### Features
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flat-Lighting">Flat Lighting</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flat-Lighting">Lighting</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">Physics</a>
 
