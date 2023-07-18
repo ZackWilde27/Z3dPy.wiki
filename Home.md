@@ -1,6 +1,6 @@
-# Z3dPy v0.2.6 Wiki
+# Z3dPy v0.2.8 Wiki
 
-Updating wiki to 0.2.8...
+Updated wiki counter: 0
 
 ## Documentation
 
@@ -97,7 +97,6 @@ Updating wiki to 0.2.8...
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d) means I don't know the why yet.
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a0b09a29-711f-4f98-b394-6a2e4b48ec90) means I'm working on it, or it may already be fixed in the nightly version
-
 
 
 * The pixel shaders' UV works fine with the built-in uvpln.obj, but seems to have problems outside that. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
