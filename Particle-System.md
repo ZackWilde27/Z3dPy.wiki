@@ -19,11 +19,11 @@ myEmitter = z3dpy.Emitter([0, 0, 0], myMesh, 100, [0, -5, 0], 15.0, [0, 9.8, 0])
 
 ```
 
-To get particles to spawn, call TickEmitters() during the draw loop
+To get particles to spawn, call HandleEmitters() during the draw loop
 
 ```python
 
-z3dpy.TickEmitters([myEmitter])
+z3dpy.HandleEmitters([myEmitter])
 
 # If you are using the internal list, TickEmitters() doesn't need an argument
 #z3dpy.emitters.append(myEmitter)
@@ -39,6 +39,6 @@ But you can also draw them during a custom loop with
 
 ```python
 
-for tri in z3dpy.RasterParts([myEmitter, myOtherEmitter, ...]):
+for tri in z3dpy.RasterThings([myThing, myOtherThing], [myEmitter, myOtherEmitter, ...]):
 
 ```
