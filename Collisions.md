@@ -29,15 +29,15 @@ To change the parameters of the hitbox, use ThingSetCollision()
 z3dpy.ThingSetCollision(myCharacter, 2, 0, 1, 1)
 ```
 
-Type determines the shape, 0 = sphere, 1 = cylinder and 2 = cube.
+Type determines the shape, 0 = sphere, and 2 = box.
 
-*Cube is tested stable, the others not so much*
+*Box is tested stable, the others not so much*
 
 Only hitboxes with the same Id will collide.
 
-Radius determines the width/length of the cube, or radius of the sphere/cylinder
+Radius determines the width/length of the cube, or radius of the sphere
 
-Height determines the height of the cube or cylinder
+Height determines the height of the box
 
 <br>
 
@@ -63,7 +63,7 @@ GatherCollisions() will return a reference to the things, so everything will pro
 
 PhysicsCollisions() does the gathering, and decides how to handle collisions.
 
-It requires one or more things to have physics bodies. For this demonstration, myCharacter is the physics body and everything else is static.
+It requires one or more things to have physics bodies.
 
 ```python
 
