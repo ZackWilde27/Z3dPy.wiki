@@ -1,5 +1,5 @@
 # Z3dPyOOP v0.1.4 Wiki
-The Object Oriented Version is currently being phased out, as the list version is much faster
+The Object Oriented version is currently being phased out, as the list version is much faster
 
 ## Documentation
 
