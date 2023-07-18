@@ -1,5 +1,3 @@
-## Dynamic Lighting
-
 Say we have this basic Raster pipeline:
 ```python
 for tri in zp.Raster():
@@ -7,47 +5,57 @@ for tri in zp.Raster():
     zp.PgDrawTriF(tri, nrm[2], screen, pygame)
 ```
 
-To enable dynamic lighting, use DrawTriFL() instead
+<br>
+
+## Creating Lights
+Lights will need to be created at the start of the script, and added to the internal list like so:
+```python
+# Light_Point(x, y, z, FStrength, fRadius, vColour)
+myLight = z3dpy.Light_Point(0.0, 0.0, 0.0, 0.8, 5.0, (255, 0, 0))
+
+# or
+
+# Light_Sun(vDirection, FStrength, unused, vColour)
+myLight = z3dpy.Light_Sun((0.0, 0.0, 1.0), 0.8, 0, (255, 0, 0))
+
+
+z3dpy.lights.append(myLight)
+```
+
+<br>
+
+## Drawing
+
+To get dynamic lighting, use DrawTriFL()
 
 ```python
 for tri in z3dpy.Raster():
     z3dpy.PgDrawTriFL(tri, screen, pygame)
 ```
 
-If you run this, everything is dark, because there are no lights yet.
-
-At the start of the script, when defining objects, create lights and append them to the z3dpy.lights list like so:
-```python
-# Light_Point(x, y, z, strength, radius, *colour)
-myLight = z3dpy.Light_Point(0, 0, 0, 0.8, 250, (255, 0, 0))
-
-z3dpy.lights.append(myLight)
-```
-
-Triangles should be lit by their distance and direction towards the light source.
-
 <br>
 
-## Baked Lighting
-
-Baking lighting will do all of the lighting calculations before the game starts, and save it for cheaply accessing later.
-
-To do baked lighting, assuming the above has been completed, call BakeLighting() after defining the lights, and replace DrawTriFL() with DrawTriFLB()
-
+To get baked lighting, call BakeLighting() after defining the lights
 ```python
-# Light_Point(x, y, z, strength, radius, *colour)
-myLight = z3dpy.Light_Point(0, 0, 0, 0.8, 250, (255, 0, 0))
-
 z3dpy.lights.append(myLight)
 
-# BakeLighting(thingList, *expensive)
-z3dpy.BakeLighting([myThing, myOtherThing])
+z3dpy.BakeLighting()
 
+# BakeLighting() will by default bake everything, but there are parameters to customize
+
+# BakeLighting(*thingList, *bExpensive, *lightList, *shadowcasters)
+z3dpy.BakeLighting([myThing, myOtherThing], False, [myLight])
+```
+
+Then use DrawTriFLB() instead of DrawTriFL()
+```python
 for tri in z3dpy.Raster():
     z3dpy.PgDrawTriFLB(tri, screen, pygame)
 ```
 
-BakeLighting() has an optional flag to specify expensive lighting calculations, which use ray collisions to create shadows.
+<br>
+
+BakeLighting() has an optional flag to specify expensive lighting calculations, which uses ray collisions to create shadows.
 
 ```python
 
