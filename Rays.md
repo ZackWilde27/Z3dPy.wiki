@@ -1,4 +1,4 @@
-# z3dpy.Ray(vStartPos, vEndPos)
+# z3dpy.Ray(vStartPos, vEndPos, *bIsArrow)
 
 Rays are used for debugging, and collisions.
 
@@ -28,6 +28,12 @@ for tri in z3dpy.DebugRaster():
         z3dpy.PgDrawTriOutl(tri, [1, 0, 0], screen, pygame)
     else:
         z3dpy.PgDrawTriFL(tri, screen, pygame)
+```
+
+In 0.2.8, rays now have bIsArrow, which will draw the ray as an arrow pointing at the end location.
+
+```python
+myRay = z3dpy.Ray(start, end, True)
 ```
 
 <br>
