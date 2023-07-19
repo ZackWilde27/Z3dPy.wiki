@@ -12,10 +12,3 @@ A matrix is basically a list of lists, forming a grid of values. These can repla
 
 <br>
 
-## Direction vs. Location?
-A vector can be either a location, or direction.
-
-Location refers to raw coordinates, where x, y, and z is the location in world space.
-
-Direction refers to a normal.
-
