@@ -39,7 +39,7 @@ For collisions, use RayIntersect functions.
 ```python
 # Simple checks for collisions against the hitbox of the Thing
 hit = z3dpy.RayIntersectThingSimple(myRay, myCharacter)
-# Hit: [0] is wether or not it hit. [1] is location, [2] is distance of the hit along the ray (normalized), and [3] is the normal of the triangle that was hit
+# Hit: [0] is wether or not it hit. [1] is location, [2] is distance, and [3] is the normal of the triangle that was hit
 if hit[0]:
     print(hit[1])
 
