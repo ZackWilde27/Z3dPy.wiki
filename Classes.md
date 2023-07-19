@@ -485,7 +485,7 @@ and if so:
 <br>
 [1] is location of hit
 <br>
-[2] is distance of hit along ray, normalized.
+[2] is distance of hit.
 <br>
 [3] is normal of the hit triangle
 <br>
@@ -496,6 +496,6 @@ myHit = z3dpy.RayIntersectThingComplex(myRay, myThing)
 
 if myHit[0]:
     print(myHit[1])
-    print(myHit[2] * z3dpy.RayGetLength(myRay))
+    print(myHit[2])
 
 ```
