@@ -1,6 +1,8 @@
 Layers can make sure that certain things are drawn over others, regardless of depth.
 
 ```python
+# AddThing(thing, *iLayer)
+
 z3dpy.AddThing(myThing, 0)
 
 z3dpy.AddThing(drawnOverMyThing, 1)
