@@ -22,6 +22,8 @@ z3dpy.layers = ([], [], [], [], [], [], ...)
 
 With Raster(), particles are always drawn on the default / third layer, unless there are fewer layers, in which case it'll draw on the top one
 
+**Note: DebugRaster() will ignore the layers and just draw everything at once**
+
 
 
 
