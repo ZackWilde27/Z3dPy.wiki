@@ -1,4 +1,4 @@
-The Z3dPy Physics Engine is quite basic but can get the job done.
+The built-in physics is quite basic but can get the job done.
 
 Say we have a Thing object for our character, and a basic draw loop:
 ```python
@@ -59,7 +59,7 @@ z3dpy.airDrag = 0.02
 
 If you want to change the gravity direction or strength, it can be accessed with the z3dpy.gravity variable
 ```python
-z3dpy.gravity = [0, 9.8, 0]
+z3dpy.gravity = (0, 9.8, 0)
 ```
 
 <br>
