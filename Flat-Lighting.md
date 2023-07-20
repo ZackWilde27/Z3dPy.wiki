@@ -24,7 +24,7 @@ z3dpy.lights.append(myLight)
 
 In 0.2.8, worldColour has been introduced, which is the ambient lighting. It's normalized so white is [1.0, 1.0, 1.0]
 ```python
-z3dpy.worldColour = (0.1, 0.1, 0.3)
+z3dpy.worldColour = (0.1, 0.2, 0.3)
 ```
 
 <br>
@@ -67,7 +67,7 @@ shadowcasters is the list of Things that will cast shadows.
 ```python
 
 # BakeLighting(*thingList, *bExpensive, *lightList, *shadowcasters)
-z3dpy.BakeLighting([myThing, myOtherThing], True, [myLight, myOtherLight], [myOtherThing])
+z3dpy.BakeLighting([myThing, myOtherThing], True, [myLight], [myOtherThing])
 
 ```
 
