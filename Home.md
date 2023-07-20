@@ -1,6 +1,6 @@
 # Z3dPy v0.2.8 Wiki
 
-Updated wiki counter: 2
+Updated wiki counter: 3
 
 ## Documentation
 
@@ -27,6 +27,8 @@ Updated wiki counter: 2
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a>
 
 ### Features
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Layers">Layers</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flat-Lighting">Lighting</a>
 
