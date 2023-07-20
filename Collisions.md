@@ -9,7 +9,7 @@ z3dpy.AddThing(thatTree)
 
 while True:
     for tri in z3dpy.Raster()
-        z3dpy.PgDrawTriF(tri, -z3dpy.TriGetNormal(tri)[2], screen, pygame)
+        z3dpy.PgDrawTriF(tri, z3dpy.TriGetNormal(tri)[2], screen, pygame)
 
     pygame.display.flip()
 ```
@@ -17,25 +17,23 @@ while True:
 In order to simulate collisions, each thing needs a hitbox.
 
 ```python
-# Setup Hitbox
+# ThingSetupHitbox(thing, *type, *id, *radius, *height)
 z3dpy.ThingSetupHitbox(myCharacter)
 z3dpy.ThingSetupHitbox(thatTree)
-```
 
-To change the parameters of the hitbox, use ThingSetCollision()
+# Parameters can be set when creating the hitbox, but there's also ThingSetCollision()
 
-```python
 # ThingSetCollision(thing, type, id, radius, height)
-z3dpy.ThingSetCollision(myCharacter, 2, 0, 1, 1)
+z3dpy.ThingSetCollision(myCharacter, 2, 0, 1.0, 1.0)
 ```
 
 Type determines the shape, 0 = sphere, and 2 = box.
 
-*Box is tested stable, the others not so much*
+*Box is tested stable, sphere not as much.*
 
 Only hitboxes with the same Id will collide.
 
-Radius determines the width/length of the cube, or radius of the sphere
+Radius determines the width/length of the box, or radius of the sphere
 
 Height determines the height of the box
 
@@ -73,10 +71,10 @@ z3dpy.ThingSetupPhysics(myCharacter)
 
 while True:
 
-    z3dpy.HandlePhysics([myCharacter], 2)
+    z3dpy.HandlePhysicsFloor([myCharacter], 2)
 
     for tri in z3dpy.Raster()
-        z3dpy.PgDrawTriF(tri, -z3dpy.TriGetNormal(tri)[2], screen, pygame)
+        z3dpy.PgDrawTriF(tri, z3dpy.TriGetNormal(tri)[2], screen, pygame)
 
     pygame.display.flip()
 ```
@@ -88,12 +86,12 @@ Make sure it comes after HandlePhysics() so things are never drawn colliding.
 ```python
 while True:
 
-    z3dpy.HandlePhysics([myCharacter], 2)
+    z3dpy.HandlePhysicsFloor([myCharacter], 2)
 
     z3dpy.PhysicsCollisions([myCharacter, thatTree])
 
     for tri in z3dpy.Raster()
-        z3dpy.PgDrawTriF(tri, -z3dpy.TriGetNormal(tri)[2], screen, pygame)
+        z3dpy.PgDrawTriF(tri, z3dpy.TriGetNormal(tri)[2], screen, pygame)
 ```
 
 PhysicsCollisions() will GatherCollisions(), then applies velocity to push them apart. 
