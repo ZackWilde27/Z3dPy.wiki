@@ -6,7 +6,8 @@ myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
 
 while True:
     for tri in z3dpy.Raster():
-        z3dpy.PgDrawTriF(tri, z3dpy.TriGetNormal(tri)[2], screen, pygame)
+        normal = z3dpy.TriGetNormal(tri)
+        z3dpy.PgDrawTriF(tri, normal[2], screen, pygame)
 
     pygame.display.flip()
 ```
