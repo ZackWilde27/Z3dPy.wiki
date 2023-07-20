@@ -54,4 +54,7 @@ It will also draw a Train as a bunch of dots if given.
 
 ```python
 for tri in z3dpy.DebugRaster(myTrain):
+
+# If you don't have a train, put in [] to access other parameters
+for tri in z3dpy.DebugRaster([], z3dpy.triSortFurthest, False)
 ```
