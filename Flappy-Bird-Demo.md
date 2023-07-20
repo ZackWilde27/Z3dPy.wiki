@@ -107,7 +107,7 @@ while True:
     
     # Draw the screen
     for tri in zp.Raster():
-        # DrawTriS() will use the tri's colour with the float given to "shade" the triangle.
+        # DrawTriS() will multiply the tri's colour with the float to "shade" the triangle.
         normal = zp.TriGetNormal(tri)
         # Averaging the normal facing towards the camera, and facing up, so it's like an angled light source
         zp.PgDrawTriS(tri, (normal[2] + normal[1]) / 2, screen, pygame)
@@ -156,6 +156,7 @@ import random as rand
 
 # PyGame Stuff
 pygame.init()
+# PgScreen() sets screenSize and display mode in the same function
 screen = zp.PgScreen(1280, 720, "#88E5FF", pygame)
 clock = pygame.time.Clock()
 
@@ -248,7 +249,7 @@ while not done:
     for tri in zp.Raster():
 
         normal = zp.TriGetNormal(tri)
-        zp.PgDrawTriS(tri, max((-normal[2] + -normal[1]) / 2, 0), screen, pygame)
+        zp.PgDrawTriS(tri, (normal[2] + normal[1]) / 2, screen, pygame)
 
     # Update display
     pygame.display.flip()
