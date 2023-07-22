@@ -48,17 +48,13 @@ The built-in raster functions do quite a lot of extra features that speed things
 in 0.2.8+, TransformTris() does culling automatically
 
 ```python
-def myRenderPipeline(thingList, camera):
-    z3dpy.SetInternalCamera(camera)
-    prepared = []
+def myRenderPipeline(thingList):
     viewed = []
     for th in thingList:
 
         for m in th[0]:
-
-            prepared = z3dpy.TransformTris(z3dpy.MeshGetTris(m), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 0, 1]), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 1, 0]))
                     
-            for r in z3dpy.ViewTris(prepared)
+            for r in z3dpy.ViewTris(z3dpy.TransformTris(z3dpy.MeshGetTris(m), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 0, 1]), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 1, 0])))
 
                 # Clipping triangles behind the camera
                 for i in z3dpy.TriClipAgainstZ(r):
