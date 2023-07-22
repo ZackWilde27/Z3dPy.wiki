@@ -44,11 +44,13 @@ To get baked lighting, call BakeLighting() after defining the lights
 ```python
 z3dpy.lights.append(myLight)
 
-z3dpy.BakeLighting()
+# Whoops, thingList is actually required, sorry about that
+z3dpy.BakeLighting([myThing])
 
-# BakeLighting() will by default bake everything, but there are parameters to customize
+# By default, BakeLighting() will use CheapLighting(), with the internal light list, using the whole thingList as shadowcasters,
+# but this can be customized
 
-# BakeLighting(*thingList, *bExpensive, *lightList, *shadowcasters)
+# BakeLighting(thingList, *bExpensive, *lightList, *shadowcasters)
 z3dpy.BakeLighting([myThing, myOtherThing], False, [myLight])
 ```
 
@@ -66,7 +68,7 @@ shadowcasters is the list of Things that will cast shadows.
 
 ```python
 
-# BakeLighting(*thingList, *bExpensive, *lightList, *shadowcasters)
+# BakeLighting(thingList, *bExpensive, *lightList, *shadowcasters)
 z3dpy.BakeLighting([myThing, myOtherThing], True, [myLight], [myOtherThing])
 
 ```
