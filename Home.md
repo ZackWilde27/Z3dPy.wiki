@@ -103,7 +103,7 @@ Updated wiki counter: 4
 
 * The pixel shaders' UV works fine with the built-in uvpln.obj, but seems to have problems outside that. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
 
-* BakeLighting()'s things and shadowcasters will be empty by default. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a0b09a29-711f-4f98-b394-6a2e4b48ec90)
+* BakeLighting()'s things and shadowcasters are empty by default. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a0b09a29-711f-4f98-b394-6a2e4b48ec90)
 
 * CamChase()'s acceptance radius doesn't scale with speed, so there's a chance it'll never reach the target ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a0b09a29-711f-4f98-b394-6a2e4b48ec90)
 
