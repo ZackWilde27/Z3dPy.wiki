@@ -7,7 +7,7 @@ for tri in z3dpy.Raster():
 ```
 <br>
 
-## Manually
+Instead, Rastering can be split up into the various stages:
 
 ```python
 
@@ -45,6 +45,8 @@ for tri in myRenderPipeline([myThing], myCamera):
 
 The built-in raster functions do quite a lot of extra features that speed things up, like clipping, and making sure that triangles facing away from the camera are not rendered.
 
+in 0.2.8+, TransformTris() does culling automatically
+
 ```python
 def myRenderPipeline(thingList, camera):
     z3dpy.SetInternalCamera(camera)
@@ -54,11 +56,7 @@ def myRenderPipeline(thingList, camera):
 
         for m in th[0]:
 
-            for c in z3dpy.TransformTris(z3dpy.MeshGetTris(m), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 0, 1]), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 1, 0]))
-
-                # Comparing the triangle's facing direction to the camera's target
-                if z3dpy.VectorDoP(z3dpy.TriGetNormal(c), z3dpy.CameraGetTargetDir(camera) > -0.4):
-                    prepared.append(c)
+            prepared = z3dpy.TransformTris(z3dpy.MeshGetTris(m), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 0, 1]), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 1, 0]))
                     
             for r in z3dpy.ViewTris(prepared)
 
