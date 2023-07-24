@@ -55,7 +55,7 @@ while True:
 
 ## FOV / Aspect Ratio
 
-Because of the switch to how-projection, FOV and aspect ratio are handled by constants. To change either of these, calculate new constants:
+FOV and aspect ratio are handled by constants. To change either of these, use FindHowVars(), then SetHowVars():
 
 ```python
 # FOV is 90 by default
