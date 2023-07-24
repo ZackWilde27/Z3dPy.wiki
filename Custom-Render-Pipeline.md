@@ -54,19 +54,19 @@ def myRenderPipeline(thingList):
 
         for m in th[0]:
                     
-            for r in z3dpy.ViewTris(z3dpy.TransformTris(z3dpy.MeshGetTris(m), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 0, 1]), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 1, 0])))
+            for t in z3dpy.ViewTris(z3dpy.TransformTris(z3dpy.MeshGetTris(m), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 0, 1]), z3dpy.RotTo(z3dpy.MeshGetRot(m), [0, 1, 0])))
 
                 # Clipping triangles behind the camera
-                for i in z3dpy.TriClipAgainstZ(r):
-                    viewed.append(i)
+                for r in z3dpy.TriClipAgainstZ(t):
+                    viewed.append(r)
 
     # Sorting triangles by their center point's distance from the camera
     viewed.sort(key=zp.triSortAverage, reverse=True)
         
-    for s in zp.ProjectTris(viewed):
+    for i in zp.ProjectTris(viewed):
 
         # Clip against the 4 edges of the screen
-        for p in zp.TriClipAgainstScreenEdges(s):
+        for s in zp.TriClipAgainstScreenEdges(i):
 
-            yield p
+            yield s
 ```
