@@ -1,6 +1,6 @@
 z3dpyfast is a C++ extension to speed up complex math functions
 
-The new version is part of 0.2.9+, but to enable support for z3dpyfast in 0.2.8, paste these lines at the bottom:
+The new version is part of 0.2.9+, but to enable support for z3dpyfast in 0.2.8, paste these lines at the bottom of z3dpy.py:
 ```python
 try:
     import z3dpyfast
