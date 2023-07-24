@@ -20,7 +20,9 @@ else:
     print("z3dpyfast loaded.")
 ```
 
-### Installing
+<br>
+
+## Installing
 
 In the z3dpyfast folder, find the version for your OS and copy it to the root folder, alongside z3dpy.py (You may have to download it from the repo)
 
@@ -31,6 +33,8 @@ In the z3dpyfast folder, find the version for your OS and copy it to the root fo
 <br>
 
 ![Screenshot 2023-06-19 124044](https://github.com/ZackWilde27/Z3dPy/assets/115175938/90280dc7-3e3c-40c9-9102-48ab61701170)
+
+<br>
 
 ## Compiling
 
