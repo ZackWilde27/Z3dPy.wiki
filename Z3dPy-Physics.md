@@ -35,6 +35,13 @@ keys = pygame.key.get_pressed()
 
 if keys[pygame.K_e]:
     z3dpy.ThingSetVelocityY(myCharacter, -12)
+
+# or
+import keyboard
+
+if keyboard.key_pressed("e"):
+    z3dpy.ThingSetVelocityY(myCharacter, -12)
+
 ```
 
 Physics Bodies have 4 variables you can change:
