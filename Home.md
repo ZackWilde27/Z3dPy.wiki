@@ -90,8 +90,6 @@ Updated wiki counter: 5
 
 * I'm Canadian, so functions involving colour are spelled like that.
 
-* I don't know why, but on Windows, running a script through Visual Studio Code will fail to load meshes from the z3dpy folder. Not to mention it's slower.
-
 <br>
 
 ## Known Issues
