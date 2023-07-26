@@ -73,7 +73,7 @@ for tri in z3dpy.Raster():
     # Dynamic Lighting
     z3dpy.PgDrawTriFL(tri, screen, pygame)
 
-    # Static Lighting
+    # Baked Lighting
     z3dpy.PgDrawTriFLB(tri, screen, pygame)
 ```
 
@@ -81,7 +81,7 @@ for tri in z3dpy.Raster():
 
 ## Doing it manually
 
-To do dynamic calculations manually, use CheapLighting() or ExpensiveLighting()
+To do lighting calculations manually, use CheapLighting() or ExpensiveLighting()
 
 ```python
 # CheapLighting(tri, *lightList)
@@ -99,7 +99,7 @@ z3dpy.PgDrawTriRGB(tri, triColour, screen, pygame)
 
 <br>
 
-Baked Lighting is just retriving the baked lighting stored in the triangle.
+Baked Lighting is just retrieving the baked lighting stored in the triangle.
 ```python
 lighting = z3dpy.TriGetShade(tri)
 ```
