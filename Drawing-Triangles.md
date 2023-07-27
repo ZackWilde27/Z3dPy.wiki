@@ -89,8 +89,6 @@ triangle.draw(win)
 I've also got "raster" functions, which converts a triangle into either lines or pixels.
 
 ```python
-white = (255, 255, 255)
-
 for pixel in z3dpy.TriToPixels(tri):
     x = pixel[0]
     y = pixel[1]
