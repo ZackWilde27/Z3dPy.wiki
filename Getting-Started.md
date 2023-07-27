@@ -56,9 +56,8 @@ for tri in zp.RasterMeshList([myMesh]):
 In this case, I want the colour of the triangle to represent it's normal value:
 
 ```python
-for tri in zp.RasterMeshList([myMesh]):
-    normal = zp.TriGetNormal(tri)
-    zp.PgDrawTriRGBF(tri, normal, screen, pygame)
+normal = zp.TriGetNormal(tri)
+zp.PgDrawTriRGBF(tri, normal, screen, pygame)
 ```
 
 Lastly, chuck it in a loop.
