@@ -29,13 +29,29 @@ z3dpy.worldColour = (0.1, 0.2, 0.3)
 
 <br>
 
+## Drawing
+
+When drawing tris, use DrawTriFL() or DrawTriFLB()
+
+```python
+for tri in z3dpy.Raster():
+
+    # Dynamic Lighting
+    z3dpy.PgDrawTriFL(tri, screen, pygame)
+
+    # Baked Lighting
+    z3dpy.PgDrawTriFLB(tri, screen, pygame)
+```
+
+<br>
+
 ## Baking
 
 If there are Things that won't move, lighting can be baked to get the same look for cheap.
 
 Call BakeLighting() after creating the lights
 ```python
-
+zp.lights.append(myLight)
 
 z3dpy.BakeLighting()
 
@@ -60,22 +76,6 @@ z3dpy.BakeLighting([myThing, myOtherThing], True, [myLight], [myOtherThing])
 ```
 
 Keep in mind, flat-lit shadows may look strange in certain cases.
-
-<br>
-
-## Drawing
-
-When drawing tris, use DrawTriFL() or DrawTriFLB()
-
-```python
-for tri in z3dpy.Raster():
-
-    # Dynamic Lighting
-    z3dpy.PgDrawTriFL(tri, screen, pygame)
-
-    # Baked Lighting
-    z3dpy.PgDrawTriFLB(tri, screen, pygame)
-```
 
 <br>
 
