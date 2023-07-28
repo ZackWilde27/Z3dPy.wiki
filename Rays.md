@@ -63,6 +63,6 @@ if hit[0]:
     print("Yep")
 ```
 
-When calculating Thing/Mesh collisions, it's triangles are automatically transformed and translated to match their location in world-space
+When calculating Thing/Mesh collisions, it's triangles are temporarily transformed and translated to match their location in world-space.
 <br>
 (Mesh triangles are always located relative to 0, 0, 0 until rendering)
