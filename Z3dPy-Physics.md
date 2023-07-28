@@ -39,7 +39,7 @@ if keys[pygame.K_e]:
 # or
 import keyboard
 
-if keyboard.key_pressed("e"):
+if keyboard.is_pressed("e"):
     z3dpy.ThingSetVelocityY(myCharacter, -12)
 
 ```
