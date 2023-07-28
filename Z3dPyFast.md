@@ -16,6 +16,10 @@ In the zpfast folder, find the version for your OS and copy it to the root folde
 
 <br>
 
+The extension replaces certain Python functions, so the coding experience is identical, and all internal functions will switch over.
+
+<br>
+
 ## Compiling
 
 I've already compiled versions using Windows 11, and Linux Mint but if you are running something else, you may need to compile it manually.
