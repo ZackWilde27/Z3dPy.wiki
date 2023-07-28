@@ -30,7 +30,7 @@ for tri in z3dpy.DebugRaster():
         z3dpy.PgDrawTriFL(tri, screen, pygame)
 ```
 
-In 0.2.8, rays now have bIsArrow, which will draw the ray as an arrow pointing at the end location.
+In 0.2.8+, rays now have bIsArrow, which will draw the ray as an arrow pointing at the end location.
 
 ```python
 myRay = z3dpy.Ray(start, end, True)
