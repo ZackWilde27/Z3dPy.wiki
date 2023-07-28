@@ -35,7 +35,7 @@ If materials are exported with your OBJ, LoadMesh() will separate each material 
 ```python
 myMeshList = z3dpy.LoadMesh("dir-to-obj-with-mat.obj")
 
-# Colour each material (it doesn't read the mtl file yet)
+# LoadMesh() reads the mtl file, but to change colours:
 z3dpy.MeshSetColour(myMeshList[0], [255, 0, 0])
 z3dpy.MeshSetColour(myMeshList[1], [0, 255, 0])
 z3dpy.MeshSetColour(myMeshList[2], [0, 0, 255])
