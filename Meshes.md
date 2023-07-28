@@ -4,7 +4,7 @@
 # Mesh(triTuple, x, y, z)
 myMesh = z3dpy.Mesh((thatTri, theOtherTri), 1.0, 2.0, 3.0)
 
-# LoadMesh(filename, *x, *y, *z, *sclX, *sclY, *sclZ)
+# LoadMesh(filename, *vPos, *VScale)
 myMesh = z3dpy.LoadMesh("directory-to-obj.obj")
 ```
 
