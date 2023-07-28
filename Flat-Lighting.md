@@ -36,10 +36,10 @@ If there are Things that won't move, lighting can be baked to get the same look 
 Call BakeLighting() after creating the lights
 ```python
 
-# Whoops, thingList is actually required, sorry about that
-z3dpy.BakeLighting([myThing])
 
-# By default, BakeLighting() will use CheapLighting(), with the internal light list, using the whole thingList as shadowcasters,
+z3dpy.BakeLighting()
+
+# By default, BakeLighting() bake everything in all layers, using CheapLighting(), with the internal light list, using the whole thingList as shadowcasters,
 # but this can be customized
 
 # BakeLighting(thingList, *bExpensive, *lightList, *shadowcasters)
@@ -54,7 +54,7 @@ Ray collisions are only tested against the shadowcasters
 
 ```python
 
-# BakeLighting(thingList, *bExpensive, *lightList, *shadowcasters)
+# BakeLighting(*thingList, *bExpensive, *lightList, *shadowcasters)
 z3dpy.BakeLighting([myThing, myOtherThing], True, [myLight], [myOtherThing])
 
 ```
