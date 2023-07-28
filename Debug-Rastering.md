@@ -34,7 +34,7 @@ for tri in z3dpy.DebugRaster():
         z3dpy.PgDrawTriFL(tri, screen, pygame)
 ```
 
-If you already have a shader setup going, add a case for -1
+Or if you already have a shader setup going, add a case for -1
 
 ```python
 for tri in z3dpy.DebugRaster():
