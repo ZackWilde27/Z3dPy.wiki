@@ -1,30 +1,10 @@
 z3dpyfast is a C++ extension to speed up complex math functions
 
-Right now, only the nightly version has support for z3dpyfast built in.
-
-To add support to the release version, copy and paste these lines at the bottom of z3dpy.py:
-```python
-try:
-    import z3dpyfast
-except:
-    print("z3dpyfast is not installed.")
-else:
-    # Instead of having separate C functions, z3dpyfast
-    # replaces the Python functions
-    DistanceBetweenVectors = z3dpyfast.DistanceBetweenVectors
-    DirectionBetweenVectors = z3dpyfast.DirectionBetweenVectors
-    ShortestPointToPlane = z3dpyfast.ShortestPointToPlane
-    VectorUVIntersectPlane = z3dpyfast.VectorUVIntersectPlane
-    RotTo = z3dpyfast.RotTo
-    GetNormal = z3dpyfast.GetNormal
-    print("z3dpyfast loaded.")
-```
-
 <br>
 
 ## Installing
 
-In the z3dpyfast folder, find the version for your OS and copy it to the root folder, alongside z3dpy.py (You may have to download it from the repo)
+In the zpfast folder, find the version for your OS and copy it to the root folder, alongside z3dpy.py (From the repo it's the z3dpyfast folder)
 
 <br>
 
