@@ -118,6 +118,8 @@ A mesh is composed of a list of triangles, and has it's own x, y, and z
 [5] is always -1 to indicate it's not an animMesh
 <br>
 [6] is the user variable
+<br>
+[7] is wether or not back-faces are culled.
 
 ```python
 # Mesh(triangleList, x, y, z)
@@ -161,6 +163,8 @@ an AniMesh is the same as a mesh except animated. Instead of a list of tris, it'
 [5] is frame number
 <br>
 [6] is the user variable
+<br>
+[7] is wether or not back-faces are culled
 
 ```python
 myAnimMesh = z3dpy.LoadAniMesh("directory-to-obj.obj")
@@ -397,7 +401,7 @@ print(myParticle[0])
 
 <br>
 
-## z3dpy.Light_Point(x, y, z, FStrength, fRadius, *vColour)
+## z3dpy.Light_Point(vPos, FStrength, fRadius, *vColour)
 Point Light
 
 [0] is type (0 for point light)
@@ -416,7 +420,7 @@ Point Light
 <br>
 
 ```python
-myLight = z3dpy.Light_Point(1.0, 2.0, 3.0, 0.8, 15, (255, 0, 0))
+myLight = z3dpy.Light_Point([1.0, 2.0, 3.0], 0.8, 15, (255, 0, 0))
 
 myLight[4] = (0, 0, 255)
 myLight[3] = 1500
