@@ -236,7 +236,15 @@ sets the id of the mesh
 
 <br>
 
+## MeshGetCull(mesh) -> bool
+returns wether or not back-faces are culled for this mesh
 
+<br>
+
+## MeshSetCull(mesh, bCull) -> void
+sets wether or not back-faces are culled for this mesh
+
+<br>
 
 ## AnimMeshes
 AnimMeshes are just meshes with some unique functions
@@ -1331,8 +1339,8 @@ returns a point at matrix, given a position, target location, and up direction
 
 <br>
 
-## LookAtMatrix(camera) -> matrix
-returns a look at matrix given a camera. used during the ViewTriangles() stage of rastering
+## LookAtMatrix(pos, target, up) -> matrix
+returns a look at matrix given a position, target location, and up direction. used during the ViewTriangles() stage of rastering
 
 <br>
 
@@ -1358,53 +1366,15 @@ returns the projection matrix, given a camera. Not used
 
 <br><br>
 
-## MeshRotateX(mesh, deg) -> void
-rotates all the meshes triangles in the x axis
-
-<br>
-
-## MeshRotateY(mesh, deg) -> void
-rotates all the meshes triangles in the y axis
-
-<br>
-
-## MeshRotateZ(mesh, deg) -> void
-rotates all the meshes triangles in the z axis
-
-<br>
-
-## LoadMesh(filename, *x, *y, *z, *sclX, *sclY, *sclZ) -> mesh
+## LoadMesh(filename, *vPos, *VScale) -> mesh
 loads the mesh from filename and returns it. If the filename is not found, loads the NOPE mesh
 
 <br>
 
-## LoadAnimMesh(filename, *x, *y, *z, *sclX, *sclY, *sclZ) -> mesh
+## LoadAnimMesh(filename, *vPos, *VScale) -> mesh
 loads the animMesh from filename and returns it.
 
 <br>
-
-## NewCube(*x, *y, *z) -> mesh
-returns the built-in cube mesh
-
-<br>
-
-## NewSphere(*x, *y, *z) -> mesh
-returns the built-in sphere mesh
-
-<br>
-
-## NewCylinder(*x, *y, *z) -> mesh
-returns the built-in cylinder mesh
-
-<br>
-
-## NewSusanne(*x, *y, *z) -> mesh
-returns the built-in susanne mesh
-
-<br>
-
-## NewZ3dPy(*x, *y, *z) -> mesh
-returns the built-in z3dpy mesh
 
 <br><br>
 
@@ -1694,6 +1664,11 @@ projects a list of triangles to 2D
 
 ## ListInterpolate(list, fIndex) -> float
 interpolates between numbers in a list based on fIndex
+
+<br>
+
+## ListExclude(list, index) -> list
+returns the list, with the index removed, for temporary exclusion, or for replacing the list to act as a better remove()
 
 <br>
 
