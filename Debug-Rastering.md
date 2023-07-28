@@ -9,8 +9,8 @@ Rays, Lights, and Dots have a render queue, just like things, and must be added 
 newRay = z3dpy.Ray(z3dpy.CameraGetPos(myCamera), z3dpy.ThingGetPos(myCharacter))
 z3dpy.rays.append(newRay)
 
-# Light_Point(x, y, z, FStrength, fRadius)
-newLight = z3dpy.Light_Point(0, 0, 0, 0.1, 500)
+# Light_Point(vPos, FStrength, fRadius, *vColour)
+newLight = z3dpy.Light_Point([0, 0, 0], 0.1, 500)
 z3dpy.lights.append(newLight)
 
 # Dots is just a list of vectors
