@@ -10,12 +10,12 @@ for tri in zp.Raster():
 ## Creating Lights
 Lights will need to be created at the start of the script, and added to the internal list like so:
 ```python
-# Light_Point(x, y, z, FStrength, fRadius, vColour)
-myLight = z3dpy.Light_Point(0.0, 0.0, 0.0, 0.8, 5.0, (255, 0, 0))
+# Light_Point(vPos, FStrength, fRadius, *vColour)
+myLight = z3dpy.Light_Point([0.0, 0.0, 0.0], 0.8, 5.0, (255, 0, 0))
 
 # or
 
-# Light_Sun(vDirection, FStrength, unused, vColour)
+# Light_Sun(vDirection, FStrength, unused, *vColour)
 myLight = z3dpy.Light_Sun((0.0, 0.0, 1.0), 0.8, 0, (255, 0, 0))
 
 
