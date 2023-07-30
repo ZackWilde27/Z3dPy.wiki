@@ -100,3 +100,5 @@ Updated wiki counter: 1
 
 
 * The pixel shaders' UV works fine with the built-in uvpln.obj, but seems to have problems outside that. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
+
+* The clipping texture fix has not been applied to z3dpyfast yet, for now, don't use the addon when using pixel shaders ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a0b09a29-711f-4f98-b394-6a2e4b48ec90)
