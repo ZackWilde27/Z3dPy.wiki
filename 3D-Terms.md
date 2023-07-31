@@ -5,6 +5,8 @@ A normal is a vector where all axis are -1 to 1, indicating direction.
 
 A triangle's normal for example indicates the direction it's facing.
 
+Functions or parameters with direction or dir refer to a normal.
+
 <br>
 
 ## What is a Matrix?
