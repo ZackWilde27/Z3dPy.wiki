@@ -1,6 +1,6 @@
 # Z3dPy v0.3.0 Wiki
 
-Updated wiki counter: 2
+Updated wiki counter: 3
 
 ## Documentation
 
@@ -10,11 +10,11 @@ Updated wiki counter: 2
 
 ### Basics
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/3D-Terms">Terminology</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started - PyGame</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Getting Started - Tkinter</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/3D-Terms">3D Terminology</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Cameras">Cameras</a>
 
@@ -26,9 +26,11 @@ Updated wiki counter: 2
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Debug-Rastering">Debug Drawing</a>
+
 ### Features
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Layers">Layers</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPyFast">z3dpyfast</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flat-Lighting">Lighting</a>
 
@@ -36,29 +38,25 @@ Updated wiki counter: 2
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">Collisions</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Pixel-Shaders">Pixel Shaders</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Dupes">Dupes</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Trains">Trains</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Dupes">Dupes</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Animated-Meshes">Animated Meshes</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Particle-System">Particles</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Layers">Layers</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPyFast">Z3dpyFast</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Pipeline-Stages">Custom Pipeline Stages</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Debug-Rastering">Debug Drawing</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/RotTo()">RotTo</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Pixel-Shaders">Pixel Shaders</a>
 
 ### Misc
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Best-Practices">Best Practices</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Pipeline-Stages">Custom Pipeline Stages</a>
 
 <br>
 
