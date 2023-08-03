@@ -10,9 +10,9 @@ Functions or parameters with direction or dir refer to a normal.
 <br>
 
 ## What is a Matrix?
-A matrix is basically a list of lists, forming a grid of floats, which is multiplied to a vector by giving each axis it's own column.
+A matrix is basically a list of lists, forming a grid of floats, which is multiplied to a vector by giving each axis it's own row.
 
-Quite a lot of 3D math can be converted to this format, and you only need one MatrixMul function to handle it all. 
+Quite a lot of 3D math can be converted to this format, only needing one function to handle it.
 
 <br>
 
