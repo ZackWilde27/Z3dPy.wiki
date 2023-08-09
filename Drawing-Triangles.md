@@ -81,8 +81,22 @@ canvas.create_polygon([tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tr
 points = [Point(tri[0][0], tri[0][1]), Point(tri[1][0], tri[1][1]), Point(tri[2][0], tri[2][1])]
 
 triangle = Polygon(points)
-triangle.setFill('white')
+triangle.setFill(z3dpy.RGBToHex(z3dpy.TriGetColour(tri)))
 triangle.draw(win)
+```
+
+## Pyglet
+```python
+def on_draw():
+    myBatch = pyglet.graphics.Batch()
+    window.clear()
+
+    for tri in z3dpy.Raster():
+        pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], batch=myBatch)
+
+    myBatch.draw()
+
+
 ```
 
 ## 100% Manually
@@ -92,7 +106,8 @@ I've also got "raster" functions, which converts a triangle into either lines or
 for pixel in z3dpy.TriToPixels(tri):
     x = pixel[0]
     y = pixel[1]
-    # Now it can be drawn with anything
+
+# Or
 
 for line in z3dpy.TriToLines(tri):
     lineStart = line[0]
@@ -102,7 +117,6 @@ for line in z3dpy.TriToLines(tri):
     lineEnd = line[1]
     eX = lineEnd[0]
     eY = lineEnd[1]
-    # Same thing
         
 ```
 
