@@ -66,22 +66,26 @@ But, you may need to draw them manually, in which case:
 
 ## PyGame
 ```python
-white = (255, 255, 255)
+colour = z3dpy.TriGetColour(tri)
 
-pygame.draw.polygon(screen, white, [(tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1])])
+pygame.draw.polygon(screen, colour, [(tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1])])
 ```
 
 ## Tkinter
 ```python
-canvas.create_polygon([tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]], fill='white')
+colour = z3dpy.RGBToHex(z3dpy.TriGetColour(tri))
+
+canvas.create_polygon([tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]], fill=colour)
 ```
 
 ## Graphics.py
 ```python
+colour = z3dpy.RGBToHex(z3dpy.TriGetColour(tri))
+
 points = [Point(tri[0][0], tri[0][1]), Point(tri[1][0], tri[1][1]), Point(tri[2][0], tri[2][1])]
 
 triangle = Polygon(points)
-triangle.setFill(z3dpy.RGBToHex(z3dpy.TriGetColour(tri)))
+triangle.setFill(colour)
 triangle.draw(win)
 ```
 
