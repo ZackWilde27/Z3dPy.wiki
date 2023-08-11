@@ -24,8 +24,9 @@ zp.screenSize = (1280, 720)
 Next create a camera, with the desired location
 
 ```python
-# Create our camera (x, y, z)
-myCamera = zp.Cam(0, 0, 0)
+# Create a camera
+# Cam(vPos)
+myCamera = zp.Cam([0, 0, 0])
 ```
 
 Now load a mesh to draw, I'll use the built-in susanne.
@@ -94,8 +95,9 @@ pygame.init()
 screen = zp.PgScreen(1280, 720, "black", pygame)
 clock = pygame.time.Clock()
 
-# Create our camera (x, y, z)
-myCamera = zp.Cam(0, 0, 0)
+# Create a camera
+# Cam(vPos)
+myCamera = zp.Cam([0, 0, 0])
 
 # Use the LoadMesh function to load an OBJ file
 myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", [0, 0, 2])
