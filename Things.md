@@ -1,4 +1,4 @@
-# z3dpy.Thing(meshList, x, y, z)
+# z3dpy.Thing(meshList, vPos)
 
 Things are objects in the game world, have a list of meshes and can be given a hitbox/physics body.
 
@@ -8,7 +8,7 @@ Translation happens after rotation, so position offsets are in world space, not 
 
 ```python
 
-myThing = z3dpy.Thing([myMesh, myOtherMesh], 12.0, 45.0, 23.52)
+myThing = z3dpy.Thing([myMesh, myOtherMesh], [12.0, 45.0, 23.52])
 ```
 
 <br>
@@ -19,8 +19,8 @@ myThing = z3dpy.Thing([myMesh, myOtherMesh], 12.0, 45.0, 23.52)
 # LoadMesh(filename)
 myMesh = z3dpy.LoadMesh("z3dpy/mesh/susanne.obj")
 
-# Thing(meshList, x, y, z)
-myThing = z3dpy.Thing([myMesh], 1, 2, 3)
+# Thing(meshList, vPos)
+myThing = z3dpy.Thing([myMesh], [1, 2, 3])
 
 # ThingSetRot(thing, vector)
 z3dpy.ThingSetRot(myThing, [90, 0, 0])
@@ -38,7 +38,7 @@ sword_wood = z3dpy.LoadMesh("directory-to-obj.obj")
 z3dpy.MeshSetColour(sword_metal, [219, 219, 219])
 z3dpy.MeshSetColour(sword_wood, [190, 128, 82])
 
-sword = z3dpy.Thing([sword_metal, sword_wood], 0, 0, 0)
+sword = z3dpy.Thing([sword_metal, sword_wood], [0, 0, 0])
 
 ```
 
