@@ -12,7 +12,7 @@ canvas = tk.Canvas(width=1280, height=720, background="black")
 canvas.pack()
 ```
 
-In 0.2.6+ screenSize is now global instead of inside cameras.
+Set the render size to match the output screen
 
 ```python
 zp.screenSize = (1280, 720)
@@ -20,8 +20,8 @@ zp.screenSize = (1280, 720)
 
 Next create a camera, with the desired location.
 ```python
-# z3dpy.Cam(x, y, z)
-myCamera = zp.Cam(0, 0, 0)
+# z3dpy.Cam(vPos)
+myCamera = zp.Cam([0, 0, 0])
 ```
 
 Now load a mesh to draw, I'll use the built-in susanne.
@@ -91,8 +91,8 @@ root = tk.Tk()
 # TkScreen creates the canvas and sets the z3dpy screenSize at the same time
 canvas = zp.TkScreen(1280, 720, "black", tk)
 
-# z3dpy.Camera(x, y, z)
-myCamera = zp.Cam(0, 0, 0)
+# z3dpy.Cam(vPos)
+myCamera = zp.Cam([0, 0, 0])
 
 # Since the camera isn't going to move we can set the internal camera outside the loop
 zp.SetInternalCam(myCamera)
