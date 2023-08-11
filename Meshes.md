@@ -1,8 +1,8 @@
-# z3dpy.Mesh(triList, x, y, z)
+# z3dpy.Mesh(triList, vPos)
 
 ```python
-# Mesh(triTuple, x, y, z)
-myMesh = z3dpy.Mesh((thatTri, theOtherTri), 1.0, 2.0, 3.0)
+# Mesh(triTuple, vPos)
+myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
 
 # LoadMesh(filename, *vPos, *VScale)
 myMesh = z3dpy.LoadMesh("directory-to-obj.obj")
@@ -40,7 +40,7 @@ z3dpy.MeshSetColour(myMeshList[0], [255, 0, 0])
 z3dpy.MeshSetColour(myMeshList[1], [0, 255, 0])
 z3dpy.MeshSetColour(myMeshList[2], [0, 0, 255])
 
-myThing = z3dpy.Thing(myMeshList, 0, 0, 0)
+myThing = z3dpy.Thing(myMeshList, [0, 0, 0])
 ```
 
 <br>
