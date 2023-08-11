@@ -5,19 +5,19 @@ In this case, when I say Rastering I mean taking the 3D triangle and converting 
 Rastering can be done automatically with different functions depending on what you need.
 
 ```python
-for tri in Raster(*sortingMethod, *bReverseSort):
+for tri in Raster(*sortingMethod, *bReverse):
     # Raster the internal list of things
 
-for tri in CRaster(*sortingMethod, *bReverseSort):
+for tri in CRaster(*sortingMethod, *bReverse):
     # Raster the internal list of things using the C++ extension
 
-for tri in DebugRaster(*train, *sortingMethod, *bReverseSort):
+for tri in DebugRaster(*train, *sortingMethod, *bReverse, *clearRays):
     # Raster the internal list of things, as well as visualizing light sources, hitboxes, and other things.
 
 for tri in RasterMeshList(meshList, *sortingMethod, *bReverseSort):
     # Raster a list of meshes
 
-for tri in RasterThings(thingList, *emitterList, *sortingMethod, *bReverseSort):
+for tri in RasterThings(thingList, *emitterList, *sortingMethod, *bReverse):
     # Raster a list of things. Automatically renders static based on thing's isMovable
 ```
 
@@ -27,14 +27,14 @@ Each tri will have pre-calculated normals, and world-position. Colour and Id wil
 
 <br>
 
-## Sorting Method and bReverseSort
+## Sorting Method and bReverse
 
 Sorting method is the sort key, it takes a function. There are 3 built-in options:
 - triSortAverage
 - triSortClosest
 - triSortFurthest
 
-bReverseSort will reverse sorting. Should be True, except when using the pixel shaders.
+bReverse will reverse sorting. Should be True, except when using the pixel shaders.
 
 <br>
 
