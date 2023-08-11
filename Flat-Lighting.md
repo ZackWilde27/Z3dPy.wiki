@@ -15,8 +15,8 @@ myLight = z3dpy.Light_Point([0.0, 0.0, 0.0], 0.8, 5.0, (255, 0, 0))
 
 # or
 
-# Light_Sun(vDirection, FStrength, unused, *vColour)
-myLight = z3dpy.Light_Sun((0.0, 0.0, 1.0), 0.8, 0, (255, 0, 0))
+# Light_Sun(vRot, FStrength, unused, *vColour)
+myLight = z3dpy.Light_Sun((45.0, 0.0, 0.0), 0.8, 0, (255, 0, 0))
 
 
 z3dpy.lights.append(myLight)
