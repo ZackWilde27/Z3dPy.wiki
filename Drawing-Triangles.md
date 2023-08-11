@@ -19,8 +19,8 @@ z3dpy.PgDrawTriRGB(tri, [255, 212, 104], screen, pygame)
 # RGB, but converts 0-1 to 0-255
 z3dpy.PgDrawTriRGBF(tri, [1, 0.7, 0.5], screen, pygame)
 
-# Outline, using the specified colour (converts 0-1 to 0-255)
-z3dpy.PgDrawTriOutl(tri, [1, 0, 0], screen, pygame)
+# Outline, using the supplied colour
+z3dpy.PgDrawTriOutl(tri, [255, 0, 0], screen, pygame)
 
 # Shading, multiplies the triangle's colour with a float
 z3dpy.PgDrawTriS(tri, 0.8, screen, pygame)
@@ -42,7 +42,7 @@ z3dpy.TkDrawTriRGB(tri, [255, 0, 0], canvas)
 
 z3dpy.TkDrawTriRGBF(tri, [1, 0.7, 0.3], canvas)
 
-z3dpy.TkDrawTriOutl(tri, [1, 0, 0], canvas)
+z3dpy.TkDrawTriOutl(tri, [255, 0, 0], canvas)
 
 z3dpy.TkDrawTriS(tri, 0.8, canvas)
 
