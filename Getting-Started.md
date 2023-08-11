@@ -14,7 +14,7 @@ pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 ```
 
-In 0.2.6+, the screenSize is now global instead of inside cameras.
+First, set the render size to match the output screen
 
 ```python
 # Has to match the output screen
