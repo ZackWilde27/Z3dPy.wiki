@@ -28,7 +28,7 @@ Debug triangles have an id of -1, so drawing them differently can be done in 2 w
 for tri in z3dpy.DebugRaster():
     if z3dpy.TriGetId(tri) == -1:
         # Drawing debug things with a red outline
-        z3dpy.PgDrawTriOutl(tri, [1, 0, 0], screen, pygame)
+        z3dpy.PgDrawTriOutl(tri, [255, 0, 0], screen, pygame)
     else:
         # Everything else
         z3dpy.PgDrawTriFL(tri, screen, pygame)
@@ -40,7 +40,7 @@ Or if you already have a shader setup going, add a case for -1
 for tri in z3dpy.DebugRaster():
    match z3dpy.TriGetId(tri):
        case -1:
-           z3dpy.PgDrawTriOutl(tri, [1, 0, 0], screen, pygame)
+           z3dpy.PgDrawTriOutl(tri, [255, 0, 0], screen, pygame)
        case 0:
            # Flat Lit
            z3dpy.PgDrawTriFL(tri, screen, pygame)
@@ -50,11 +50,8 @@ for tri in z3dpy.DebugRaster():
        #...
 ```
 
-It will also draw a Train as a bunch of dots if given.
-
+DebugRaster() has a few optional parameters, including a train to draw, wether or not to clear the rays list after drawing, etc.
 ```python
-for tri in z3dpy.DebugRaster(myTrain):
-
-# If you don't have a train, put in [] to access other parameters
-for tri in z3dpy.DebugRaster([], z3dpy.triSortFurthest, False)
+# DebugRaster(*train, *sortingMethod, *bReverse, *clearRays)
+for tri in z3dpy.DebugRaster(myTrain, z3dpy.triSortAverage, True, False)
 ```
