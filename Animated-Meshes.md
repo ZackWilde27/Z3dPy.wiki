@@ -1,4 +1,4 @@
-# z3dpy.AniMesh(frameList, x, y, z)
+# z3dpy.AniMesh(frameList, vPos)
 
 <br>
 
@@ -19,7 +19,7 @@ To load these, call LoadAnimMesh() and remove the number from the name
 ```python
 myAnim = z3dpy.LoadAnimMesh("mesh/anim.obj")
 
-enemy = z3dpy.Thing([myAnim], 15, 30, 0)
+enemy = z3dpy.Thing([myAnim], [15, 30, 0])
 ```
 
 To get the animations to play, the frame counter needs to be incremented during the draw loop.
