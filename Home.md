@@ -1,6 +1,6 @@
 # Z3dPy v0.3.2 Wiki
 
-number of wiki updates: 0
+number of wiki updates: 1
 
 ## Documentation
 
