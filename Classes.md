@@ -100,7 +100,7 @@ print(myTriangle[0][2])
 
 <br>
 
-## z3dpy.Mesh(triangles, x, y, z)
+## z3dpy.Mesh(triangles, vPos)
 A mesh is composed of a list of triangles, and has it's own x, y, and z
 
 <br>
@@ -122,9 +122,9 @@ A mesh is composed of a list of triangles, and has it's own x, y, and z
 [7] is wether or not back-faces are culled.
 
 ```python
-# Mesh(triangleList, x, y, z)
+# Mesh(triangleList, vPos)
 # I'm not going to write it manually, just use the LoadMesh() function
-# LoadMesh(filename)
+# LoadMesh(filename, *vPos, *VScale)
 myMesh = z3dpy.LoadMesh("engine/mesh/plane.obj")
 
 myMesh[2][0] += 5
@@ -132,18 +132,6 @@ myMesh[3] = [255, 0, 0]
 ```
 <br>
 
-## z3dpy.Frame(tris, iNext, function)
-A Frame is a simplified mesh for animMeshes. Created automatically with LoadAniMesh()
-
-<br>
-
-[0] is the list of tris
-<br>
-[1] is the frame to jump to (-1 means no change)
-<br>
-[2] is the function that is performed on that frame
-
-<br>
 
 ## z3dpy.AniMesh(frames, x, y, z)
 an AniMesh is the same as a mesh except animated. Instead of a list of tris, it's a list of frames.
@@ -167,16 +155,16 @@ an AniMesh is the same as a mesh except animated. Instead of a list of tris, it'
 [7] is wether or not back-faces are culled
 
 ```python
-myAnimMesh = z3dpy.LoadAniMesh("directory-to-obj.obj")
+myAniMesh = z3dpy.LoadAniMesh("directory-to-obj.obj")
 
 # Setting location
-myAnimMesh[1] = [25, 30, 35]
+myAniMesh[1] = [25, 30, 35]
 
 # Setting colour
-myAnimMesh[3] = (255, 0, 0)
+myAniMesh[3] = (255, 0, 0)
 
 # Printing the frame that is jumped to after frame 4, or -1
-print(myAnimMesh[0][3][1])
+print(myAniMesh[0][3][1])
 ```
 
 <br>
@@ -185,7 +173,7 @@ print(myAnimMesh[0][3][1])
 
 <br>
 
-## z3dpy.Thing(meshList, x, y, z)
+## z3dpy.Thing(meshList, vPos)
 A Thing is what you would typically refer to as an object, it can have multiple meshes and supports collisions.
 
 Since meshes have their own pos and rot, think of it like a global and relative transform.
@@ -209,7 +197,7 @@ Since meshes have their own pos and rot, think of it like a global and relative 
 [7] is the user variable 
 
 ```python
-myThing = z3dpy.Thing([myMesh, myOtherMesh], 0.0, 0.0, 0.0)
+myThing = z3dpy.Thing([myMesh, myOtherMesh], [0.0, 0.0, 0.0])
 
 myThing[5] = False
 
@@ -300,7 +288,7 @@ z3dpy.AddDupe(thatTree, [8, 1, 2], [0, 60, 0])
 
 <br>
 
-## z3dpy.Cam(x, y, z, *width, *height)
+## z3dpy.Cam(vPos, *width, *height)
 Camera object, for rendering.
 
 <br>
@@ -321,9 +309,9 @@ Camera object, for rendering.
 <br>
 
 ```python
-myCamera = z3dpy.Cam(0, 0, 0)
+myCamera = z3dpy.Cam([0, 0, 0])
 
-myOtherCamera = z3dpy.Cam(5, 15, 25)
+myOtherCamera = z3dpy.Cam([5, 15, 25])
 
 # Cameras pointing at eachother
 myCamera[5] = myOtherCamera[1]
@@ -429,7 +417,7 @@ myLight[1] = [4.0, 5.0, 6.0]
 
 <br>
 
-## z3dpy.Light_Sun(vDirection, FStrength, fRadius, *vColour)
+## z3dpy.Light_Sun(vRot, FStrength, fRadius, *vColour)
 Sun Light
 
 [0] is type (1 for sun light)
@@ -448,7 +436,7 @@ Sun Light
 <br>
 
 ```python
-myLight = z3dpy.Light_Sun((0.0, 1.0, 1.0), 0.8, 0, (255, 0, 0))
+myLight = z3dpy.Light_Sun((45.0, 0.0, 0.0), 0.8, 0, (255, 0, 0))
 
 myLight[4] = (0, 0, 255)
 myLight[1] = [1.0, 0.5, 0.75]
