@@ -42,18 +42,16 @@ while True:
 
 ## AI
 
-Inspired by Doom, AI can be handled by setting functions and creating loop points.
+Instead of a built-in system for handling AI, I'd recommend using a match/case when going to increment, like so:
 
 ```python
-def AI():
-    if z3dpy.DistanceBetweenVectors(z3dpy.ThingGetPos(myCharacter), z3dpy.ThingGetPos(enemy)) < 1:
-        z3dpy.AnimMeshSetFrame(myAnim, 6)
-        # Your code here
+match z3dpy.MeshGetFrame(myAnim):
+    case 10:
+        # Creating a loop point at frame 10
+        z3dpy.MeshSetFrame(myAnim, 0)
+    case 5:
+        # Doing something on frame 5
+        MyFunction()
 
-z3dpy.AnimMeshSetFrameFunc(myAnim, 4, AI)
-
-# Frame 5 will loop back to 1, if AI didn't skip it.
-z3dpy.AnimMeshSetFrameNext(myAnim, 5, 1)
+z3dpy.MeshIncFrame(myAnim)
 ```
-
-I wrote this example assuming that frame 1-5 is a walk animation, and 6+ is an attack animation or something
