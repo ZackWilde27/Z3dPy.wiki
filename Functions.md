@@ -3,13 +3,13 @@ Table of Contents:
     - Universal
     - Triangles
     - Meshes
-    - AnimMeshes
     - Things
     - Lights
     - Rays
     - Emitters
     - Particles
     - Cameras
+    - Hits
 - Vector Functions
 - VectorUV Functions
 - Triangle Functions
@@ -246,40 +246,23 @@ sets wether or not back-faces are culled for this mesh
 
 <br>
 
-## AnimMeshes
-AnimMeshes are just meshes with some unique functions
+## MeshGetFrame(mesh) -> int
+returns the frame counter, or -1 for regular mesh
 
 <br>
 
-## AnimMeshGetFrame(animMesh) -> int
-returns the frame counter, the current frame being played
-
-<br>
-
-## AnimMeshSetFrame(animMesh, iFrame) -> void
+## MeshSetFrame(mesh, iFrame) -> void
 sets the frame counter
 
 <br>
 
-## AnimMeshIncFrame(animMesh) -> void
+## MeshIncFrame(animMesh) -> void
 increments the frame counter
 
 <br>
 
-## AnimMeshDecFrame(animMesh) -> void
+## MeshDecFrame(animMesh) -> void
 decrements the frame counter
-
-<br>
-
-## AnimMeshSetFrameFunc(animMesh, iFrame, function) -> void
-sets the function to be run on iFrame of animation
-
-<br>
-
-## AnimMeshSetFrameNext(animMesh, iFrame, iNext) -> void
-sets the frame that is played after iFrame
-
-used to create looping animations
 
 <br>
 
@@ -1029,6 +1012,37 @@ returns the user variable
 
 ## CamSetUserVar(camera, any) -> void
 sets the user variable of a camera
+
+<br>
+
+## Hits
+
+<br>
+
+## HitCheck(hit) -> bool
+returns wether or not it hit.
+
+and if so...
+
+<br>
+
+## HitPos(hit) -> vector
+returns the position of the hit
+
+<br>
+
+## HitDistance(hit) -> float
+returns the distance between the ray start and the hit
+
+<br>
+
+## HitNormal(hit) -> vector
+returns the normal of the triangle that was hit
+
+<br>
+
+## HitTriPos(hit) -> vector
+returns the world pos of the triangle that was hit
 
 <br><br>
 
