@@ -18,8 +18,8 @@ clock = pygame.time.Clock()
 
 zp.screenSize = (1280, 720)
 
-# Cam(x, y, z)
-myCamera = zp.Cam(0, 0, 3)
+# Cam(vPos)
+myCamera = zp.Cam([0, 0, 3])
 ```
 
 <br>
@@ -40,7 +40,7 @@ zp.MeshSetColour(birdBody, [255, 214, 91])
 zp.MeshSetColour(birdBeak, [255, 10, 18])
 
 # Group them into one Thing
-bird = zp.Thing([birdBody, birdBeak], 0, 0, 5)
+bird = zp.Thing([birdBody, birdBeak], [0, 0, 5])
 
 # Add the bird to render queue
 zp.AddThing(bird)
@@ -60,7 +60,7 @@ Now we define the rest of our objects
 
 planeMesh = zp.LoadMesh("plane.obj")
 
-plane = zp.Thing([planeMesh], 0, 5, 0)
+plane = zp.Thing([planeMesh], [0, 5, 0])
 
 zp.AddThing(plane)
 
@@ -74,7 +74,7 @@ zp.MeshSetRot(otherPipeMesh, [0, 0, 180])
 zp.MeshSetColour(pipeMesh, [0, 255, 0])
 zp.MeshSetColour(pipMesh, [0, 255, 0])
 
-pipe = zp.Thing([pipeMesh, otherPipeMesh], 10, 0, 5)
+pipe = zp.Thing([pipeMesh, otherPipeMesh], [10, 0, 5])
 
 zp.AddThing(pipe)
 
@@ -110,7 +110,7 @@ while True:
         # DrawTriS() will multiply the tri's colour with the float to "shade" the triangle.
         normal = zp.TriGetNormal(tri)
         # Averaging the normal facing towards the camera, and facing up, so it's like an angled light source
-        zp.PgDrawTriS(tri, (normal[2] + normal[1]) / 2, screen, pygame)
+        zp.PgDrawTriS(tri, (-normal[2] + -normal[1]) / 2, screen, pygame)
 
     # Update display
     pygame.display.flip()
@@ -160,7 +160,7 @@ pygame.init()
 screen = zp.PgScreen(1280, 720, "#88E5FF", pygame)
 clock = pygame.time.Clock()
 
-myCamera = zp.Camera(0, 0, 0)
+myCamera = zp.Camera([0, 0, 0])
 
 # Use the LoadMesh function to load an OBJ file
 birdBody = zp.LoadMesh("mesh/bird.obj")
@@ -171,7 +171,7 @@ zp.MeshSetColour(birdBody, [255, 214, 91])
 zp.MeshSetColour(birdBeak, [255, 10, 18])
 
 # Group them into one Thing
-bird = zp.Thing([birdBody, birdBeak], 0, 0, 5)
+bird = zp.Thing([birdBody, birdBeak], [0, 0, 5])
 
 zp.AddThing(bird)
 
@@ -181,7 +181,7 @@ zp.ThingSetupPhysics(bird)
 
 planeMesh = zp.LoadMesh("plane.obj")
 
-plane = zp.Thing([planeMesh], 0, 5, 0)
+plane = zp.Thing([planeMesh], [0, 5, 0])
 
 zp.AddThing(plane)
 
@@ -195,7 +195,7 @@ zp.MeshSetRot(otherPipeMesh, [0, 0, 180])
 zp.MeshSetColour(pipeMesh, [0, 255, 0])
 zp.MeshSetColour(pipMesh, [0, 255, 0])
 
-pipe = zp.Thing([pipeMesh, otherPipeMesh], 10, 0, 5)
+pipe = zp.Thing([pipeMesh, otherPipeMesh], [10, 0, 5])
 
 zp.AddThing(pipe)
 
@@ -249,7 +249,7 @@ while not done:
     for tri in zp.Raster():
 
         normal = zp.TriGetNormal(tri)
-        zp.PgDrawTriS(tri, (normal[2] + normal[1]) / 2, screen, pygame)
+        zp.PgDrawTriS(tri, (-normal[2] + -normal[1]) / 2, screen, pygame)
 
     # Update display
     pygame.display.flip()
