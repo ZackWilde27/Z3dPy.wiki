@@ -106,14 +106,9 @@ def on_draw():
 ```python
 with self.canvas.before:
     for tri in zp.RasterThings([myThing]):
-        lines = ()
         col = zp.VectorMulF(zp.TriGetNormal(tri), -1)
-        Color(col[0], col[1], col[2], 1, mode='rgba')
-        # There's probably a better way to do this
-        # Convert from groups of lines to a sequence of points
-        for line in zp.TriToLines(tri):
-            lines += line
-        Line(points=lines)
+        kivy.graphics.Color(col[0], col[1], col[2], 1, mode='rgba')
+        kivy.graphics.Triangle(points=(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]))
 ```
 
 ## 100% Manually
