@@ -2,7 +2,7 @@ I recommend PyGame since it's faster at drawing, but to use Tkinter:
 
 # Getting Started
 
-We'll import the library and use Tkinter for our screen.
+I'll import the library and use Tkinter for the screen.
 ```python
 import tkinter as tk
 import z3dpy as zp
