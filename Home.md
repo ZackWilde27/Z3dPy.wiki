@@ -16,7 +16,7 @@ number of wiki updates: 1
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Getting Started - Tkinter</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-%E2%80%90-Pyglet">Getting Started - Pyglet</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-Pyglet">Getting Started - Pyglet</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Cameras">Cameras</a>
 
