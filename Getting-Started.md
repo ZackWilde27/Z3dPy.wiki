@@ -2,7 +2,7 @@
 
 ![example](https://user-images.githubusercontent.com/115175938/235257884-063d22ae-835d-45e8-8036-5a4bb22a548c.gif)
 
-We'll import the engine and use pygame for our screen.
+I'll import the engine and use PyGame for the screen.
 
 ```python
 import z3dpy as zp
