@@ -90,7 +90,7 @@ for line in z3dpy.TriToLines(tri):
 
 <br>
 
-But most 2D libraries have built-in triangle support:
+But a lot of libraries have built-in triangle support:
 
 ## PyGame
 ```python
