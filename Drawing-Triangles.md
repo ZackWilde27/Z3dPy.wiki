@@ -1,6 +1,7 @@
 # Built-In
 
 <br>
+
 Once you've got your rastered triangles:
 ```python
 for tri in z3dpy.Raster():
@@ -67,6 +68,8 @@ These show off the speed of Python, or should I say lack thereof
 
 # Manually
 
+Most 2D libraries have a way of drawing triangles natively:
+
 ## PyGame
 ```python
 for tri in z3dpy.Raster():
@@ -75,13 +78,39 @@ for tri in z3dpy.Raster():
     pygame.draw.polygon(screen, colour, [(tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1])])
 ```
 
+<br>
+
+## Pyglet
+```python
+def on_draw():
+
+    triangles = [pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], color=z3dpy.TriGetColour(tri), batch=myBatch) for tri in z3dpy.Raster()]
+
+    myWindow.clear()
+    myBatch.draw()
+```
+
+<br>
+
 ## Tkinter
 ```python
 for tri in z3dpy.Raster():
     colour = z3dpy.RGBToHex(z3dpy.TriGetColour(tri))
-
     canvas.create_polygon([tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]], fill=colour)
 ```
+
+<br>
+
+## Kivy
+```python
+with self.canvas.before:
+    for tri in z3dpy.Raster():
+        colour = z3dpy.TriGetColour(tri)
+        kivy.graphics.Color(colour[0], colour[1], colour[2], 1, mode='rgba')
+        kivy.graphics.Triangle(points=(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]))
+```
+
+<br>
 
 ## Graphics.py
 ```python
@@ -95,27 +124,11 @@ for tri in z3dpy.Raster():
     triangle.draw(win)
 ```
 
-## Pyglet
-```python
-def on_draw():
-
-    triangles = [pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], color=z3dpy.TriGetColour(tri), batch=myBatch) for tri in z3dpy.Raster()]
-
-    myWindow.clear()
-    myBatch.draw()
-```
-
-## Kivy
-```python
-with self.canvas.before:
-    for tri in zp.RasterThings([myThing]):
-        col = zp.VectorMulF(zp.TriGetNormal(tri), -1)
-        kivy.graphics.Color(col[0], col[1], col[2], 1, mode='rgba')
-        kivy.graphics.Triangle(points=(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]))
-```
+<br>
 
 ## 100% Manually
-I've also got "raster" functions, which converts a triangle into either lines or pixels.
+
+For other use-cases, there's TriToPixels() or TriToLines()
 
 ```python
 for pixel in z3dpy.TriToPixels(tri):
