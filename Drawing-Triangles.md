@@ -68,7 +68,29 @@ These show off the speed of Python, or should I say lack thereof
 
 # Manually
 
-Most 2D libraries have a way of drawing triangles natively:
+If your drawing method only supports pixels or lines, there's TriToPixels() or TriToLines()
+
+```python
+for pixel in z3dpy.TriToPixels(tri):
+    x = pixel[0]
+    y = pixel[1]
+
+# Or
+
+for line in z3dpy.TriToLines(tri):
+    lineStart = line[0]
+    sX = lineStart[0]
+    sY = lineStart[1]
+
+    lineEnd = line[1]
+    eX = lineEnd[0]
+    eY = lineEnd[1]
+        
+```
+
+<br>
+
+But most 2D libraries have built-in triangle support:
 
 ## PyGame
 ```python
@@ -126,25 +148,5 @@ for tri in z3dpy.Raster():
 
 <br>
 
-## 100% Manually
 
-For other use-cases, there's TriToPixels() or TriToLines()
-
-```python
-for pixel in z3dpy.TriToPixels(tri):
-    x = pixel[0]
-    y = pixel[1]
-
-# Or
-
-for line in z3dpy.TriToLines(tri):
-    lineStart = line[0]
-    sX = lineStart[0]
-    sY = lineStart[1]
-
-    lineEnd = line[1]
-    eX = lineEnd[0]
-    eY = lineEnd[1]
-        
-```
 
