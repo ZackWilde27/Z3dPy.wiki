@@ -94,7 +94,7 @@ The Y is flipped, causing everything to be upside down, but it works
 ```python
 def on_draw():
 
-    triangles = [pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], batch=myBatch) for tri in z3dpy.Raster()]
+    triangles = [pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], color=z3dpy.TriGetColour(tri), batch=myBatch) for tri in z3dpy.Raster()]
 
     myWindow.clear()
 
