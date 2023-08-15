@@ -90,13 +90,13 @@ triangle.draw(win)
 ```
 
 ## Pyglet
+The Y is flipped, causing everything to be upside down, but it works
 ```python
 def on_draw():
-    myBatch = pyglet.graphics.Batch()
-    window.clear()
 
-    for tri in z3dpy.Raster():
-        pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], batch=myBatch)
+    triangles = [pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], batch=myBatch) for tri in z3dpy.Raster()]
+
+    myWindow.clear()
 
     myBatch.draw()
 
