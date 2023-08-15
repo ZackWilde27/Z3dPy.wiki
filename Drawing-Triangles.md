@@ -66,27 +66,30 @@ But, you may need to draw them manually, in which case:
 
 ## PyGame
 ```python
-colour = z3dpy.TriGetColour(tri)
+for tri in z3dpy.Raster():
+    colour = z3dpy.TriGetColour(tri)
 
-pygame.draw.polygon(screen, colour, [(tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1])])
+    pygame.draw.polygon(screen, colour, [(tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1])])
 ```
 
 ## Tkinter
 ```python
-colour = z3dpy.RGBToHex(z3dpy.TriGetColour(tri))
+for tri in z3dpy.Raster():
+    colour = z3dpy.RGBToHex(z3dpy.TriGetColour(tri))
 
-canvas.create_polygon([tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]], fill=colour)
+    canvas.create_polygon([tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]], fill=colour)
 ```
 
 ## Graphics.py
 ```python
-colour = z3dpy.RGBToHex(z3dpy.TriGetColour(tri))
+for tri in z3dpy.Raster():
+    colour = z3dpy.RGBToHex(z3dpy.TriGetColour(tri))
 
-points = [Point(tri[0][0], tri[0][1]), Point(tri[1][0], tri[1][1]), Point(tri[2][0], tri[2][1])]
+    points = [Point(tri[0][0], tri[0][1]), Point(tri[1][0], tri[1][1]), Point(tri[2][0], tri[2][1])]
 
-triangle = Polygon(points)
-triangle.setFill(colour)
-triangle.draw(win)
+    triangle = Polygon(points)
+    triangle.setFill(colour)
+    triangle.draw(win)
 ```
 
 ## Pyglet
@@ -96,10 +99,21 @@ def on_draw():
     triangles = [pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], color=z3dpy.TriGetColour(tri), batch=myBatch) for tri in z3dpy.Raster()]
 
     myWindow.clear()
-
     myBatch.draw()
+```
 
-
+## Kivy
+```python
+with self.canvas.before:
+    for tri in zp.RasterThings([myThing]):
+        lines = ()
+        col = zp.VectorMulF(zp.TriGetNormal(tri), -1)
+        Color(col[0], col[1], col[2], 1, mode='rgba')
+        # There's probably a better way to do this
+        # Convert from groups of lines to a sequence of points
+        for line in zp.TriToLines(tri):
+            lines += line
+        Line(points=lines)
 ```
 
 ## 100% Manually
