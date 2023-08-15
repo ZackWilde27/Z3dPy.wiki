@@ -28,6 +28,7 @@ Next create a camera, with the desired location.
 ```python
 # z3dpy.Cam(vPos)
 myCamera = zp.Cam([0, 0, 0])
+# Vectors are lists: [x, y, z]
 ```
 
 Now load a mesh to draw, I'll use the built-in susanne.
