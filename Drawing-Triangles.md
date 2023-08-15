@@ -1,3 +1,6 @@
+# Built-In
+
+<br>
 Once you've got your rastered triangles:
 ```python
 for tri in z3dpy.Raster():
@@ -62,7 +65,7 @@ These show off the speed of Python, or should I say lack thereof
 
 <br>
 
-Drawing Manually:
+# Manually
 
 ## PyGame
 ```python
