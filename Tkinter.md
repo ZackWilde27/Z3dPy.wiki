@@ -1,4 +1,4 @@
-I recommend PyGame since it's much faster at drawing, but Tkinter works just fine.
+I recommend PyGame since it's faster at drawing, but to use Tkinter:
 
 # Getting Started
 
