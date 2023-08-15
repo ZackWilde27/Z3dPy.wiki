@@ -2,7 +2,7 @@ I recommend PyGame since it's faster at drawing, but to use Pyglet:
 
 # Getting Started
 
-We'll import the library and use Pyglet for our screen.
+I'll import the library and use Pyglet for the screen.
 ```python
 import pyglet
 import z3dpy as zp
