@@ -62,7 +62,7 @@ These show off the speed of Python, or should I say lack thereof
 
 <br>
 
-But, you may need to draw them manually, in which case:
+Drawing Manually:
 
 ## PyGame
 ```python
