@@ -91,6 +91,8 @@ root = tk.Tk()
 # TkScreen creates the canvas and sets the z3dpy screenSize at the same time
 canvas = zp.TkScreen(1280, 720, "black", tk)
 
+zp.screenSize(1280, 720)
+
 # z3dpy.Cam(vPos)
 myCamera = zp.Cam([0, 0, 0])
 
