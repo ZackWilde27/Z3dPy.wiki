@@ -90,7 +90,6 @@ triangle.draw(win)
 ```
 
 ## Pyglet
-The Y is flipped, causing everything to be upside down, but it works
 ```python
 def on_draw():
 
