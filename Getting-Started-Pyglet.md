@@ -59,11 +59,11 @@ myBatch.draw()
 
 In this case, I want the colour of the triangle to represent it's normal value:
 
-Convert the 0-1 normal to colour 0-255 and flip it by using a VectorMulF(, -255).
+- Convert the 0-1 normal to colour 0-255 and flip it by using a VectorMulF(, -255).
 
-Pyglet only accepts integer values, so a VectorFloor() is needed as well
+- Pyglet only accepts integer values, so a VectorFloor() is needed as well
 
-Also, values below -1 are absolute'd, so a VectorMax(, 0) needs to wrap the whole thing.
+- ## Also, values below 0 are absolute'd, so a VectorMaxF(, 0) needs to wrap the whole thing.
 
 ```python
 color=zp.VectorMaxF(zp.VectorFloor(zp.VectorMulF(zp.TriGetNormal(tri), -255)))
