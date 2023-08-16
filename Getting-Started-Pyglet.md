@@ -63,7 +63,7 @@ In this case, I want the colour of the triangle to represent it's normal value:
 
 - Pyglet only accepts integer values, so a VectorFloor() is needed as well
 
-- ## Also, values below 0 are absolute'd, so a VectorMaxF(, 0) needs to wrap the whole thing.
+- Also, values below 0 are absolute'd, so a VectorMaxF(, 0) needs to wrap the whole thing.
 
 ```python
 color=zp.VectorMaxF(zp.VectorFloor(zp.VectorMulF(zp.TriGetNormal(tri), -255)))
