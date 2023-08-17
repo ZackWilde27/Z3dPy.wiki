@@ -1,8 +1,12 @@
-z3dpyfast is a C++ extension to speed up complex math functions
+Z3dPy includes a C++ extension to speed up the complicated functions.
 
 <br>
 
 ## Installing
+
+If you downloaded -win.zip or -deb.zip from the releases, z3dpyfast is already installed.
+
+or
 
 In the zpfast folder, find the version for your OS and copy it to the root folder, alongside z3dpy.py (From the repo it's the z3dpyfast folder)
 
