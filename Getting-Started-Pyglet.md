@@ -66,7 +66,7 @@ In this case, I want the colour of the triangle to represent it's normal value:
 - Also, values below 0 are absolute'd, so a VectorMaxF(, 0) needs to wrap the whole thing.
 
 ```python
-color=zp.VectorMaxF(zp.VectorFloor(zp.VectorMulF(zp.TriGetNormal(tri), -255)))
+color=zp.VectorMaxF(zp.VectorFloor(zp.VectorMulF(zp.TriGetNormal(tri), -255)), 0)
 ```
 
 <br>
@@ -82,7 +82,7 @@ def on_draw:
     screen.clear()
 
     # Render 3D
-    triangles = [pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], color=zp.VectorMaxF(zp.VectorFloor(zp.VectorMulF(zp.TriGetNormal(tri), -255))), batch=myBatch) for tri in zp.RasterMeshList(myMesh)]
+    triangles = [pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], color=zp.VectorMaxF(zp.VectorFloor(zp.VectorMulF(zp.TriGetNormal(tri), -255)), 0), batch=myBatch) for tri in zp.RasterMeshList(myMesh)]
 
 
     # Update display afterwards
@@ -125,7 +125,7 @@ def on_draw:
     screen.clear()
 
     # Render 3D
-    triangles = [pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], color=zp.VectorMaxF(zp.VectorFloor(zp.VectorMulF(zp.TriGetNormal(tri), -255))), batch=myBatch) for tri in zp.RasterMeshList(myMesh)]
+    triangles = [pyglet.shapes.Triangle(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1], color=zp.VectorMaxF(zp.VectorFloor(zp.VectorMulF(zp.TriGetNormal(tri), -255)), 0), batch=myBatch) for tri in zp.RasterMeshList(myMesh)]
 
     # Update display afterwards
     myBatch.draw()
