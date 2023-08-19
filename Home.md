@@ -100,3 +100,5 @@ number of wiki updates: 3
 
 
 * The pixel shaders' UV works fine with the built-in uvpln.obj, but seems to have problems outside that. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/aa305b2e-c039-4971-840f-84a31090663d)
+
+* The error message when internal camera isn't set no longer shows, the reason for crashing may not be clear. ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a0b09a29-711f-4f98-b394-6a2e4b48ec90)
