@@ -10,8 +10,6 @@ number of wiki updates: 3
 
 ### Basics
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/3D-Terms">Terminology</a>
-
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started - PyGame</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Getting Started - Tkinter</a>
