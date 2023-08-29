@@ -18,7 +18,7 @@ Set the render size to match the output screen
 zp.screenSize = (screen.width, screen.height)
 ```
 
-Pyglet's Y is the right-way-up, so the image will be upside down. This will have to be accounted for.
+Pyglet's Y is the right-way-up, so the image will be upside down. To fix this:
 ```python
 # Negate both the FOV, and aspect ratio
 zp.FindHowVars(-90, -(screen.height/screen.width))
