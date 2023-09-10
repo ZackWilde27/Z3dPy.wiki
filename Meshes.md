@@ -1,20 +1,29 @@
 # z3dpy.Mesh(triList, vPos)
 
 ```python
-# Mesh(triTuple, vPos)
 myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
-
-# LoadMesh(filename, *vPos, *VScale)
-myMesh = z3dpy.LoadMesh("directory-to-obj.obj")
 ```
 
-Meshes contain all the triangles that make up an object, as well as storing it's own information.
+Meshes contain all the triangles that make up an object, as well as storing some extra information, like colour.
+
+<br>
+
+## LoadMesh
+
+To load a mesh from an OBJ file, use LoadMesh()
+```python
+# LoadMesh(filename, *vPos, *VScale)
+myMesh = z3dpy.LoadMesh("directory-to-obj.obj", [0.0, 0.0, 0.0], [1.0, 1.0, 1.0])
+```
+
+- N-gons are triangulated automatically
+- UVs are supported, kinda.
 
 <br>
 
 ## Colour
 
-Tris have the colour of the mesh they came from.
+Each mesh has it's own colour. To make objects with multiple colours, separate them into pieces to be coloured separately.
 
 ```python
 z3dpy.MeshSetColour(myMesh, [255, 0, 0])
@@ -34,11 +43,7 @@ If materials are exported with your OBJ, LoadMesh() will separate each material 
 
 ```python
 myMeshList = z3dpy.LoadMesh("dir-to-obj-with-mat.obj")
-
-# LoadMesh() reads the mtl file, but to change colours:
-z3dpy.MeshSetColour(myMeshList[0], [255, 0, 0])
-z3dpy.MeshSetColour(myMeshList[1], [0, 255, 0])
-z3dpy.MeshSetColour(myMeshList[2], [0, 0, 255])
+# LoadMesh automatically colours the meshes based on the mtl file
 
 myThing = z3dpy.Thing(myMeshList, [0, 0, 0])
 ```
@@ -59,7 +64,6 @@ zp.MeshSetId(myMesh, 2)
 for tri in z3dpy.RasterMeshList([myMesh]):
     print(z3dpy.TriGetId(tri))
 
-    # Drawing certain things differently can be done like so:
     match z3dpy.TriGetId(tri):
         case 0:
             # Dynamic Flat Lighting
