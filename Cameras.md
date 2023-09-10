@@ -10,7 +10,7 @@ Camera rotation is determined by it's target and up vector. The rot parameter ha
 
 ## Targets
 
-If you want a first person camera, use CamSetTargetFP(camera) or CamSetTargetDir(camera, vector)
+If you want a first person camera, use CamSetTargetFP(camera) or CamSetTargetDir(camera, normal)
 
 If you want a third person camera, use CamSetTargetLoc(camera, vector)
 
