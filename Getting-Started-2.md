@@ -63,9 +63,9 @@ pipeMesh = zp.LoadMesh("pipe.obj")
 otherPipeMesh = zp.LoadMesh("pipe.obj")
 zp.MeshSetRot(otherPipeMesh, [0, 0, 180])
 
-# Setting the colour to green
+# Setting colour
 zp.MeshSetColour(pipeMesh, [0, 255, 0])
-zp.MeshSetColour(pipMesh, [0, 255, 0])
+zp.MeshSetColour(otherPipeMesh, [0, 255, 0])
 
 pipe = zp.Thing([pipeMesh, otherPipeMesh], [10, 0, 5])
 
