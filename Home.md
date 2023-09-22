@@ -1,7 +1,5 @@
 # Z3dPy v0.3.2 Wiki
 
-number of wiki updates: 3
-
 ## Documentation
 
 ### Legend:
