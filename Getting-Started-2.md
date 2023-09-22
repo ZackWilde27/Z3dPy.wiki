@@ -51,6 +51,8 @@ To enable physics for our bird, give it a physics body with:
 zp.ThingSetupPhysics(bird)
 ```
 
+<br>
+
 Now we define the rest of our objects
 
 ```python
@@ -83,6 +85,8 @@ def ResetPipePair(z):
 ResetPipePair(-1)
 ```
 
+<br>
+
 Now for the draw loop, using the Raster() function, making sure to include HandlePhysicsFloor() for our bird.
 
 The location of this loop and how you draw the triangle will depend on the module that handles the screen. For PyGame, it's a while True with pygame.draw.polygon().
@@ -113,6 +117,10 @@ while True:
     pygame.display.flip()
 
 ```
+
+<br>
+
+
 Inside this loop, before rendering the screen, we need to add game logic.
 
 First of course, a jump button for the bird.
