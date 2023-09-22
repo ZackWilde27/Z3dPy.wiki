@@ -14,10 +14,9 @@ So, set up a project like normal, except we'll need random.
 import z3dpy as zp
 import random as rand
 
-zp.screenSize = (1280, 720)
-
-# Cam(vPos)
 myCamera = zp.Cam([0, 0, 3])
+
+zp.screenSize = (1280, 720)
 ```
 
 <br>
@@ -39,10 +38,6 @@ zp.MeshSetColour(birdBeak, [255, 10, 18])
 
 # Group them into one Thing
 bird = zp.Thing([birdBody, birdBeak], [0, 0, 5])
-
-# Add the bird to render queue
-zp.AddThing(bird)
-
 ```
 
 To enable physics for our bird, give it a physics body with:
@@ -105,7 +100,7 @@ while True:
     zp.SetInternalCam(myCamera)
     
     # Draw the screen
-    for tri in zp.Raster():
+    for tri in zp.RasterThings([bird, plane, pipe]):
 
         normal = zp.TriGetNormal(tri)
         # Taking the facing direction of the triangle and averaging y and z, so it's like an angled light source
