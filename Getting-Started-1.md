@@ -119,7 +119,7 @@ screen = pygame.display.set_mode((1280, 720))
 myCamera = zp.Cam([0, 0, 0])
 
 # Use the LoadMesh function to load an OBJ file
-myMesh = zp.LoadMesh("z3dpy/mesh/susanne.obj", [0, 0, 2])
+myMesh = zp.LoadMesh("z3dpy/mesh/suzanne.obj", [0, 0, 2])
 
 zp.SetInternalCam(myCamera)
 
