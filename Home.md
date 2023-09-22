@@ -6,13 +6,13 @@
 - Parameters marked with a * are optional
 - Most arguments have a letter denoting type, capitals mean normalized.
 
+<br>
+
 ### Basics
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started">Getting Started - PyGame</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-1">Making a Basic Scene</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Tkinter">Getting Started - Tkinter</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-Pyglet">Getting Started - Pyglet</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-2">Making a Basic Game</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Cameras">Cameras</a>
 
@@ -25,6 +25,8 @@
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Debug-Rastering">Debug Drawing</a>
+
+<br>
 
 ### Features
 
@@ -48,21 +50,17 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Layers">Layers</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Pipeline-Stages">Custom Pipeline Stages</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Pixel-Shaders">Pixel Shaders</a>
 
+<br>
+
 ### Misc
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Best-Practices">Best Practices</a>
-
-<br>
-
-## Examples
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Flappy-Bird-Demo">Flappy Bird Demo</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a>
 
 <br>
 
