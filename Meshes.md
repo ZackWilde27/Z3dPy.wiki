@@ -57,7 +57,7 @@ Meshes also have their own id, which is copied to the triangles, meant for shade
 When drawing Things, each mesh's id is used, not the Thing's id.
 
 ```python
-zp.MeshSetId(myMesh, 2)
+z3dpy.MeshSetId(myMesh, 2)
 
 # Then...
 
