@@ -93,8 +93,6 @@ myCamera = zp.Cam([0, 0, 0], 1920, 1080)
 
 By default, the near clipping distance is 0.1, and the far clipping distance is 1500, but these can all be changed:
 ```python
-# Function Version:
-
 z3dpy.CamSetNCl(myCamera, 0.5)
 z3dpy.CamSetFCl(myCamera, 1200)
 
