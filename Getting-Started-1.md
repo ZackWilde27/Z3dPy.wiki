@@ -37,11 +37,14 @@ zp.screenSize = (1280, 720)
 Now load a mesh to draw, I'll use the built-in suzanne* monkey.
 
 ```python
-# Use the LoadMesh function to load an OBJ file (filename, *vPos, *VScale)
+# Use the LoadMesh function to load an OBJ file
+# LoadMesh(filename, *vPos, *VScale)
 myMesh = zp.LoadMesh("z3dpy/mesh/suzanne.obj", [0, 0, 2])
 # Z is forward in this case, so it's placed in front of the camera
 ```
 *\* I thought it was 'susanne' for the longest time, whoops*
+
+For games you'll need to turn these Meshes into Things, but I'll be going over that in Getting Started 2
 
 <br>
 
@@ -49,8 +52,6 @@ Rendering in Z3dPy is done in 3 steps:
 - Set the internal camera
 - Rastering
 - Drawing
-
-Rastering and Drawing have <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">many different functions</a> for certain use-cases
 
 ```python
 # Set the internal camera
@@ -112,12 +113,9 @@ import pygame
 
 # Just some PyGame stuff
 pygame.init()
-# PgScreen sets the display mode and z3dpy screenSize at the same time
-screen = zp.PgScreen(1280, 720, "black", pygame)
-clock = pygame.time.Clock()
+screen = pygame.display.set_mode((1280, 720))
 
 # Create a camera
-# Cam(vPos)
 myCamera = zp.Cam([0, 0, 0])
 
 # Use the LoadMesh function to load an OBJ file
@@ -134,8 +132,8 @@ while True:
     screen.fill("black")
     
     for tri in zp.RasterMeshList([myMesh]):
-
-        zp.PgDrawTriRGBF(tri, zp.TriGetNormal(tri), screen, pygame)
+        colour = zp.VectorMax(zp.VectorMulF(zp.TriGetNormal(tri), -255), 0)
+        pygame.draw.polygon(mySurface, colour, (tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))
 
     pygame.display.flip()
     
