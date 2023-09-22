@@ -44,7 +44,7 @@ myMesh = zp.LoadMesh("z3dpy/mesh/suzanne.obj", [0, 0, 2])
 ```
 *\* I thought it was 'susanne' for the longest time, whoops*
 
-For games you'll need to turn these Meshes into Things, but I'll be going over that in Getting Started 2
+For games you'll need to turn these Meshes into Things, but I'll be going over that in <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-2">Making a Basic Game</a>
 
 <br>
 
