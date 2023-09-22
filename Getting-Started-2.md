@@ -85,7 +85,7 @@ ResetPipePair(-1)
 
 Now for the draw loop, using the Raster() function, making sure to include HandlePhysicsFloor() for our bird.
 
-The location of this loop will depend on how you draw the screen, for PyGame, it's just a while True.
+The location of this loop and how you draw the triangle will depend on the module that handles the screen. For PyGame, it's a while True with pygame.draw.polygon().
 
 ```python
 # Raster Loop
