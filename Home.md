@@ -8,10 +8,6 @@
 
 <br>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/My-Screen-Is-Flipped">My Screen is Upside-Down</a>
-
-<br>
-
 ### Basics
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-1">Making a Basic Scene</a>
@@ -29,6 +25,8 @@
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles">Drawing Triangles</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Debug-Rastering">Debug Drawing</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/My-Screen-Is-Flipped">My Screen is Upside-Down</a>
 
 <br>
 
