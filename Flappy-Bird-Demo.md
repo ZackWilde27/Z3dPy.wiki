@@ -1,4 +1,4 @@
-I wrote a flappy bird game as a test of the engine, so I'll go through the code here. The final script can be found in the examples folder.
+I wrote a flappy bird clone as a test of the engine, so I'll go through the code here. The final script can be found in the examples folder.
 
 ![bird](https://user-images.githubusercontent.com/115175938/235061670-09c9c458-cecc-457f-8ff2-cdd33f3a8b11.gif)
 
