@@ -57,8 +57,6 @@ planeMesh = zp.LoadMesh("plane.obj")
 
 plane = zp.Thing([planeMesh], [0, 5, 0])
 
-zp.AddThing(plane)
-
 # Pipe
 
 pipeMesh = zp.LoadMesh("pipe.obj")
@@ -70,8 +68,6 @@ zp.MeshSetColour(pipeMesh, [0, 255, 0])
 zp.MeshSetColour(pipMesh, [0, 255, 0])
 
 pipe = zp.Thing([pipeMesh, otherPipeMesh], [10, 0, 5])
-
-zp.AddThing(pipe)
 
 # Pipe Pair
 def ResetPipePair(z):
