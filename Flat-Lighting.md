@@ -29,6 +29,58 @@ z3dpy.worldColour = (0.1, 0.2, 0.3)
 
 <br>
 
+## Baking
+
+If there are Things that won't move, lighting can be baked to get the same look for cheap.
+
+Call BakeLighting() after creating the lights
+```python
+zp.lights.append(myLight)
+
+z3dpy.BakeLighting()
+
+# or
+
+# BakeLighting(thingList, *bExpensive, *lightList, *shadowcasters)
+z3dpy.BakeLighting([myThing, myOtherThing], False, [myLight])
+```
+
+<br>
+
+* bExpensive
+
+
+
+Wether or not to cast rays and check for collisions to create shadows (although it's flat-lit so results will be mixed)
+
+<br>
+
+* lightList
+
+
+
+The list of lights being taken into account. By default, it's the z3dpy.lights list.
+
+<br>
+
+* shadowcasters
+
+
+The list of Things to check against shadow rays. Not used if bExpensive is False, by default it's the same as thingList
+
+<br>
+
+```python
+
+# BakeLighting(*thingList, *bExpensive, *lightList, *shadowcasters)
+z3dpy.BakeLighting([myThing, myOtherThing], True, [myLight], [myOtherThing])
+
+```
+
+Keep in mind, flat-lit shadows may look strange in certain cases.
+
+<br>
+
 ## Drawing
 
 When drawing tris, use DrawTriFL() or DrawTriFLB()
@@ -45,40 +97,6 @@ for tri in z3dpy.Raster():
 
 <br>
 
-## Baking
-
-If there are Things that won't move, lighting can be baked to get the same look for cheap.
-
-Call BakeLighting() after creating the lights
-```python
-zp.lights.append(myLight)
-
-z3dpy.BakeLighting()
-
-# By default, BakeLighting() bake everything in all layers, using CheapLighting(), with the internal light list, using the whole thingList as shadowcasters,
-# but this can be customized
-
-# BakeLighting(thingList, *bExpensive, *lightList, *shadowcasters)
-z3dpy.BakeLighting([myThing, myOtherThing], False, [myLight])
-```
-
-<br>
-
-BakeLighting() has an optional flag to specify expensive lighting calculations, which uses ray collisions to create shadows.
-
-Ray collisions are only tested against the shadowcasters
-
-```python
-
-# BakeLighting(*thingList, *bExpensive, *lightList, *shadowcasters)
-z3dpy.BakeLighting([myThing, myOtherThing], True, [myLight], [myOtherThing])
-
-```
-
-Keep in mind, flat-lit shadows may look strange in certain cases.
-
-<br>
-
 ## Doing it manually
 
 To do lighting calculations manually, use CheapLighting() or ExpensiveLighting()
@@ -87,12 +105,17 @@ To do lighting calculations manually, use CheapLighting() or ExpensiveLighting()
 # CheapLighting(tri, *lightList)
 lighting = z3dpy.CheapLighting(tri, [myLight])
 
+# or
+
+# ExpensiveLighting(tri, *lightList, *shadowcasters)
+lighting = z3dpy.ExpensiveLighting(tri, [myLight])
+
 # It doesn't account for the tri's colour, so it needs to be multiplied.
 
 triColour = z3dpy.VectorMul(z3dpy.TriGetColour(tri), lighting)
 ```
 
-Now plug the final colour into DrawTriRGB()
+Now plug the final colour directly into your drawing function. Some modules may require a VectorFloor() to keep things integer-only.
 ```python
 z3dpy.PgDrawTriRGB(tri, triColour, screen, pygame)
 ```
