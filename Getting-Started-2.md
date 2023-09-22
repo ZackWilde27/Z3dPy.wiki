@@ -1,6 +1,10 @@
-I wrote a flappy bird clone as a test of the engine, so I'll go through the code here. The final script can be found in the examples folder.
+So the earlier page went over what makes a scene, but now it's time to make a real game.
+
+I'll be showing how to make a Flappy Bird clone. The models and the finished script can be found in the examples folder included in the zip or in the repo.
 
 ![bird](https://user-images.githubusercontent.com/115175938/235061670-09c9c458-cecc-457f-8ff2-cdd33f3a8b11.gif)
+
+(This was recorded before I added colours to the engine.)
 
 <br>
 
@@ -8,13 +12,7 @@ So, set up a project like normal, except we'll need random.
 
 ```python
 import z3dpy as zp
-import pygame
 import random as rand
-
-# PyGame Stuff
-pygame.init()
-screen = pygame.display.set_mode((1280, 720))
-clock = pygame.time.Clock()
 
 zp.screenSize = (1280, 720)
 
@@ -26,7 +24,7 @@ myCamera = zp.Cam([0, 0, 3])
 
 Next we create all the Things.
 
-"Things" in Z3dPy are objects in the game world, they can hold multiple meshes, support physics/collisions, and more.
+"Things" are objects in the game world, they can hold multiple meshes, support the built-in physics/collisions, and more.
 
 To make objects with multiple colours, split up the mesh into pieces, colour them separately, then combine them into a Thing.
 
@@ -85,17 +83,14 @@ def ResetPipePair(z):
 ResetPipePair(-1)
 ```
 
-Now for the draw loop, using the Raster() function, making sure to include HandlePhysicsFloor() for our bird
+Now for the draw loop, using the Raster() function, making sure to include HandlePhysicsFloor() for our bird.
+
+The location of this loop will depend on how you draw the screen, for PyGame, it's just a while True.
 
 ```python
 # Raster Loop
 
-while True:
-    # PyGame Stuff
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
-            
+while True:        
     clock.tick(30)
     # Filling with a sky colour
     screen.fill("#88E5FF")
@@ -107,16 +102,20 @@ while True:
     
     # Draw the screen
     for tri in zp.Raster():
-        # DrawTriS() will multiply the tri's colour with the float to "shade" the triangle.
+
         normal = zp.TriGetNormal(tri)
-        # Averaging the normal facing towards the camera, and facing up, so it's like an angled light source
-        zp.PgDrawTriS(tri, (-normal[2] + -normal[1]) / 2, screen, pygame)
+        # Taking the facing direction of the triangle and averaging y and z, so it's like an angled light source
+        colour = zp.VectorMulF(zp.TriGetColour(tri), (-normal[1] + -normal[2]) * 0.5)
+
+        pygame.draw.polygon(screen, colour, ((tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))))
 
     # Update display
     pygame.display.flip()
 
 ```
 Inside this loop, before rendering the screen, we need to add game logic.
+
+First of course, a jump button for the bird.
 
 ```python
 # Input
@@ -127,25 +126,43 @@ if keys[pygame.K_e]:
     zp.ThingSetVelocityY(bird, -12)
 
 zp.HandlePhysicsFloor([bird], 5)
+```
 
-# Locking Camera to Bird kinda
-if zp.CamGetPos(myCamera)[1] > zp.ThingGetPos(bird)[1]:
-    zp.CamSubPos(myCamera, [0, 0.25, 0])
-else:
-    zp.CamSetPosY(zp.ThingGetPosY(bird))
-zp.CamSetPosX(myCamera, zp.ThingGetPosX(bird))
+<br>
+
+After the bird has moved, follow it with the camera.
+
+```python
+zp.CamChase(myCamera, zp.VectorSub(zp.ThingGetPos(bird), [0, 0, 5]))
 
 # Make sure the camera continues looking forward when it moves
 zp.CamSetTargetDir(myCamera, [0, 0, 1])
 
+# Update the internal camera to the new location
+zp.SetInternalCam(myCamera)
+```
+
+<br>
+
+Probably should have included this before the camera move, but next is tilting the bird by it's velocity to make it feel more animated.
+
+```python
 # Tilting Bird
 zp.ThingSetRot(bird, [0, 0, min(zp.ThingGetVelocityY(bird) * 2, 40)])
+```
 
+<br>
+
+Lastly, move the pipes across the screen.
+
+```python
 # Moving Pipe Pairs
 zp.ThingSubPos(pipe, [0.2, 0, 0])
 if myList[2].pos.x <= -8:
     SpawnPipePair(rand.random() * 3 + 1)
 ```
+
+<br>
 
 Final Script:
 
@@ -156,9 +173,10 @@ import random as rand
 
 # PyGame Stuff
 pygame.init()
-# PgScreen() sets screenSize and display mode in the same function
-screen = zp.PgScreen(1280, 720, "#88E5FF", pygame)
+screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
+
+zp.screenSize = (1280, 720)
 
 myCamera = zp.Camera([0, 0, 0])
 
@@ -173,8 +191,6 @@ zp.MeshSetColour(birdBeak, [255, 10, 18])
 # Group them into one Thing
 bird = zp.Thing([birdBody, birdBeak], [0, 0, 5])
 
-zp.AddThing(bird)
-
 zp.ThingSetupPhysics(bird)
 
 # Ground
@@ -182,8 +198,6 @@ zp.ThingSetupPhysics(bird)
 planeMesh = zp.LoadMesh("plane.obj")
 
 plane = zp.Thing([planeMesh], [0, 5, 0])
-
-zp.AddThing(plane)
 
 # Pipe
 
@@ -196,8 +210,6 @@ zp.MeshSetColour(pipeMesh, [0, 255, 0])
 zp.MeshSetColour(pipMesh, [0, 255, 0])
 
 pipe = zp.Thing([pipeMesh, otherPipeMesh], [10, 0, 5])
-
-zp.AddThing(pipe)
 
 # Pipe Pair
 def ResetPipePair(z):
@@ -226,12 +238,13 @@ while not done:
 
     zp.HandlePhysics([bird], 5)
 
-    # Locking Camera to Bird kinda
-    if zp.CamGetPos(myCamera)[1] > zp.ThingGetPos(bird)[1]:
-        zp.CamSubPos(myCamera, [0, 0.25, 0])
-    else:
-        zp.CamSetPosY(zp.ThingGetPosY(bird))
-    zp.CamSetPosX(myCamera, zp.ThingGetPosX(bird))
+    # Follow the bird
+    zp.CamChase(myCamera, zp.VectorSub(zp.ThingGetPos(bird), [0, 0, 5]))
+
+    zp.CamSetTargetDir(myCamera, [0, 0, 1])
+
+    zp.SetInternalCam(myCamera)
+
 
     # Tilting Bird
     zp.ThingSetRot(bird, [0, 0, min(zp.ThingGetVelocityY(bird) * 2, 40)])
@@ -240,16 +253,13 @@ while not done:
     zp.ThingSubPos(pipe, [0.2, 0, 0])
     if zp.ThingGetPosX(pipe) <= -8:
         SpawnPipePair(rand.random() * 3 + 1)
-
-    zp.CamSetTargetDir(myCamera, [0, 0, 1])
-
-    zp.SetInternalCam(myCamera)
     
-    # Draw the screen
-    for tri in zp.Raster():
+    # Drawing
+    for tri in zp.RasterThings([bird, plane, pipe]):
 
         normal = zp.TriGetNormal(tri)
-        zp.PgDrawTriS(tri, (-normal[2] + -normal[1]) / 2, screen, pygame)
+        pygame.draw.polygon(screen, zp.VectorMaxF(zp.VectorMul(normal, -255), ((tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))))
+        
 
     # Update display
     pygame.display.flip()
