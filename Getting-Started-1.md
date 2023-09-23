@@ -34,7 +34,7 @@ zp.screenSize = (1280, 720)
 
 <br>
 
-Now load a mesh to draw, I'll use the built-in suzanne* monkey.
+Now load a mesh to draw, I'll use the built-in suzanne monkey.
 
 ```python
 # Use the LoadMesh function to load an OBJ file
@@ -42,9 +42,8 @@ Now load a mesh to draw, I'll use the built-in suzanne* monkey.
 myMesh = zp.LoadMesh("z3dpy/mesh/suzanne.obj", [0, 0, 2])
 # Z is forward in this case, so it's placed in front of the camera
 ```
-*\* I thought it was 'susanne' for the longest time, whoops*
 
-For games you'll need to turn these Meshes into Things, but I'll be going over that in <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-2">Making a Basic Game</a>
+For games I'd recommend turning these Meshes into Things, but I'll be going over that in <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-2">Making a Basic Game</a>
 
 <br>
 
