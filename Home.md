@@ -8,6 +8,10 @@
 
 <br>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Map-Editor">Z3dPy Blender Addon</a>
+
+<br>
+
 ### Basics
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-1">Making a Basic Scene</a>
