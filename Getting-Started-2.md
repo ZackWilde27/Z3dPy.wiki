@@ -4,7 +4,7 @@ I'll be showing how to make a Flappy Bird clone. The models and the finished scr
 
 ![bird](https://user-images.githubusercontent.com/115175938/235061670-09c9c458-cecc-457f-8ff2-cdd33f3a8b11.gif)
 
-(This was recorded before I added colours to the engine.)
+(This was recorded before I added coloured shading to the engine.)
 
 <br>
 
