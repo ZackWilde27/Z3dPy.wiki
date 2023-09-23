@@ -11,6 +11,17 @@ Start searching "z3dpy" in the list of addons to find and enable the addon
 
 ## Using
 
-hold on
+At the top left, you should now have a Z3dPy Button
 
+![Screenshot 2023-09-23 121415](https://github.com/ZackWilde27/Z3dPy/assets/115175938/946883c8-5edd-439b-aa0f-068515998fd0)
+
+The Refresh Script function will take all the objects in your scene and write it out to be placed in your script.
+
+The result will be placed in a text file called z3dpyScript
+
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/04322350-321c-477b-abc6-28419253ac55)
+
+Things are an empty with Meshes parented to it.
+
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/f4a30d26-eff5-4a45-8245-ea082cb7c3c2)
 
