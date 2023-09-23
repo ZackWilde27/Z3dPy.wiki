@@ -1,6 +1,7 @@
 I was originally planning on making my own map editor, but Blender is not only free but a pretty good editor.
 
-*Experimental*
+*Experimental*<br>
+Right now it's more of a tool for placing stuff, though I am planning on adding more to it as time goes on.
 
 ## Installing
 
@@ -17,11 +18,10 @@ At the top left, you should now have a Z3dPy Button
 
 The Refresh Script function will take all the objects in your scene and writes it out to be placed in your script.
 
-The result will be placed in a text file called z3dpyScript
+The result will be exported to an internal text file called z3dpyScript
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/04322350-321c-477b-abc6-28419253ac55)
 
 Things are an empty with Meshes parented to it.
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/f4a30d26-eff5-4a45-8245-ea082cb7c3c2)
-
