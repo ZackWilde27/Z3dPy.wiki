@@ -88,11 +88,7 @@ while True:
     screen.fill("black")
     
     for tri in zp.RasterMeshList([myMesh]):
-
-        # The normal needs to be flipped
-        # Modules like Pyglet will also need a VectorFloor() to keep things integer-only
         colour = zp.VectorMax(zp.VectorMulF(zp.TriGetNormal(tri), -255), 0)
-
         pygame.draw.polygon(mySurface, colour, (tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))
 
     pygame.display.flip()
