@@ -150,7 +150,7 @@ zp.ThingSetRot(bird, [0, 0, min(zp.ThingGetVelocityY(bird) * 2, 40)])
 
 <br>
 
-Lastly, move the pipes across the screen.
+Lastly, move the pipes across the screen, and reset them if they leave the edge of the screen.
 
 ```python
 # Moving Pipe Pairs
