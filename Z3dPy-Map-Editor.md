@@ -30,8 +30,7 @@ The result will be written to an internal text file called z3dpyScript
 ### Export Meshes
 For each mesh, reset it's transform (as well as any things it's attached to), export it as OBJ, and move everything back.
 
-This function expects that you have a mesh folder in the same place as your .blend file. I'd recommend creating a blend file right next
-to your actual script.
+This function expects that you have a mesh folder in the same place as your .blend file.
 
 <br>
 
