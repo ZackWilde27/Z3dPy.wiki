@@ -19,7 +19,7 @@ At the top left, you should now have a Z3dPy Button
 
 
 ### Refresh Script
-takes all the objects in your scene and writes it out to be placed in your script.
+Takes all the objects in your scene and writes it out to be placed in your script.
 
 The result will be written to an internal text file called z3dpyScript
 
