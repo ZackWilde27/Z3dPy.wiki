@@ -13,7 +13,7 @@ Start searching "z3dpy" in the list of addons to find and enable the addon
 
 ## Using
 
-At the top left, you should now have a Z3dPy Tab
+At the top left, you should now have a Z3dPy tab
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/fddfd6a7-539c-45fb-bd22-c46096e68770)
 
