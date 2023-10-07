@@ -24,7 +24,7 @@ print(myVector[1])
 <br>
 
 ## z3dpy.Vector2(u, v)
-2D Vector for future texture implementation
+2D Vector for textures
 <br>
 
 [0] is u, [1] is v
