@@ -69,6 +69,9 @@ z3dpy.FindHowVars(60, 9/21)
 # For an FOV of 90 and aspect ratio of 4:3
 z3dpy.FindHowVars(90, 3/4)
 
+# If it's a strange resolution, you can just use raw height and width
+z3dpy.FindHowVars(90, 1080/1920)
+
 # This may take some time depending on your machine,
 # so take note of the results and skip it
 z3dpy.SetHowVars(0.7330638661047614, 1.3032245935576736)
