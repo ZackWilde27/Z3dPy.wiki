@@ -37,21 +37,3 @@ while True:
     z3dpy.ThingIncFrames(enemy)
 
 ```
-
-<br>
-
-## AI
-
-Instead of a built-in system for handling AI, I'd recommend using a match/case when going to increment, like so:
-
-```python
-match z3dpy.MeshGetFrame(myAnim):
-    case 10:
-        # Creating a loop point at frame 10
-        z3dpy.MeshSetFrame(myAnim, 0)
-    case 5:
-        # Doing something on frame 5
-        MyFunction()
-
-z3dpy.MeshIncFrame(myAnim)
-```
