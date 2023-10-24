@@ -14,10 +14,10 @@ Exporting OBJs as an animation will create a file for each frame.
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/a2a49455-83d6-42ce-a71e-01df490d6432)
 
-To load these, call LoadAnimMesh() and remove the number from the name
+To load these, call LoadAniMesh() and remove the number from the name
 
 ```python
-myAnim = z3dpy.LoadAnimMesh("mesh/anim.obj")
+myAnim = z3dpy.LoadAniMesh("mesh/anim.obj")
 
 enemy = z3dpy.Thing([myAnim], [15, 30, 0])
 ```
@@ -33,7 +33,7 @@ while True:
 
     pygame.display.flip()
 
-    # ThingIncFrames() will increment the frame counter for all animMeshes in a thing.
+    # ThingIncFrames() will increment the frame counter for all animeshes in a thing.
     z3dpy.ThingIncFrames(enemy)
 
 ```
