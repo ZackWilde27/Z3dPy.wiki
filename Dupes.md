@@ -25,7 +25,7 @@ myList = [myChar, thatTree]
 
 
 # Dupe(iIndex, vPos, vRot)
-# iIndex is the index of the original in your list
+# iIndex is the index of the original in your list, so it's a dupe of thatTree
 myDupe = z3dpy.Dupe(1, [1.0, 2.0, 3.0], [4.0, 5.0, 6.0])
 
 # Add the dupe to your list
