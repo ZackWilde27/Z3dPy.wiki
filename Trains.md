@@ -1,6 +1,6 @@
 Trains are Z3dPy's terrain system, an easy way to replace the flat floor of HandlePhysics()
 
-Say we had this basic scene involving <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">physics</a>:
+Say we had this basic scene involving physics:
 ```python
 z3dpy.AddThing(myCharacter)
 
@@ -25,8 +25,27 @@ myTrain[5][2] = 32.6
 myTrain[10][8] = -54.2
 
 # Baking will blur points into smooth hills
+# BakeTrain(train, *iPasses, *FStrength, *FAmplitude)
 z3dpy.BakeTrain(myTrain)
 ```
+
+- Passes
+
+    How many times to repeat the blur (1 time by default)
+
+<br>
+
+- Strength
+
+    Strength of the blur (1.0 by default)
+
+<br>
+
+- Amplitude
+
+    Used to amplify the final output (1.0 by default)
+
+<br>
 
 Now that the train is created, HandlePhysicsFloor() can be replaced with HandlePhysicsTrain()
 
