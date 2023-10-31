@@ -46,8 +46,8 @@ while True:
     # SetInternalCam
     z3dpy.SetInternalCam(myCamera)
 
-    # Raster
-    for tri in z3dpy.Raster():
+    # Render
+    for tri in z3dpy.Render():
         #...
 ```
 
