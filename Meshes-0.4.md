@@ -49,7 +49,7 @@ myMesh = z3dpy.LoadMesh("directory-to-obj.obj", [0.0, 0.0, 0.0], [1.0, 1.0, 1.0]
 <br>
 
 ## Shader
-Each mesh has a shader property, which determines the colour of each triangle.
+Each mesh has a shader property, which determines the output colour of each triangle.
 
 The built-in options are SHADER_UNLIT, SHADER_SIMPLE, SHADER_DYNAMIC, and SHADER_STATIC
 
