@@ -8,7 +8,7 @@
 
 <br>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Home-0.4">The new wiki</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Home-0.4">Wiki for the new version</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Map-Editor">Z3dPy Blender Addon</a>
 
