@@ -55,7 +55,7 @@ The built-in options are SHADER_UNLIT, SHADER_SIMPLE, SHADER_DYNAMIC, and SHADER
 
 but really a shader is just a function that takes a tri and returns a colour for that tri.
 ```python
-def MyShader(tri)
+def MyShader(tri):
     return (255, 0, 0)
 ```
 <br>
