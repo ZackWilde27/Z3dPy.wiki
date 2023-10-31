@@ -56,37 +56,8 @@ The built-in options are SHADER_UNLIT, SHADER_SIMPLE, SHADER_DYNAMIC, and SHADER
 but really a shader is just a function that takes a tri and returns a colour for that tri.
 ```python
 def MyShader(tri)
-    return zp.TriGetColour(tri)
+    return (255, 0, 0)
 ```
-<br>
-
-## Colour
-
-Each mesh has it's own colour. To make objects with multiple colours, separate them into pieces to be coloured separately.
-
-```python
-myMesh.SetColour([255, 0, 0])
-
-# then...
-
-for tri in z3dpy.RenderMeshList([myMesh]):
-    print(z3dpy.TriGetColour(tri))
-
-    # DrawTriS() will use this colour to "shade" a triangle
-    z3dpy.PgDrawTriS(tri, z3dpy.TriGetNormal(tri)[2], screen, pygame)
-```
-
-If materials are exported with your OBJ, LoadMesh() will separate each material into it's own mesh, returning a list.
-
-![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/6c60f1cf-278d-4944-8b99-4ba88c6d3062)
-
-```python
-myMeshList = z3dpy.LoadMesh("dir-to-obj-with-mat.obj")
-# LoadMesh automatically colours the meshes based on the mtl file
-
-myThing = z3dpy.Thing(myMeshList, [0, 0, 0])
-```
-
 <br>
 
 ## Id
