@@ -2,25 +2,12 @@
 
 ## Properties
 - tris
-<br>
-
 - position
-<br>
-
 - rotation
-<br>
-
 - id<br>copied to the triangles, so you can test where a given triangle came from.
-<br>
-
 - cull<br>wether or not back-facing triangles are culled.
-<br>
-
 - shader<br>the function that determines the output colour for each triangle when rendering.
-<br>
-
 - frame<br>if -1, it's a static mesh, if 0 or above, an aniMesh, and this is the current frame.
-<br>
 
 ## Functions
 - SetColour(vColour)<br>Sets the colour of all the triangles in a mesh.
