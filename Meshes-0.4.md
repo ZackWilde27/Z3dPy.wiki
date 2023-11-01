@@ -36,7 +36,7 @@ To load an OBJ sequence or .aobj file, use LoadAniMesh()
 # If my objs were called anim1.obj, anim2.obj, etc. Put in anim.obj
 myMesh = z3dpy.LoadAniMesh("anim.obj")
 ```
-OBJ sequences will automatically be converted to a .aobj, though I'm still working out bugs in my importer
+OBJ sequences will automatically be converted to a .aobj, though I'm still working out the bugs
 
 
 
