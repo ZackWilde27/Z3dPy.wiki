@@ -4,11 +4,36 @@
 myCamera = z3dpy.Cam([0.0, 0.0, 0.0])
 ```
 
-Camera rotation is determined by it's target and up vector. The rot parameter has no effect, unless you are using SetTargetFP().
+## Properties
+- position
+- rotation
+- nearClip
+- farClip
+- target
+- up
+- user
+
+## Functions
+- GetTargetDir()<br>
+    Returns the direction the camera is facing.
+
+- SetTargetDir(vector)<br>
+    Sets the direction the camera is facing.
+
+- SetTargetFP()<br>
+    Sets the target based on rotation, for an easy First-Person camera.
+
+- GetRightVector()<br>
+    Returns the direction to the right of the camera, based on where it's looking.
+
+- Chase(vLocation, fSpeed)<br>
+    The camera will take an fSpeed-sized step towards the target location. Repeat per-frame to smoothly 'Chase' the target.
 
 <br>
 
 ## Targets
+
+Camera rotation is determined by it's target and up vector. The rot parameter has no effect, unless you are using SetTargetFP().
 
 If you want a first person camera, use SetTargetFP() or SetTargetDir(normal)
 
