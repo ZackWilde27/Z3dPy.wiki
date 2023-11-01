@@ -7,3 +7,5 @@ Still in progress
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Meshes-0.4">Meshes</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Things-0.4">Things</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/AOBJ-Format">AOBJ Format Specifications</a>
