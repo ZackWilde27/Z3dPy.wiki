@@ -1,5 +1,9 @@
 # z3dpy.Mesh(triList, vPos)
 
+```python
+myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
+```
+
 ## Properties
 - tris
 - position
@@ -13,14 +17,6 @@
 - SetColour(vColour)<br>Sets the colour of all the triangles in a mesh.
 
 <br><br>
-
-```python
-myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
-```
-
-Meshes contain all the triangles that make up an object, as well as storing some extra information, like colour.
-
-<br>
 
 ## LoadMesh
 
