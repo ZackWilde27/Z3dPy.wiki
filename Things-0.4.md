@@ -80,7 +80,7 @@ myThing.hitbox = z3dpy.Hitbox(type, id, radius, height)
 # I'd go with box as it's the most stable
 
 # Id:
-# 2 things will only collide if their IDs match.
+# things will only collide if their IDs match.
 
 # Radius:
 # Radius of the sphere or length/width of the box
