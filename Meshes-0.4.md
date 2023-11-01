@@ -29,6 +29,17 @@ myMesh = z3dpy.LoadMesh("directory-to-obj.obj", [0.0, 0.0, 0.0], [1.0, 1.0, 1.0]
 - N-gons are triangulated automatically
 - UVs are supported, kinda.
 
+To load an OBJ sequence or .aobj file, use LoadAniMesh()
+```python
+# LoadAniMesh(filename, *vPos, *VScale)
+# When loading an OBJ sequence, remove the frame number from the name.
+# If my objs were called anim1.obj, anim2.obj, etc. Put in anim.obj
+myMesh = z3dpy.LoadAniMesh("anim.obj")
+```
+OBJ sequences will automatically be converted to a .aobj, though I'm still working out bugs in my importer
+
+
+
 <br>
 
 ## Shader
