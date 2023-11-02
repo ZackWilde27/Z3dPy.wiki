@@ -6,11 +6,17 @@ myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
 
 ## Properties
 - tris
+
 - position
+
 - rotation
+
 - id<br>copied to the triangles, so you can test where a given triangle came from.
+
 - cull<br>wether or not back-facing triangles are culled.
+
 - shader<br>the function that determines the output colour for each triangle when rendering.
+
 - frame<br>if -1, it's a static mesh, if 0 or above, an aniMesh, and this is the current frame.
 
 ## Functions
