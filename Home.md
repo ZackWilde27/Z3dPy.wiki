@@ -10,8 +10,6 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Home-0.4">Wiki for the new version</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Map-Editor">Z3dPy Blender Addon</a>
-
 <br>
 
 ### Basics
@@ -61,6 +59,8 @@
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Render-Pipeline">Custom Render Pipeline</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Custom-Pipeline-Stages">Custom Pipeline Stages</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Map-Editor">Z3dPy Blender Addon</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Pixel-Shaders">Pixel Shaders</a>
 
