@@ -1,6 +1,4 @@
-A lot is changing in 0.3.9+, so I'm building a new wiki for it
-
-Still in progress
+Until 0.4.0, the updated documentation will be sectioned off here.
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Cameras-0.4">Cameras</a>
 
