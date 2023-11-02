@@ -6,11 +6,17 @@ myCamera = z3dpy.Cam([0.0, 0.0, 0.0])
 
 ## Properties
 - position
+
 - rotation
+
 - nearClip
+
 - farClip
+
 - target
+
 - up
+
 - user
 
 ## Functions
