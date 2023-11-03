@@ -61,7 +61,7 @@ sword_metal = z3dpy.LoadMesh("directory-to-obj.obj")
 sword_wood = z3dpy.LoadMesh("directory-to-obj.obj")
 
 sword_metal.SetColour([219, 219, 219])
-sword_wood.MeshSetColour([190, 128, 82])
+sword_wood.SetColour([190, 128, 82])
 
 sword = z3dpy.Thing([sword_metal, sword_wood], [0, 0, 0])
 
