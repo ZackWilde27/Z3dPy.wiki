@@ -6,4 +6,6 @@ Until 0.4.0, the updated documentation will be sectioned off here.
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Things-0.4">Things</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Lights-0.4">Lights</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/AOBJ-Format">AOBJ Format Specifications</a>
