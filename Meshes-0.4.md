@@ -64,7 +64,7 @@ The tri you are given will be a view triangle, I would not recommend drawing the
 
 ## Colour
 Each mesh has a function to set colour. This will determine the tri's base colour, given to the shader.
-```
+```python
 myMesh = z3dpy.LoadMesh("z3dpy/mesh/suzanne.obj")
 myMesh.SetColour([255, 0, 0])
 myMesh.shader = z3dpy.SHADER_SIMPLE
