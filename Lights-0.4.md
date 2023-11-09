@@ -67,3 +67,4 @@ while True:
     for tri in z3dpy.RenderThings([myThing]):
         pygame.draw.polygon(surface, z3dpy.TriGetColour(tri), z3dpy.FormatTri(tri, False))
 ```
+The advantage of the colour being separated is that it can be changed and the static lighting will still apply.
