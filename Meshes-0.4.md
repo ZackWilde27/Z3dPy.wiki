@@ -13,6 +13,8 @@ myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
 
 - id<br>copied to the triangles, so you can test where a given triangle came from.
 
+- colour<br>does not affect the triangles, it's the current colour.
+
 - cull<br>wether or not back-facing triangles are culled.
 
 - shader<br>the function that determines the output colour for each triangle when rendering.
@@ -44,8 +46,6 @@ myMesh = z3dpy.LoadAniMesh("anim.obj")
 ```
 OBJ sequences will automatically be converted to a .aobj, though I'm still working out the bugs.
 
-
-
 <br>
 
 ## Shader
@@ -58,6 +58,18 @@ but really a shader is just a function that takes a tri and returns a colour for
 def MyShader(tri):
     return (255, 0, 0)
 ```
+The tri you are given will be a view triangle, I would not recommend drawing the triangle in the shader.
+
+<br>
+
+## Colour
+Each mesh has a function to set colour. This will determine the tri's base colour, given to the shader.
+```
+myMesh = z3dpy.LoadMesh("z3dpy/mesh/suzanne.obj")
+myMesh.SetColour([255, 0, 0])
+myMesh.shader = z3dpy.SHADER_SIMPLE
+```
+
 <br>
 
 ## Id
