@@ -1,4 +1,4 @@
-## AOBJ Format Specifications
+## Animated OBJ Format Specifications
 <br>
 
 It starts with the first OBJ file as usual, before an 'a' on it's own line, then
