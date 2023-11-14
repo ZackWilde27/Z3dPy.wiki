@@ -16,9 +16,9 @@ myThing = z3dpy.Thing([myMesh, myOtherMesh], [12.0, 45.0, 23.52])
 
 - physics
 
-- movable<br>Wether or not the transformation stage of rendering is performed. Can provide a speed boost for things that won't move.
+- movable<br>Wether or not the transformation stage of rendering is performed. Setting to false can provide a speed boost for things that won't move.
 
-- internalid<br>The location of a thing in the global things list. Used when removing.
+- internalid<br>The location of a thing in the global things list. Used when removing, I wouldn't recommend changing it
 
 - user
 
