@@ -28,14 +28,16 @@ myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
 
 ## LoadMesh
 
-To load a mesh from an OBJ file, use LoadMesh()
+To load a mesh from an OBJ, DAE, or X3D file, use LoadMesh()
 ```python
 # LoadMesh(filename, *vPos, *VScale)
-myMesh = z3dpy.LoadMesh("directory-to-obj.obj", [0.0, 0.0, 0.0], [1.0, 1.0, 1.0])
+myMesh = z3dpy.LoadMesh("directory-to-mesh.obj", [0.0, 0.0, 0.0], [1.0, 1.0, 1.0])
 ```
 
 - N-gons are triangulated automatically
 - UVs are supported, kinda.
+
+Animated meshes are supported through OBJ sequences or animated obj files.
 
 To load an OBJ sequence or .aobj file, use LoadAniMesh()
 ```python
@@ -51,7 +53,27 @@ OBJ sequences will automatically be converted to a .aobj on import, and I've als
 ## Shader
 Each mesh has a shader property, which determines the output colour of each triangle.
 
-The built-in options are SHADER_UNLIT, SHADER_SIMPLE, SHADER_DYNAMIC, and SHADER_STATIC
+There are 4 built-in options:
+
+## SHADER_UNLIT
+
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/f19598ed-ab67-4ace-af56-57a1dbca62ca)
+
+The colour of the triangle is untouched.
+
+
+## SHADER_SIMPLE
+
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/6d4a4a74-45cd-49d8-ac40-b8f5206e99ee)
+
+The most simple form of shading, isolating one of the triangle's normal's channels.
+
+## SHADER_DYNAMIC or SHADER_STATIC
+
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/5a68ae65-8bd4-433b-b09b-083c7b77c735)
+
+SHADER_DYNAMIC does lighting calculations per-frame, SHADER_STATIC re-uses the pre-baked shade.
+
 
 but really a shader is just a function that takes a tri and returns a colour for that tri.
 ```python
