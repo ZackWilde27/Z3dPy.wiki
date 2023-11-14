@@ -39,14 +39,14 @@ myMesh = z3dpy.LoadMesh("directory-to-mesh.obj", [0.0, 0.0, 0.0], [1.0, 1.0, 1.0
 
 Animated meshes are supported through OBJ sequences or animated obj files.
 
-To load an OBJ sequence or .aobj file, use LoadAniMesh()
+To load an OBJ sequence or AOBJ file, use LoadAniMesh()
 ```python
 # LoadAniMesh(filename, *vPos, *VScale)
 # When loading an OBJ sequence, remove the frame number from the name.
 # If my objs were called anim1.obj, anim2.obj, etc. Put in anim.obj
 myMesh = z3dpy.LoadAniMesh("anim.obj")
 ```
-OBJ sequences will automatically be converted to a .aobj on import, and I've also included a separate script for converting.
+OBJ sequences will automatically be converted to an AOBJ on import, and I've also included a separate script for converting.
 
 <br>
 
