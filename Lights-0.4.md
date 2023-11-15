@@ -65,6 +65,9 @@ def SHADER_STATIC(tri):
 
 while True:
     for tri in z3dpy.RenderThings([myThing]):
+        # FormatTri(tri, is1D) turns a triangle into a list of x,y coordinates for drawing.
+        # False -> ((x1, y1), (x2, y2), (x3, y3))
+        # True -> (x1, y1, x2, y2, x3, y3)
         pygame.draw.polygon(surface, z3dpy.TriGetColour(tri), z3dpy.FormatTri(tri, False))
 ```
 The advantage of the colour being separated is that it can be changed and the static lighting will still apply.
