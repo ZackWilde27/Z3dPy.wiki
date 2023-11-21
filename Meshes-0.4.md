@@ -13,7 +13,7 @@ myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
 
 - id<br>copied to the triangles, so you can test where a given triangle came from.
 
-- colour<br>it's the current colour, set during SetColour(), and does not affect the tris.
+- colour<br>it's the current colour, set during SetColour().
 
 - cull<br>wether or not back-facing triangles are culled.
 
