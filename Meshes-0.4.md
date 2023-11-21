@@ -13,7 +13,7 @@ myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
 
 - id<br>copied to the triangles, so you can test where a given triangle came from.
 
-- colour<br>does not affect the triangles, it's the current colour.
+- colour<br>it's the current colour, set during SetColour(), and does not affect the tris.
 
 - cull<br>wether or not back-facing triangles are culled.
 
@@ -97,8 +97,6 @@ myMesh.shader = z3dpy.SHADER_SIMPLE
 ## Id
 
 Meshes also have their own id, which is copied to the triangles, so you can test where a given triangle came from.
-
-When drawing Things, each mesh's id is used, not the Thing's id.
 
 ```python
 myMesh.id = 2
