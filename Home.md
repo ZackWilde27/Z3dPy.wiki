@@ -25,6 +25,8 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Things">Things</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
+
 <br>
 
 ## Drawing
@@ -48,8 +50,6 @@
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Physics">Physics</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">Collisions</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Trains">Trains</a>
 
