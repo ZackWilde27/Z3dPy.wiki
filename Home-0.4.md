@@ -5,6 +5,8 @@ Until 0.4.0, the updated docs will be sectioned-off here
 ## Getting Started
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Basic-Scene-0.4">Making a Basic Scene</a>
 
+<br>
+
 ## Objects
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Cameras-0.4">Cameras</a>
