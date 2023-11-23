@@ -76,7 +76,7 @@ pygame.draw.polygon(mySurface, colour, (tri[0][0], tri[0][1]), (tri[1][0], tri[1
 
 <br>
 
-If your drawing method only supports pixels or lines, there is TriToLines(), TriToPixels(), and TriToTexels()
+If your drawing method only supports pixels or lines, there's TriToLines(), TriToPixels(), and TriToTexels()
 ```python
 def MyDraw(x, y):
     # Through some technicalities that I don't quite understand, the current triangle can be accessed without passing it in.
