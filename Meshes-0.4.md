@@ -80,7 +80,7 @@ but really a shader is just a function that takes a tri and returns a colour for
 def MyShader(tri):
     return (255, 0, 0)
 ```
-The tri you are given will be a view triangle, I would not recommend drawing the triangle in the shader.
+The tri you are given will be a world triangle, I would not recommend drawing it in the shader.
 
 <br>
 
