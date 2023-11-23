@@ -35,5 +35,5 @@ if drawDebug:
 DebugRaster() has a few optional parameters, including a train to draw using dots, wether or not to clear the rays list after drawing, etc.
 ```python
 # DebugRaster(*train, *sortKey, *bReverse, *clearRays)
-for tri in z3dpy.DebugRaster(myTrain, z3dpy.triSortAverage, True, False)
+for tri in z3dpy.DebugRender(myTrain, z3dpy.triSortAverage, True, False)
 ```
