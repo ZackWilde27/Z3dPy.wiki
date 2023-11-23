@@ -1,6 +1,6 @@
 Once you've got your rendered triangles:
 ```python
-for tri in z3dpy.Raster():
+for tri in z3dpy.RenderThings([myThing]):
 ```
 
 <br>
@@ -11,6 +11,7 @@ If your drawing method only supports pixels or lines, there's TriToPixels() or T
 
 ```python
 def MyPixelDraw(x, y):
+   # Due to some technicalities, the current triangle can be accessed without passing it in.
    pygame.draw.line(surface, zp.TriGetColour(tri), (x, y), (x + 1, y))
 
 z3dpy.TriToPixels(tri, MyPixelDraw)
