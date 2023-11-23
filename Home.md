@@ -9,17 +9,25 @@
 
 <br>
 
-### Basics
+## Getting Started
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-1">Making a Basic Scene</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Getting-Started-2">Making a Basic Game</a>
+
+<br>
+
+## Objects
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Cameras">Cameras</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Meshes">Meshes</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Things">Things</a>
+
+<br>
+
+## Drawing
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rastering">Rastering</a>
 
@@ -31,7 +39,7 @@
 
 <br>
 
-### Features
+## Features
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPyFast">z3dpyfast</a>
 
@@ -61,7 +69,7 @@
 
 <br>
 
-### Misc
+## Misc
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Best-Practices">Best Practices</a>
 
