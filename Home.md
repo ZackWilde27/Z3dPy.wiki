@@ -1,14 +1,11 @@
 # Z3dPy v0.3.2 Wiki
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Home-0.4">0.4.0 Wiki</a>
 
 ## Documentation
 
 ### Legend:
 - Parameters marked with a * are optional
 - Most arguments have a letter denoting type, capitals mean normalized.
-
-<br>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Home-0.4">Wiki for the new version</a>
 
 <br>
 
