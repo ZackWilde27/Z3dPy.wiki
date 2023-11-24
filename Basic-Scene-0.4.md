@@ -62,16 +62,18 @@ for tri in zp.RenderMeshList([myMesh]):
 
 <br>
 
+Right now the mesh is using the default SHADER_UNLIT, which just passes the colour through with no changes.
+
 In this case, I want the colour of the triangle to represent it's normal value:
 
 ```python
-normal = zp.TriGetNormal(tri)
+def MyShader(tri)
+    normal = zp.TriGetNormal(tri)
+    # The normal needs to be flipped and converted to 0-255
+    # Some modules like Pyglet will need a VectorFloor() to keep things integer only
+    return zp.VectorMax(zp.VectorMulF(normal, -255), 0)
 
-# The normal needs to be flipped
-# Modules like Pyglet will also need a VectorFloor() to keep things integer-only
-colour = zp.VectorMax(zp.VectorMulF(normal, -255), 0)
-
-pygame.draw.polygon(mySurface, colour, (tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))
+myMesh.shader = MyShader
 ```
 
 <br>
@@ -79,7 +81,7 @@ pygame.draw.polygon(mySurface, colour, (tri[0][0], tri[0][1]), (tri[1][0], tri[1
 If your drawing method only supports pixels or lines, there's TriToLines(), TriToPixels(), and TriToTexels()
 ```python
 def MyDraw(x, y):
-    # Through some technicalities that I don't quite understand, the current triangle can be accessed without passing it in.
+    # The current triangle in the for loop below can be accessed from here
     pygame.draw.line(screen, zp.TriGetColour(tri), (x, y), (x + 1, y))
 
 for tri in zp.RenderMeshList([myMesh]):
@@ -100,8 +102,7 @@ while True:
     screen.fill("black")
     
     for tri in zp.RenderMeshList([myMesh]):
-        colour = zp.VectorMax(zp.VectorMulF(zp.TriGetNormal(tri), -255), 0)
-        pygame.draw.polygon(mySurface, colour, (tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))
+        pygame.draw.polygon(mySurface, zp.TriGetColour(tri), (tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))
 
     pygame.display.flip()
     
@@ -126,6 +127,14 @@ myCamera = zp.Cam([0, 0, 0], 1280, 720)
 # Use the LoadMesh function to load an OBJ, DAE, or X3D file
 myMesh = zp.LoadMesh("z3dpy/mesh/suzanne.obj", [0, 0, 2])
 
+def MyShader(tri)
+    normal = zp.TriGetNormal(tri)
+    # The normal needs to be flipped and converted to 0-255
+    # Some modules like Pyglet will need a VectorFloor() to keep things integer only
+    return zp.VectorMax(zp.VectorMulF(normal, -255), 0)
+
+myMesh.shader = MyShader
+
 zp.SetInternalCam(myCamera)
 
 while True:
@@ -137,8 +146,7 @@ while True:
     screen.fill("black")
     
     for tri in zp.RasterMeshList([myMesh]):
-        colour = zp.VectorMax(zp.VectorMulF(zp.TriGetNormal(tri), -255), 0)
-        pygame.draw.polygon(mySurface, colour, (tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))
+        pygame.draw.polygon(mySurface, zp.TriGetColour(tri), (tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))
 
     pygame.display.flip()
     
