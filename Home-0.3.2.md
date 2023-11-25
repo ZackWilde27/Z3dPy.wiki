@@ -25,7 +25,7 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Things">Things</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays-0.3.2">Rays</a>
 
 <br>
 
