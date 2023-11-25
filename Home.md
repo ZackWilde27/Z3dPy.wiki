@@ -23,6 +23,8 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Lights-0.4">Lights</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
+
 <br>
 
 ## Drawing
