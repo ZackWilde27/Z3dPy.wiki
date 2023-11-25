@@ -2,6 +2,12 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Home-0.3.2">0.3.2 wiki</a>
 
+### Legend:
+- Parameters marked with a * are optional
+- Most arguments have a letter denoting type, capitals mean normalized.
+
+<br>
+
 ## Getting Started
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Basic-Scene-0.4">Making a Basic Scene</a>
 
