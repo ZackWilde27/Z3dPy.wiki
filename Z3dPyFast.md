@@ -3,6 +3,7 @@ Z3dPy includes an extension that replaces the more complicated math functions wi
 ```python
 import z3dpy as zp
 
+# If you're using 0.3.2 and below, it's on by default.
 zp.Fast()
 ```
 
