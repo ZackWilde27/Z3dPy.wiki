@@ -1,4 +1,10 @@
-Z3dPy includes a C++ extension to speed up the complicated functions.
+Z3dPy includes an extension that replaces the more complicated math functions with C++ versions that run faster.
+
+```python
+import z3dpy as zp
+
+zp.Fast()
+```
 
 <br>
 
