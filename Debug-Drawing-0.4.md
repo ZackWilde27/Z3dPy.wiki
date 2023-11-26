@@ -23,7 +23,6 @@ DebugRender() only draws the debug stuff, so it's a skippable second step instea
 
 ```python
 drawDebug = True
-dc, ps = win32gui.BeginPaint(hwnd)
 
 for tri in z3dpy.RenderThings([myThing, myOtherThing]):
     win32gui.Polygon(dc, [(floor(tri[0][0]), floor(tri[0][1])), (floor(tri[1][0]), floor(tri[1][1])), (floor(tri[2][0]), floor(tri[2][1]))])
@@ -31,8 +30,6 @@ for tri in z3dpy.RenderThings([myThing, myOtherThing]):
 if drawDebug:
     for tri in z3dpy.DebugRender():
         win32gui.Polygon(dc, [(floor(tri[0][0]), floor(tri[0][1])), (floor(tri[1][0]), floor(tri[1][1])), (floor(tri[2][0]), floor(tri[2][1]))])
-
-win32gui.EndPaint(hwnd, ps)
 ```
 
 DebugRender() has a few optional parameters, including a train to draw using dots, wether or not to clear the rays list after drawing, etc.
