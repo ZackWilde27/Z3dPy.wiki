@@ -78,7 +78,9 @@ for tri in z3dpy.Render():
 ```python
 with self.canvas.before:
     for tri in z3dpy.Render():
-        colour = z3dpy.TriGetColour(tri)
+        # In Kivy, colours are normalized.
+        colour = z3dpy.VectorDivF(z3dpy.TriGetColour(tri), 255)
+
         kivy.graphics.Color(colour[0], colour[1], colour[2], 1, mode='rgba')
         kivy.graphics.Triangle(points=(tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]))
 ```
