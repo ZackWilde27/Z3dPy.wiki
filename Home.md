@@ -19,6 +19,8 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Meshes-0.4">Meshes</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Animated-Meshes">Animated Meshes</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Things-0.4">Things</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Lights-0.4">Lights</a>
