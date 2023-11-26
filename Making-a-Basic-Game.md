@@ -42,12 +42,6 @@ To enable physics for our bird, give it a physics body with:
 bird.physics = zp.PhysicsBody()
 ```
 
-It'll also need a hitbox for collisions
-
-```python
-# Hitbox(type, id, radius, height)
-bird.hitbox = zp.Hitbox(2, 0, 1.0, 1.0)
-```
 <br>
 
 Now for the pipes, I'll just use the same pipeMesh and make 2 different Things out of it.
