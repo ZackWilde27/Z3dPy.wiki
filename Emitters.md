@@ -1,5 +1,9 @@
 # z3dpy.Emitter( vPosition, templateMesh, iMax, vVelocity, fLifetime, vGravity, *fRandomness )
 
+```python
+myEmitter = z3dpy.Emitter([0.0, 0.0, 0.0], myMesh, 50, [0.0, 1.0, 0.0], 5.0, [0, 9.8, 0], 50.0)
+```
+
 ## Properties
 
 - particles<br>
