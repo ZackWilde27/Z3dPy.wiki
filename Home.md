@@ -27,6 +27,8 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rays">Rays</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Emitters">Emitters</a>
+
 <br>
 
 ## Drawing
