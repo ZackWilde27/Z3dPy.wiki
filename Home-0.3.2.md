@@ -55,7 +55,7 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Dupes">Dupes</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Animated-Meshes">Animated Meshes</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Animated-Meshes-0.3.2">Animated Meshes</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Particle-System">Particles</a>
 
