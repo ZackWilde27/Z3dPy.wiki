@@ -1,4 +1,4 @@
-DebugRaster() will visualize rays, lights, hitboxes, and dots for debugging.
+DebugRender() will visualize rays, lights, hitboxes, and dots for debugging.
 
 ## Setup
 
