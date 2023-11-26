@@ -11,6 +11,8 @@
 ## Getting Started
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Basic-Scene-0.4">Making a Basic Scene</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Making-a-Basic-Game">Making a Basic Game</a>
+
 <br>
 
 ## Objects
