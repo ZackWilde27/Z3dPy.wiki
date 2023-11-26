@@ -15,10 +15,10 @@ print(z3dpy.RayGetDirection(myRay))
 
 ## Drawing
 
-To draw rays, add them to the internal rays list, and they will be drawn with DebugRaster()
+To draw rays, add them to the internal rays list, and they will be drawn with DebugRender()
 
 ```python
-# Rays in the global list will be drawn with DebugRaster()
+# Rays in the global list will be drawn with DebugRender()
 z3dpy.rays.append(myRay)
 
 for tri in z3dpy.DebugRaster():
