@@ -45,7 +45,7 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Map-Editor">Z3dPy Map Editor</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/AOBJ-Format">AOBJ Format Specifications</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/AOBJ-Format">AnimatedOBJ Format Specifications</a>
 
 <br>
 
