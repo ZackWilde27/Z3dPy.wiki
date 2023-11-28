@@ -59,7 +59,7 @@
 
 ## Quirks
 
-* The default triSortAverage sorts triangles by their center point's distance from the camera, which can cause mistakes with larger triangles. Sorting method can be specified when calling raster functions
+* The default TriSortAverage sorts triangles by their center point's distance from the camera, which can cause mistakes with larger triangles. Sorting method can be specified when calling raster functions
 
 * -Y is up
 
