@@ -59,4 +59,4 @@ The way you invoke python may differ on your OS, but the command is the same.
 
 On completing, z3dpyfast will be installed in the global site-packages, so z3dpy should have no trouble finding it.
 
-The extension's location should be displayed during install, if for some reason it's not found.
+The extension's location should be displayed during install, if for some reason it's not detected.
