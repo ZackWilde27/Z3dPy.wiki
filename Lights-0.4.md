@@ -2,6 +2,9 @@
 
 ```python
 myLight = z3dpy.Light( z3dpy.LIGHT_POINT, [12.0, 45.0, 23.52], 1.0, 50.0, (255, 0, 0) )
+
+# When defining a sun light, vPosition is vRotation
+mySunLight = z3dpy.Light( z3dpy.LIGHT_SUN, [45, 10, 0], 1.0, 50.0, (255, 0, 0) )
 ```
 
 ## Properties
