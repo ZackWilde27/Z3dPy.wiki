@@ -19,7 +19,7 @@ myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
 
 - shader<br>the function that determines the final colour for each triangle when rendering.
 
-- frame<br>if -1, it's a static mesh, if 0 or above, an animated mesh, and this is the current frame.
+- frame<br>if -1, it's a static mesh, if 0 or above, the current frame of an animated mesh.
 
 ## Functions
 - SetColour(vColour)<br>Sets the base colour of all the triangles in a mesh.
