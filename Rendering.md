@@ -16,7 +16,7 @@ for tri in RenderThings(things, *emitters, *sortKey, *bReverse):
     # Render a list of things, and a list of emitters.
 ```
 
-Each tri will have pre-calculated normals, and world-position. Colour and id will be based on the mesh it came from.
+Each tri will have pre-calculated normals, and world-position (centre point in world space). Colour and id will be based on the mesh it came from.
 
 <br>
 
