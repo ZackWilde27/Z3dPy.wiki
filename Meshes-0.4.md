@@ -9,7 +9,7 @@ myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
 
 - position
 
-- rotation
+- rotation<br>measured in degrees.
 
 - id<br>copied to the triangles, so you can test where a given triangle came from.
 
