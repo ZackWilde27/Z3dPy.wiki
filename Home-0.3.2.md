@@ -51,7 +51,7 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">Collisions</a>
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Trains">Trains</a>
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Trains-0.3.2">Trains</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Dupes">Dupes</a>
 
