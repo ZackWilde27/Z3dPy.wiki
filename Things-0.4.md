@@ -10,7 +10,8 @@ myThing = z3dpy.Thing([myMesh, myOtherMesh], [12.0, 45.0, 23.52])
 
 - position
 
-- rotation
+- rotation<br>
+Measured in degrees
 
 - hitbox
 
