@@ -10,10 +10,10 @@ for tri in DebugRender(*train, *sortKey, *bReverse, *clearRays):
     # Visualizes light sources, hitboxes, rays, emitters, dots, and trains.
 
 for tri in RenderMeshList(meshList, *sortKey, *bReverse):
-    # Raster a list of meshes
+    # Render a list of meshes
 
 for tri in RenderThings(things, *emitters, *sortKey, *bReverse):
-    # Raster a list of things. Automatically renders static based on thing's isMovable
+    # Render a list of things, and a list of emitters.
 ```
 
 Each tri will have pre-calculated normals, and world-position. Colour and id will be based on the mesh it came from.
