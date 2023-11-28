@@ -7,6 +7,8 @@ import z3dpy as zp
 zp.Fast()
 ```
 
+It straight-up overwrites the Python functions, so the coding experience is identical, and all internal functions will switch over. The only caveat being that you can't go back to pure Python without resetting.
+
 <br>
 
 ## Installing
@@ -27,13 +29,9 @@ In the zpfast folder, find the version for your OS and copy it to the root folde
 
 <br>
 
-The extension replaces certain Python functions, so the coding experience is identical, and all internal functions will switch over.
-
-<br>
-
 ## Compiling
 
-I've already compiled versions using Windows 11, and Linux Mint but if you are running something else, you may need to compile it manually.
+I've already compiled versions using Windows 11, and Linux Mint, but if you are running something else, you may need to compile it yourself.
 
 In the same directory as OGScript.cpp, create a new python file called setup.py
 
@@ -61,4 +59,4 @@ The way you invoke python may differ on your OS, but the command is the same.
 
 On completing, z3dpyfast will be installed in the global site-packages, so z3dpy should have no trouble finding it.
 
-The extension's location should be displayed during install, if there's some way to send me the file so I can include it in the main repo, that'd be much appreciated.
+The extension's location should be displayed during install, if for some reason it's not found.
