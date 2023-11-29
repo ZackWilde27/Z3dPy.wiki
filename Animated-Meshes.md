@@ -1,6 +1,6 @@
 # z3dpy.Mesh(list_of_lists_of_triangles, vPos)
 
-Animated meshes are just meshes with a non -1 frame number, and a list of frames
+Animated meshes are just meshes with a non -1 frame number, and a list of 'frames'
 
 ```python
 # For OBJs, remove the frame number from the name. anim1, anim2, etc. becomes anim.obj
@@ -61,7 +61,7 @@ def on_draw:
 
     # or
 
-    # ThingIncFrames() will increment the frame counter for all animeshes in a thing.
-    z3dpy.ThingIncFrames(enemy)
+    # IncrementFrames() will increment the frame counter for all animeshes in a thing.
+    enemy.IncrementFrames()
 
 ```
