@@ -100,7 +100,9 @@ Things can also be given a physics body for simulating physics:
 ```python
 myThing.physics = z3dpy.PhysicsBody()
 
-while True:
+# Then in the draw loop...
+
+    # Tick the physics
     # HandlePhysicsFloor(thingList, floorHeight)
     z3dpy.HandlePhysicsFloor([myThing], 0)
 ```
@@ -112,7 +114,8 @@ myThing.physics = z3dpy.PhysicsBody()
 
 myThing.hitbox = z3dpy.Hitbox()
 
-while True:
+# Then in the draw loop...
+
     # HandlePhysicsFloor(thingList, floorHeight)
     z3dpy.HandlePhysicsFloor([myThing], 0)
 
