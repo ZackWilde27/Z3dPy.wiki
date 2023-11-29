@@ -13,7 +13,7 @@ myCamera = z3dpy.Cam([0.0, 0.0, 0.0])
 
 - farClip
 
-- target
+- target<br>The world location that the camera is looking at
 
 - up
 
@@ -112,13 +112,15 @@ z3dpy.SetHowVars(0.7330638661047614, 1.3032245935576736)
 
 ## Screen Size
 
-By default, the screen size is 720p, but it can be changed like so
+screenSize determines the clipping borders and size of the projected triangles. It should match the screen it's drawing to, but making it smaller can produce a split-screen.
+
+By default it's set to 720p, but can be changed in two ways.
 ```python
-zp.screenSize = (1920, 1080)
-```
-It can also be changed through optional parameters when creating a camera, for backwards compatibility.
-```python
+# It can be set when creating a camera
 myCamera = zp.Cam([0, 0, 0], 1920, 1080)
+
+# but if you need direct access to it:
+zp.screenSize = (1920, 1080)
 ```
 
 <br>
