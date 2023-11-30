@@ -1,7 +1,7 @@
 # z3dpy.Mesh(triList, vPos)
 
 ```python
-myMesh = z3dpy.Mesh((thatTri, theOtherTri), [1.0, 2.0, 3.0])
+myMesh = z3dpy.Mesh((thisTri, thatTri), [1.0, 2.0, 3.0])
 ```
 
 ## Properties
