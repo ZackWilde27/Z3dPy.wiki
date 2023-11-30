@@ -11,13 +11,17 @@ myMesh = z3dpy.Mesh((thisTri, thatTri), [1.0, 2.0, 3.0])
 
 - rotation<br>measured in degrees.
 
+- scale
+
 - id<br>copied to the triangles, so you can test where a given triangle came from.
 
 - colour<br>the current colour, set during SetColour().
 
 - cull<br>wether or not back-facing triangles are culled.
 
-- shader<br>the function that determines the final colour for each triangle when rendering.
+- visible
+
+- material<br>the group of functions that determine the final colour for each triangle when rendering.
 
 - frame<br>if -1, it's a static mesh, if 0 or above, the current frame of an animated mesh.
 
@@ -61,29 +65,34 @@ Each mesh has a shader property, which determines the output colour of each tria
 
 There are 4 built-in options:
 
-### SHADER_UNLIT
+### MATERIAL_UNLIT
 The colour of the triangle is untouched.
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/f19598ed-ab67-4ace-af56-57a1dbca62ca)
 <br>
 
-### SHADER_SIMPLE
+### MATERIAL_SIMPLE
 The most simple form of shading, isolating one of the triangle's normal's channels.
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/6d4a4a74-45cd-49d8-ac40-b8f5206e99ee)
 <br>
 
-### SHADER_DYNAMIC or SHADER_STATIC
-SHADER_DYNAMIC does lighting calculations per-frame, SHADER_STATIC re-uses the pre-baked shade.
+### MATERIAL_DYNAMIC or MATERIAL_STATIC
+MATERIAL_DYNAMIC does lighting calculations per-frame, MATERIAL_STATIC re-uses the pre-baked shade.
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/5a68ae65-8bd4-433b-b09b-083c7b77c735)
 
 <br>
 
-but really a shader is just a function that takes a tri and returns it's final colour
+A material is a group of shaders performed at different stages of rendering, and shader is just a function that takes a tri and returns it's final colour
 ```python
 def MyShader(tri):
     return (255, 0, 0)
+
+# local - shader is run before any transformations
+# world - shader is run after transformations
+# view - shader is run after the view stage
+myMaterial = z3dpy.Material(world = MyShader)
 ```
 The tri you are given will be a world triangle, I would not recommend drawing it in the shader.
 
