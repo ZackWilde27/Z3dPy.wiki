@@ -60,8 +60,8 @@ OBJ sequences will automatically be converted to an AOBJ on import, and I've als
 
 <br>
 
-## Shader
-Each mesh has a shader property, which determines the output colour of each triangle.
+## Material
+Each mesh has a material property, which determines the output colour of each triangle.
 
 There are 4 built-in options:
 
@@ -93,8 +93,9 @@ def MyShader(tri):
 # world - shader is run after transformations
 # view - shader is run after the view stage
 myMaterial = z3dpy.Material(world = MyShader)
+
+myMesh.material = myMaterial
 ```
-The tri you are given will be a world triangle, I would not recommend drawing it in the shader.
 
 <br>
 
