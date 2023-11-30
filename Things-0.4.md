@@ -13,11 +13,15 @@ myThing = z3dpy.Thing([myMesh, myOtherMesh], [12.0, 45.0, 23.52])
 - rotation<br>
 Measured in degrees
 
+- scale
+
 - hitbox
 
 - physics
 
 - movable<br>Wether or not the transformation stage of rendering is performed. Setting to false can provide a speed boost for things that won't move.
+
+- visible
 
 - internalid<br>The location of a thing in the global things list. Used when removing, I wouldn't recommend changing it
 
@@ -28,6 +32,10 @@ Measured in degrees
 - IncrementFrames()<br>Increments the frame counter for all AniMeshes in a Thing.
 
 - DecrementFrames()<br>Decrements the frame counter for all AniMeshes in a Thing.
+
+- AddPos(vector)<br>Adds to the position of a Thing, to replace myThing.position = VectorAdd(myThing.position ...).
+
+- AddRot(vector)<br>Adds to the rotation of a Thing.
 
 <br>
 
