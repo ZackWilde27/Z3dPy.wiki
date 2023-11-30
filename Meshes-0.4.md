@@ -62,24 +62,23 @@ Each mesh has a shader property, which determines the output colour of each tria
 There are 4 built-in options:
 
 ### SHADER_UNLIT
-
-![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/f19598ed-ab67-4ace-af56-57a1dbca62ca)
-
 The colour of the triangle is untouched.
 
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/f19598ed-ab67-4ace-af56-57a1dbca62ca)
+<br>
 
 ### SHADER_SIMPLE
-
-![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/6d4a4a74-45cd-49d8-ac40-b8f5206e99ee)
-
 The most simple form of shading, isolating one of the triangle's normal's channels.
 
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/6d4a4a74-45cd-49d8-ac40-b8f5206e99ee)
+<br>
+
 ### SHADER_DYNAMIC or SHADER_STATIC
+SHADER_DYNAMIC does lighting calculations per-frame, SHADER_STATIC re-uses the pre-baked shade.
 
 ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/5a68ae65-8bd4-433b-b09b-083c7b77c735)
 
-SHADER_DYNAMIC does lighting calculations per-frame, SHADER_STATIC re-uses the pre-baked shade.
-
+<br>
 
 but really a shader is just a function that takes a tri and returns it's final colour
 ```python
