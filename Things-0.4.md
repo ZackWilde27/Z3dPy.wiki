@@ -85,7 +85,7 @@ Things can be given a hitbox for gathering collisions:
 ```python
 myThing.hitbox = z3dpy.Hitbox(type, id, radius, height)
 # Type:
-# 0 is sphere, and 2 is box
+# either HITBOX_BOX, or HITBOX_SPHERE
 # I'd go with box as it's the most stable
 
 # Id:
@@ -120,7 +120,7 @@ The physics system also does collisions.
 ```python
 myThing.physics = z3dpy.PhysicsBody()
 
-myThing.hitbox = z3dpy.Hitbox()
+myThing.hitbox = z3dpy.Hitbox(z3dpy.HITBOX_BOX, 0, 2.0, 2.0)
 
 # Then in the draw loop...
 
