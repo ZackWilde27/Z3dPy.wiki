@@ -94,6 +94,9 @@ def MyShader(tri):
 # view - shader is run after the view stage
 myMaterial = z3dpy.Material(world = MyShader)
 
+# You can pick a stage, or make it multi-stage
+myOtherMaterial = z3dpy.Material(world = z3dpy.SHADER_DYNAMIC, view = MyShader)
+
 myMesh.material = myMaterial
 ```
 
