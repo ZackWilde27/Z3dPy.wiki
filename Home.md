@@ -1,7 +1,5 @@
 # Z3dPy v0.4.0 Wiki
 
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Home-0.3.2">0.3.2 wiki</a>
-
 ### Legend:
 - Parameters marked with a * are optional
 - Most arguments have a letter denoting type, capitals mean normalized.
@@ -54,6 +52,8 @@
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPy-Map-Editor">Z3dPy Map Editor</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/AOBJ-Format">AnimatedOBJ Format Specifications</a>
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Home-0.3.2">0.3.2 wiki</a>
 
 <br>
 
