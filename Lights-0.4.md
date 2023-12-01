@@ -45,6 +45,30 @@ def SHADER_DYNAMIC(tri):
 
 <br>
 
+## worldColour
+
+worldColour is the ambient lighting, used to give colour to the dark areas
+
+```python
+# It's normalized, so white is (1.0, 1.0, 1.0)
+z3dpy.worldColour = (0.1, 0.2, 0.3)
+```
+worldColour = (0.0, 0.0, 0.0)
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/4e017eee-a240-4117-8bba-9c1a64632ba5) ![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/36c960bb-94ac-4e58-889c-fa4714884408)
+
+
+worldColour = (0.15, 0.15, 0.2)
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/0aae6919-b18a-427d-a956-cf86cdc58fda) 
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/caf17861-9828-4507-b81c-ea24585108d9)
+
+
+
+
+
+
+
+<br>
+
 ## Baked Lighting
 
 If an object is not going to move, it's lighting can be saved at the start and re-used cheaply.
