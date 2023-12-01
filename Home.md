@@ -35,6 +35,8 @@
 
 ## Drawing
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Materials">Materials</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Rendering">Rendering</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Drawing-Triangles-0.4.0">Drawing Triangles</a>
