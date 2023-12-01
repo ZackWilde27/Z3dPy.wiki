@@ -21,7 +21,7 @@ myMesh = z3dpy.Mesh((thisTri, thatTri), [1.0, 2.0, 3.0])
 
 - visible
 
-- material<br>the group of functions that determine the final colour for each triangle when rendering.
+- material<br>the material that determines the final colour of it's triangles.
 
 - frame<br>if -1, it's a static mesh, if 0 or above, the current frame of an animated mesh.
 
@@ -61,44 +61,17 @@ OBJ sequences will automatically be converted to an AOBJ on import, and I've als
 <br>
 
 ## Material
-Each mesh has a material property, which determines the output colour of each triangle.
-
-There are 4 built-in options:
-
-### MATERIAL_UNLIT
-The colour of the triangle is untouched.
-
-![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/f19598ed-ab67-4ace-af56-57a1dbca62ca)
-<br>
-
-### MATERIAL_SIMPLE
-The most simple form of shading, isolating one of the triangle's normal's channels.
-
-![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/6d4a4a74-45cd-49d8-ac40-b8f5206e99ee)
-<br>
-
-### MATERIAL_DYNAMIC or MATERIAL_STATIC
-MATERIAL_DYNAMIC does lighting calculations per-frame, MATERIAL_STATIC re-uses the pre-baked shade.
-
-![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/5a68ae65-8bd4-433b-b09b-083c7b77c735)
-
-<br>
-
-A material is a group of shaders performed at different stages of rendering, and shader is just a function that takes a tri and returns it's final colour
+Each mesh has a material that determines the final colour of each triangle.
 ```python
-def MyShader(tri):
-    return (255, 0, 0)
+myMesh.material = z3dpy.MATERIAL_SIMPLE
+myOtherMesh.material = z3dpy.MATERIAL_DYNAMIC
 
-# local - shader is run before any transformations
-# world - shader is run after transformations
-# view - shader is run after the view stage
-myMaterial = z3dpy.Material(world = MyShader)
-
-# You can pick a stage, or make it multi-stage
-myOtherMaterial = z3dpy.Material(world = z3dpy.SHADER_DYNAMIC, view = MyShader)
-
-myMesh.material = myMaterial
+# Then, during the draw loop...
+    for tri in z3dpy.RenderMeshList([myMesh, myOtherMesh]):
+        # The colour will be pre-set based on the material
+        colour = z3dpy.TriGetColour(tri)
 ```
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Materials">Materials</a> page
 
 <br>
 
