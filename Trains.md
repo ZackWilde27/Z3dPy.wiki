@@ -63,17 +63,6 @@ z3dpy.BakeTrain(myTrain)
 
 <br>
 
-The new mesh is written to z3dpy.trainMesh.
-
-This mesh is automatically drawn underneath everything in Render(), but you can put it in RenderMeshList() or put it in a Thing
-```python
-z3dpy.BakeTrain()
-
-myTrainThing = z3dpy.Thing([z3dpy.trainMesh], [0.0, 0.0, 0.0])
-```
-
-<br>
-
 Now that the train is created, HandlePhysicsFloor() can be replaced with HandlePhysicsTrain()
 
 ```python
@@ -83,4 +72,15 @@ Now that the train is created, HandlePhysicsFloor() can be replaced with HandleP
 
     for tri in z3dpy.RenderThings([myCharacter]):
         # Draw Code
+```
+
+<br>
+
+The new mesh is written to z3dpy.trainMesh.
+
+This mesh is automatically drawn underneath everything in Render(), but you can put it in RenderMeshList() or put it in a Thing
+```python
+z3dpy.BakeTrain()
+
+myTrainThing = z3dpy.Thing([z3dpy.trainMesh], [0.0, 0.0, 0.0])
 ```
