@@ -134,7 +134,7 @@ def MyShader(tri)
     # Some modules like Pyglet will need a VectorFloor() to keep things integer only
     return zp.VectorMax(zp.VectorMulF(normal, -255), 0)
 
-myMesh.shader = MyShader
+myMesh.material = z3dpy.Material(world = MyShader)
 
 zp.SetInternalCam(myCamera)
 
