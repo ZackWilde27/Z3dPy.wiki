@@ -34,6 +34,10 @@ myMesh.material = z3dpy.MATERIAL_DYNAMIC
 
 # A peek at MATERIAL_DYNAMIC:
 MATERIAL_DYNAMIC = Material(world = SHADER_DYNAMIC)
+
+# A peek at SHADER_DYNAMIC:
+def SHADER_DYNAMIC(tri):
+    return VectorMul(tri[6], CheapLighting(tri))
 ```
 
 To do these lighting calculations in your own shader, use CheapLighting() or ExpensiveLighting()
