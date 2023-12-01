@@ -3,8 +3,8 @@
 Rays are used for debugging, and collisions.
 
 ```python
-start = z3dpy.CamGetPos(myCamera)
-end = z3dpy.ThingGetPos(myCharacter)
+start = myCamera.position
+end = myCharacter.position
 
 myRay = z3dpy.Ray(start, end)
 
@@ -21,7 +21,7 @@ To draw rays, add them to the internal rays list, and they will be drawn with De
 # Rays in the global list will be drawn with DebugRender()
 z3dpy.rays.append(myRay)
 
-for tri in z3dpy.DebugRaster():
+for tri in z3dpy.DebugRender():
     canvas.create_polygon([tri[0][0], tri[0][1], tri[1][0], tri[1][1], tri[2][0], tri[2][1]], fill=zp.RGBToHex(zp.TriGetColour(tri)))
 ```
 
