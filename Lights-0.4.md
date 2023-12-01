@@ -92,18 +92,19 @@ myLight = z3dpy.Light(z3dpy.LIGHT_POINT, [0, -5, 0], 1.0, 50.0, (255, 0, 0))
 z3dpy.BakeLighting([myThing], False, [myLight])
 ```
 
-Then the baked shade will show up in SHADER_STATIC
+Then the baked shade will show up in MATERIAL_STATIC
 ```python
-myMesh.shader = z3dpy.SHADER_STATIC
+myMesh.material = z3dpy.MATERIAL_STATIC
+
+# A peek at MATERIAL_STATIC:
+MATERIAL_STATIC = Material(view = SHADER_STATIC)
 
 # A peek at SHADER_STATIC:
 def SHADER_STATIC(tri):
     return VectorMul(tri[6], tri[5])
 
-while True:
+# Then, during the draw loop...
+
     for tri in z3dpy.RenderThings([myThing]):
-        # FormatTri(tri, is1D) turns a triangle into a list of x,y coordinates for drawing.
-        # False -> ((x1, y1), (x2, y2), (x3, y3))
-        # True -> (x1, y1, x2, y2, x3, y3)
-        pygame.draw.polygon(surface, z3dpy.TriGetColour(tri), z3dpy.FormatTri(tri, False))
+        colour = z3dpy.TriGetColour(tri)
 ```
