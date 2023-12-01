@@ -1,4 +1,19 @@
-Materials determine how the triangles of a Mesh are rendered, so the colour can be passed un-altered into the draw function, and the material can be swapped out however.
+# z3dpy.Material( *local, *world, *view )
+
+```python
+myMaterial = z3dpy.Material(world = z3dpy.SHADER_DYNAMIC)
+```
+
+## Properties
+- local<br>The shader performed before the transform stage
+
+- world<br>The shader performed after the transform stage
+
+- view<br>The shader performed after the view stage
+
+<br>
+
+Materials determine how the triangles of a Mesh are coloured, so the colour can be passed un-altered into the draw function, and the material can be swapped out however.
 
 ```python
 myMesh.material = z3dpy.MATERIAL_SIMPLE
@@ -13,15 +28,39 @@ def ThatFunction():
 
 ```
 
+<br>
+
+## Built-in Options:
+
+### MATERIAL_UNLIT
+The colour of the triangle is untouched.
+
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/f19598ed-ab67-4ace-af56-57a1dbca62ca)
+<br>
+
+### MATERIAL_SIMPLE
+The most simple form of shading, isolating one of the triangle's normal's channels.
+
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/6d4a4a74-45cd-49d8-ac40-b8f5206e99ee)
+<br>
+
+### MATERIAL_DYNAMIC or MATERIAL_STATIC
+MATERIAL_DYNAMIC does lighting calculations per-frame, MATERIAL_STATIC re-uses the pre-baked shade.
+
+![image](https://github.com/ZackWilde27/Z3dPy/assets/115175938/5a68ae65-8bd4-433b-b09b-083c7b77c735)
+
+<br>
+
+## Custom Materials
+
 Materials have 3 shader functions that are performed on different stages of the render pipeline.
-- Local: Shader is run before transformations
-- World: Shader is run after transformations
-- View: Shader is run after transformations
 ```python
 # A shader is a function that takes a tri and returns a colour for it
 def MyShader(tri):
     return z3dpy.TriGetColour(tri)
 
+# You can either pick a stage or make it multi-stage
 # Material(*local, *world, *view)
 myMaterial = z3dpy.Material(world = MyShader)
 ```
+
