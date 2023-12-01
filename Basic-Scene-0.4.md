@@ -62,7 +62,7 @@ for tri in zp.RenderMeshList([myMesh]):
 
 <br>
 
-Right now the mesh is using the default SHADER_UNLIT, which just passes the colour through with no changes.
+Right now the mesh is using the default MATERIAL_UNLIT, which just passes the colour through with no changes.
 
 In this case, I want the colour of the triangle to represent it's normal value:
 
@@ -73,7 +73,8 @@ def MyShader(tri)
     # Some modules like Pyglet will need a VectorFloor() to keep things integer only
     return zp.VectorMax(zp.VectorMulF(normal, -255), 0)
 
-myMesh.shader = MyShader
+# switching out world with local or view will give very different results.
+myMesh.material = z3dpy.Material(world = MyShader)
 ```
 
 <br>
