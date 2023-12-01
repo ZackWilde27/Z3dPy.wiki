@@ -96,11 +96,11 @@ zp.BakeLighting([plane, pipe, otherPipe])
 
 <br>
 
-Of course, the shaders are all set to unlit right now, so go back to all the meshes and change all the baked meshes to SHADER_STATIC, and the rest to SHADER_DYNAMIC.
+Of course, the materials are all set to unlit right now, so go back to all the meshes and change all the baked meshes to MATERIAL_STATIC, and the rest to MATERIAL_DYNAMIC.
 ```python
-birdBody.shader = birdBeak.shader = zp.SHADER_DYNAMIC
+birdBody.material = birdBeak.material = zp.MATERIAL_DYNAMIC
 
-planeMesh.shader = pipeMesh.shader = zp.SHADER_STATIC
+planeMesh.material = pipeMesh.material = zp.MATERIAL_STATIC
 ```
 
 <br>
@@ -198,7 +198,7 @@ myCamera = zp.Camera([0, 0, 0], 1280, 720)
 birdBody = zp.LoadMesh("mesh/bird.obj")
 birdBeak = zp.LoadMesh("mesh/beak.obj")
 
-birdBody.shader = birdBeak.shader = zp.SHADER_DYNAMIC
+birdBody.material = birdBeak.material = zp.MATERIAL_DYNAMIC
 
 # Set the colour of each part
 birdBody.SetColour([255, 214, 91])
@@ -213,7 +213,7 @@ bird.physics = zp.PhysicsBody()
 
 planeMesh = zp.LoadMesh("plane.obj")
 
-planeMesh.shader = zp.SHADER_STATIC
+planeMesh.material = zp.MATERIAL_STATIC
 
 plane = zp.Thing([planeMesh], [0, 5, 0])
 
@@ -221,7 +221,7 @@ plane = zp.Thing([planeMesh], [0, 5, 0])
 
 pipeMesh = zp.LoadMesh("pipe.obj")
 
-pipeMesh.shader = zp.SHADER_STATIC
+pipeMesh.material = zp.MATERIAL_STATIC
 
 zp.MeshSetColour(pipeMesh, [0, 255, 0])
 
