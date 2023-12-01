@@ -40,7 +40,17 @@ bReverse will reverse sorting. Normally it should be True so that triangles are 
 
 Render() uses an internal list of things, which can be manipulated with AddThing() and RemoveThing()
 ```python
+# AddThing(thing, *layer)
 z3dpy.AddThing(myCharacter)
 z3dpy.AddThings([thatTree, thatOtherTree])
 z3dpy.RemoveThing(thatOtherTree)
+```
+
+## Layers
+
+Layers can make sure that certain things are drawn over others, regardless of depth.
+```python
+z3dpy.AddThing(myCharacter, 2)
+z3dpy.AddThing(floor, 1)
+# myCharacter will always be drawn over floor, regardless of depth.
 ```
