@@ -53,4 +53,11 @@ Layers can make sure that certain things are drawn over others, regardless of de
 z3dpy.AddThing(myCharacter, 2)
 z3dpy.AddThing(floor, 1)
 # myCharacter will always be drawn over floor, regardless of depth.
+
+# By default the layer setup looks like this
+z3dpy.layers = ([], [], [defaultLayer], [])
+# You've got one foreground and two background layers surrounding the default one.
+
+# Redefine the layers list to add or remove layers
+z3dpy.layers = ([], [], [], [], [], [], ...)
 ```
