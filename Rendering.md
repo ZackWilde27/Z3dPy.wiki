@@ -43,6 +43,9 @@ Render() uses an internal list of things, which can be manipulated with AddThing
 # AddThing(thing, *layer)
 z3dpy.AddThing(myCharacter)
 z3dpy.AddThings([thatTree, thatOtherTree])
+
+# RemoveThing(thing, *layer)
+# The layer must be the same, so it's also default
 z3dpy.RemoveThing(thatOtherTree)
 ```
 
