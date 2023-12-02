@@ -63,3 +63,8 @@ myMaterial = z3dpy.Material(world = MyShader)
 myOtherMaterial = z3dpy.Material(world = z3dpy.SHADER_DYNAMIC, view = MyShader)
 ```
 
+The view triangles will keep their world normal from the previous stage, instead of TriGetNormal(), use GetNormal() to calculate the new one.
+```python
+def MyShader(tri):
+    normal = z3dpy.GetNormal(tri)
+```
