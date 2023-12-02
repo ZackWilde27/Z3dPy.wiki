@@ -53,14 +53,13 @@ MATERIAL_DYNAMIC does lighting calculations per-frame, MATERIAL_STATIC re-uses t
 
 ## Custom Materials
 
-Materials have 3 shader functions that are performed on different stages of the render pipeline.
+A shader is a function that takes a tri and returns a colour for it
 ```python
-# A shader is a function that takes a tri and returns a colour for it
 def MyShader(tri):
     return z3dpy.TriGetColour(tri)
 
 # You can either pick a stage or make it multi-stage
-# Material(*local, *world, *view)
 myMaterial = z3dpy.Material(world = MyShader)
+myOtherMaterial = z3dpy.Material(world = z3dpy.SHADER_DYNAMIC, view = MyShader)
 ```
 
