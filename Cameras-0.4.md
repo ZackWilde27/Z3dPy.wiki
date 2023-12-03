@@ -33,19 +33,19 @@ myCamera = z3dpy.Cam([0.0, 0.0, 0.0])
     Returns the direction to the right of the camera, based on where it's looking.
 
 - Chase(vLocation, fSpeed)<br>
-    The camera will take an fSpeed-sized step towards the target location. Repeat per-frame to smoothly 'Chase' the target.
+    The camera will take an fSpeed-sized step towards the given location. Repeat per-frame to smoothly 'Chase' the target.
 
 <br>
 
 ## Targets
 
-Camera rotation is determined by it's target and up vector. The rot parameter has no effect, unless you are using SetTargetFP().
+Camera rotation is determined by it's target and up vector. The rotation property has no effect, unless you are using SetTargetFP().
 
 If you want a first person camera, use SetTargetFP() or SetTargetDir(normal)
 
 If you want a third person camera, set yourCamera.target directly.
 
-Up vector normally remains the same, but it can also be changed
+The up vector usually remains the same, but it can also be changed
 
 ```python
 # Third person camera
@@ -60,6 +60,9 @@ myCamera.SetTargetDir([0, 0, 1])
 # For an easier first person camera, I've also added SetTargetFP()
 # Uses camera's rotation values to determine target
 myCamera.SetTargetFP()
+
+# Should always be up on the Y axis, unless you're doing gravity stuff
+myCamera.up = [0, 1, 0]
 ```
 
 You'll need to update the target per frame if the camera's going to move, or it'll continue looking at the same spot.
