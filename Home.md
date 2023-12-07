@@ -33,6 +33,8 @@
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Trains">Trains</a>
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Dupes-0.4">Dupes</a>
+
 <br>
 
 ## Drawing
