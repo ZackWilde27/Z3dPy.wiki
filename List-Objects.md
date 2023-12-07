@@ -138,6 +138,8 @@ z3dpy.PartSetVelocity(particle)
 ## Ray
 Used for debugging, and collisions
 
+[-1] is the user variable
+
 [0] is whether or not to draw as an arrow.
 
 [1] is the start position
@@ -145,7 +147,7 @@ Used for debugging, and collisions
 [2] is the end position
 
 ```python
-myRay = [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]
+myRay = [False, [1.0, 2.0, 3.0], [4.0, 5.0, 6.0], None]
 
 # Ray Functions
 z3dpy.RayGetStart(ray)
