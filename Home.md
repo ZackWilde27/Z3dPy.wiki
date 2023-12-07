@@ -15,6 +15,8 @@
 
 ## Objects
 
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/List-Objects">List Objects</a>
+
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Cameras-0.4">Cameras</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Meshes-0.4">Meshes</a>
@@ -30,8 +32,6 @@
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Emitters">Emitters</a>
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Trains">Trains</a>
-
-<a href="https://github.com/ZackWilde27/Z3dPy/wiki/List-Objects">List Objects</a>
 
 <br>
 
