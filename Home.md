@@ -49,6 +49,12 @@
 
 <br>
 
+## Reference
+
+<a href="https://github.com/ZackWilde27/Z3dPy/wiki/Functions-0.4">All Functions</a>
+
+<br>
+
 ## Misc
 
 <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Z3dPyFast">Z3dPyFast</a>
