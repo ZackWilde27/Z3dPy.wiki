@@ -29,12 +29,12 @@ Quite a few parameters specify the type of variable expected, with a starting le
 <br>
 f for float, v for vector, Capitals mean normalized.
 
-<br>
+<br><br><br>
 
 # List Object Functions
 A few objects are still lists, so these are more human-friendly ways to access properties.
 
-<br>
+<br><br>
 
 ## Triangles
 
@@ -214,7 +214,9 @@ returns the normal of the triangle that was hit
 ## HitGetTri(hit) -> tri
 returns the triangle that was hit
 
-<br><br>
+<br>
+
+<br><br><br>
 
 # Vector Functions
 
@@ -393,7 +395,7 @@ returns a rot with each axis wrapped to 0-359
 ## RotTo(vRot, VTarget) -> vector
 returns the rotated target direction, used to get anything's up, forward, right, or anything-in-between vector
 
-<br><br>
+<br><br><br>
 
 # VectorUV Functions
 The second vector does not have to be a vectorUV. The first vector's normal and UV are carried.
@@ -436,10 +438,9 @@ returns the point where a line intersects a plane, with interpolated UV coordina
 ## VectorUVFloor(vectorUV) -> vectorUV
 Shortcut instead of floor()-ing each axis
 
-<br><br>
+<br><br><br>
 
 # Triangle Functions
-Most of these return new triangles, does not modify the original
 
 <br><br>
 
@@ -509,9 +510,13 @@ returns the closest point from the camera. A key for sorting triangles.
 ## Triangulate(list_of_vectors) -> list of tris
 returns a list of tris, given a list of vectors
 
-# Matrix Functions
-My version of a matrix is just a list of lists, to set or retrive a value it's myMatrix[x][y]
 <br>
+
+<br><br><br>
+
+# Matrix Functions
+
+<br><br>
 
 ## VecMatrixMul(vectorUV, matrix) -> vectorUV
 multiplies the vector by the matrix and returns the vectorUV
@@ -561,13 +566,13 @@ returns an Y rotation matrix given an angle value in degrees
 ## MatrixMakeRotZ(angle) -> matrix
 returns an Z rotation matrix given an angle value in degrees
 
-
+<br>
 
 <br><br><br>
 
 # Mesh Functions
 
-<br><br><br>
+<br><br>
 
 ## LoadMesh(filename, *vPos, *VScale) -> mesh
 Creates a mesh from an OBJ, DAE, X3D, PLY, or STL file.
@@ -583,7 +588,7 @@ Creates an animated mesh from an OBJ sequence or AnimatedOBJ file
 
 # Thing Functions
 
-<br><br><br>
+<br><br>
 
 ## AddThing(thing, *iLayer) -> void
 adds a thing to the specified layer (third layer by default)
@@ -610,11 +615,13 @@ Adds a dupe to the global list in the iLayer, and returns it.
 <br>
 If iLayer is -1, doesn't add to global list.
 
+<br>
+
 <br><br><br>
 
 # Collisions and Physics Functions
 
-<br><br><br>
+<br><br>
 
 ## GatherCollisions(thingList) -> collisionList
 returns a list of things that are colliding
@@ -643,7 +650,7 @@ will GatherCollisions(), then applies velocity to separate any collisions. Will 
 
 # Train Functions
 
-<br><br><br>
+<br><br>
 
 ## BakeTrain(train, *iPasses, *FStrength, *fAmplitude) -> void
 Blurs the terrain into smooth hills and creates a mesh out of the points, stored in z3dpy.trainMesh
@@ -657,7 +664,7 @@ returns the height at a certain location, interpolating between values.
 
 # Lighting
 
-<br><br><br>
+<br><br>
 
 ## CheapLighting(tri, *drawRay) -> float
 returns the shade of a triangle, using cheap direction based lighting. optionally you can specify whether or not to add to the global rays list for drawing. (False by default)
@@ -676,7 +683,7 @@ saves the lighting calculations to each triangle's shade variable. optional para
 
 # Rastering
 
-<br><br><br>
+<br><br>
 
 ## TriToLines(tri, draw) -> void
 converts a triangle to lines, and gives them to the draw function as they are calculated.
@@ -696,8 +703,6 @@ converts a triangle to pixels with Affine-mapped UVs, and gives them to the draw
 # Custom Render Pipeline Functions
 
 <br><br>
-
-<br>
 
 ## TransformTris(triangleList, pos, target, up, *scale, *bCull, *material) -> triangle list
 Turns local triangles into world triangles, executing the material's shaders before and after.
@@ -728,7 +733,7 @@ Turns view triangles into screen-space triangles.
 
 # Misc. Functions
 
-<br><br><br>
+<br><br>
 
 ## RGBToHex(vColour) -> string
 returns the hex form of a colour, prefixed with a '#'
