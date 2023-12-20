@@ -54,17 +54,20 @@ MATERIAL_DYNAMIC does lighting calculations per-frame, MATERIAL_STATIC re-uses t
 ## Custom Materials
 
 A shader is a function that takes a tri and returns a colour for it
+
+For example, a shader that returns the normal of a triangle as a colour.
 ```python
 def MyShader(tri):
-    return z3dpy.TriGetColour(tri)
+    colour = z3dpy.VectorMulF(z3dpy.GetNormal(tri), -255)
+    return z3dpy.VectorMaxF(colour, 0)
+```
 
+Putting this shader in either local, world, or view will give different results.
+```python
 # You can either pick a stage or make it multi-stage
 myMaterial = z3dpy.Material(world = MyShader)
-myOtherMaterial = z3dpy.Material(world = z3dpy.SHADER_DYNAMIC, view = MyShader)
 ```
 
-The view triangles will keep their world normal from the previous stage, instead of TriGetNormal(), use GetNormal() to calculate the new one.
-```python
-def MyShader(tri):
-    normal = z3dpy.GetNormal(tri)
-```
+https://github.com/ZackWilde27/Z3dPy/assets/115175938/48ba9820-aefe-4653-aefc-8abb1358baa7
+
+*I've placed the camera to look down the X axis, so that the difference between world and view is clear.*
