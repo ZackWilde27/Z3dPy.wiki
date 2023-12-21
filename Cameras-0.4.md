@@ -33,7 +33,7 @@ myCamera = z3dpy.Cam([0.0, 0.0, 0.0])
     Returns the direction to the right of the camera, based on where it's looking.
 
 - Chase(vLocation, fSpeed)<br>
-    The camera will take an fSpeed-sized step towards the given location. Repeat per-frame to smoothly 'Chase' the target.
+    The camera will take an fSpeed-sized step towards the given location. Returns whether or not it's at the target location.
 
 <br>
 
