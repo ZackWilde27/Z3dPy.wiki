@@ -174,8 +174,8 @@ Lastly, move the pipes across the screen, and reset them if they leave the edge 
 
 ```python
 # Moving Pipe Pairs
-zp.ThingSubPos(pipe, [0.2, 0, 0])
-if zp.ThingGetPosX(pipe) <= -8:
+pipe.position[0] -= 0.2
+if pipe.position[0] <= -8:
     SpawnPipePair(rand.random() * 3 + 1)
 ```
 
@@ -192,7 +192,7 @@ import random as rand
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 
-myCamera = zp.Camera([0, 0, 0], 1280, 720)
+myCamera = zp.Cam([0, 0, 0], 1280, 720)
 
 # Use the LoadMesh function to load an OBJ file
 birdBody = zp.LoadMesh("mesh/bird.obj")
@@ -223,7 +223,7 @@ pipeMesh = zp.LoadMesh("pipe.obj")
 
 pipeMesh.material = zp.MATERIAL_STATIC
 
-zp.MeshSetColour(pipeMesh, [0, 255, 0])
+pipeMesh.SetColour([0, 255, 0])
 
 pipe = zp.Thing([pipeMesh], [10, 0, 5])
 otherPipe = zp.Thing([pipeMesh], [10, -9, 5])
@@ -231,7 +231,7 @@ otherPipe.rotation = [0, 0, 180]
 
 # Pipe Pair
 def ResetPipePair(z):
-    zp.ThingSetPos(pipe, [10, z, 5]))
+    pipe.position = [10, z, 5]
 
 ResetPipePair(-1)
 
