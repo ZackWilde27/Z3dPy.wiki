@@ -272,7 +272,7 @@ returns the cross product of 2 vectors
 
 <br>
 
-## DotProduct(vector1, vector2) -> vector
+## DotProduct(vector1, vector2) -> float
 returns the dot product of 2 vectors
 
 <br>
