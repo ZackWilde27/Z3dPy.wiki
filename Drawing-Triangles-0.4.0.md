@@ -27,11 +27,11 @@ z3dpy.TriToLines(tri, MyLineDraw)
 
 def MyTexelDraw(x, y, u, v):
     # The UVs are normalized, so they will need to be multiplied and modulo'd by the size of the texture being applied.
-    scaleX = len(myTexture)
-    scaleY = len(myTexture[0])
+    scaleX = len(myTexture[0])
+    scaleY = len(myTexture)
     actualU = abs(u * scaleX) % scaleX
     actualV = abs(v * scaleY) % scaleY
-    colour = myTexture[floor(actualU)][floor(actualV)]
+    colour = myTexture[floor(actualV)][floor(actualU)]
     pygame.draw.line(surface, colour, (x, y), (x + 1, y))
 
 z3dpy.TriToTexels(tri, MyTexelDraw)
