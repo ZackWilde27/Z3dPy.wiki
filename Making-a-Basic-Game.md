@@ -12,7 +12,7 @@ So, set up a project like normal, except we'll need random.
 import z3dpy as zp
 import random as rand
 
-myCamera = zp.Cam([0, 0, 3], 1280, 720)
+myCamera = zp.Cam([0.0, 0.0, 3.0], 1280, 720)
 ```
 
 <br>
@@ -33,7 +33,7 @@ birdBody.SetColour([255, 214, 91])
 birdBeak.SetColour([255, 10, 18])
 
 # Group them into one Thing
-bird = zp.Thing([birdBody, birdBeak], [0, 0, 5])
+bird = zp.Thing([birdBody, birdBeak], [0.0, 0.0, 5.0])
 ```
 
 To enable physics for our bird, give it a physics body with:
@@ -54,14 +54,14 @@ pipeMesh = zp.LoadMesh("pipe.obj")
 # Setting colour
 pipeMesh.SetColour([0, 255, 0])
 
-pipe = zp.Thing([pipeMesh], [10, 0, 5])
-otherPipe = zp.Thing([pipeMesh], [10, -9, 5])
-otherPipe.rotation = [0, 0, 180]
+pipe = zp.Thing([pipeMesh], [10.0, 0.0, 5.0])
+otherPipe = zp.Thing([pipeMesh], [10.0, -9.0, 5.0])
+otherPipe.rotation = [0.0, 0.0, 180.0]
 
 # Pipe Pair
 def ResetPipePair(z):
-    pipe.position = [10, z, 5]
-    otherPipe.position = [10, z - 9, 5]
+    pipe.position = [10.0, z, 5.0]
+    otherPipe.position = [10.0, z - 9, 5.0]
 
 ResetPipePair(-1)
 ```
@@ -75,14 +75,14 @@ Lastly, a ground plane
 
 planeMesh = zp.LoadMesh("plane.obj")
 
-plane = zp.Thing([planeMesh], [0, 5, 0])
+plane = zp.Thing([planeMesh], [0.0, 5.0, 0.0])
 ```
 
 <br>
 
 To get some lighting, create a sun light and angle it towards the ground
 ```python
-theSun = zp.Light(zp.LIGHT_SUN, [-45, 15, 0], 0.8, None, (244, 255, 193))
+theSun = zp.Light(zp.LIGHT_SUN, [-45.0, 15.0, 0.0], 0.8, None, (244, 255, 193))
 
 zp.lights.append(theSun)
 ```
@@ -111,19 +111,21 @@ Now for the draw loop, using the RenderThings() function, making sure to include
 # Raster Loop
 
 while True:
-    # Filling with a sky colour
-    screen.fill("#88E5FF")
 
     # HandlePhysicsFloor(thingList, floorHeight)
-    zp.HandlePhysicsFloor([bird], 5)
+    zp.HandlePhysicsFloor([bird], 5.0)
 
+    # If the camera is going to move (it will later) the view matrix needs to be updated per-frame
     zp.SetInternalCam(myCamera)
+
+    # Clear
+    screen.fill("#88E5FF")
     
-    # Draw the screen
-    for tri in zp.RenderThings([bird, plane, pipe]):
+    # Draw
+    for tri in zp.RenderThings([bird, plane, pipe, otherPipe]):
         pygame.draw.polygon(screen, zp.TriGetColour(tri), ((tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))))
 
-    # Update display
+    # Update
     pygame.display.flip()
 
 ```
@@ -140,9 +142,9 @@ keys = pygame.key.get_pressed()
 
 # Jumping
 if keys[pygame.K_e]:
-    bird.physics.velocity[1] = -12
+    bird.physics.velocity[1] = -12.0
 
-zp.HandlePhysicsFloor([bird], 5)
+zp.HandlePhysicsFloor([bird], 5.0)
 ```
 
 <br>
@@ -150,10 +152,11 @@ zp.HandlePhysicsFloor([bird], 5)
 After the bird has moved, follow it with the camera.
 
 ```python
-myCamera.Chase(zp.VectorSub(bird.position, [0, 0, 5]))
+# Chase(TargetLocation, speed)
+myCamera.Chase(zp.VectorSub(bird.position, [0.0, 0.0, 5.0]), 5.0)
 
 # Make sure the camera continues looking forward when it moves
-myCamera.SetTargetDir([0, 0, 1])
+myCamera.SetTargetDir([0.0, 0.0, 1.0])
 
 # Update the internal camera to the new location
 zp.SetInternalCam(myCamera)
@@ -175,7 +178,7 @@ Lastly, move the pipes across the screen, and reset them if they leave the edge 
 ```python
 # Moving Pipe Pairs
 pipe.position[0] -= 0.2
-if pipe.position[0] <= -8:
+if pipe.position[0] <= -8.0:
     SpawnPipePair(rand.random() * 3 + 1)
 ```
 
@@ -192,7 +195,7 @@ import random as rand
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 
-myCamera = zp.Cam([0, 0, 0], 1280, 720)
+myCamera = zp.Cam([0.0, 0.0, 3.0], 1280, 720)
 
 # Use the LoadMesh function to load an OBJ file
 birdBody = zp.LoadMesh("mesh/bird.obj")
@@ -205,7 +208,7 @@ birdBody.SetColour([255, 214, 91])
 birdBeak.SetColour([255, 10, 18])
 
 # Group them into one Thing
-bird = zp.Thing([birdBody, birdBeak], [0, 0, 5])
+bird = zp.Thing([birdBody, birdBeak], [0.0, 0.0, 5.0])
 
 bird.physics = zp.PhysicsBody()
 
@@ -213,59 +216,54 @@ bird.physics = zp.PhysicsBody()
 
 planeMesh = zp.LoadMesh("plane.obj")
 
-planeMesh.material = zp.MATERIAL_STATIC
-
-plane = zp.Thing([planeMesh], [0, 5, 0])
+plane = zp.Thing([planeMesh], [0.0, 5.0, 0.0])
 
 # Pipe
 
 pipeMesh = zp.LoadMesh("pipe.obj")
 
-pipeMesh.material = zp.MATERIAL_STATIC
-
 pipeMesh.SetColour([0, 255, 0])
 
-pipe = zp.Thing([pipeMesh], [10, 0, 5])
-otherPipe = zp.Thing([pipeMesh], [10, -9, 5])
-otherPipe.rotation = [0, 0, 180]
+pipe = zp.Thing([pipeMesh], [10.0, 0, 5.0])
+otherPipe = zp.Thing([pipeMesh], [10.0, -9.0, 5.0])
+otherPipe.rotation = [0.0, 0.0, 180.0]
+
+pipeMesh.material = planeMesh.material = zp.MATERIAL_STATIC
 
 # Pipe Pair
 def ResetPipePair(z):
-    pipe.position = [10, z, 5]
+    pipe.position = [10.0, z, 5.0]
 
 ResetPipePair(-1)
 
-theSun = zp.Light(zp.LIGHT_SUN, [-45, 15, 0], 0.8, None, (244, 255, 193))
+theSun = zp.Light(zp.LIGHT_SUN, [-45.0, 15.0, 0.0], 0.8, None, (244, 255, 193))
 
 zp.lights.append(theSun)
 
 zp.BakeLighting([plane, pipe, otherPipe])
 
-# Raster Loops
-done = False
-
-while not done:
-    # PyGame Stuff
+# Draw loop
+while True:
+    # PyGame Stuff to prevent freezing
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            done = True
-            
+            pygame.quit()
+
+    # limiting the frame-rate for consistency
     clock.tick(30)
-    # Filling with a sky colour
-    screen.fill("#88E5FF")
 
     # Input
     keys = pygame.key.get_pressed()
 
     if keys[pygame.K_e]:
-        bird.physics.velocity[1] = -12
+        bird.physics.velocity[1] = -12.0
 
-    zp.HandlePhysics([bird], 5)
+    zp.HandlePhysics([bird], 5.0)
 
     # Follow the bird
-    myCamera.Chase(zp.VectorSub(bird.position, [0, 0, 5]))
+    myCamera.Chase(zp.VectorSub(bird.position, [0.0, 0.0, 5.0]))
 
-    myCamera.SetTargetDir([0, 0, 1])
+    myCamera.SetTargetDir([0.0, 0.0, 1.0])
 
     zp.SetInternalCam(myCamera)
 
@@ -273,17 +271,20 @@ while not done:
     # Tilting Bird
     bird.rotation = [0, 0, min(bird.physics.velocity[1] * 2, 40)]
 
-    # Moving Pipe Pairs
+    # Moving Pipe Pair
     pipe.position[0] -= 0.2
-    if pipe.position[0] <= -8:
+    otherPipe.position[0] -= 0.2
+    if pipe.position[0] <= -8.0:
         SpawnPipePair(rand.random() * 3 + 1)
     
-    # Drawing
-    for tri in zp.RenderThings([bird, plane, pipe]):
-        pygame.draw.polygon(screen, zp.TriGetColour(tri), ((tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))))
-        
+    # Clear
+    screen.fill("#88E5FF")
 
-    # Update display
+    # Draw
+    for tri in zp.RenderThings([bird, plane, pipe, otherPipe]):
+        pygame.draw.polygon(screen, zp.TriGetColour(tri), ((tri[0][0], tri[0][1]), (tri[1][0], tri[1][1]), (tri[2][0], tri[2][1]))))
+
+    # Update
     pygame.display.flip()
 ```
 <br>
