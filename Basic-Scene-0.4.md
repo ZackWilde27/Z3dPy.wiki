@@ -81,13 +81,42 @@ myMesh.material = z3dpy.Material(world = MyShader)
 
 If your drawing method only supports pixels or lines, there's TriToLines(), TriToPixels(), and TriToTexels()
 ```python
-def MyDraw(x, y):
-    # The current triangle in the for loop below can be accessed from here
+def LineDraw(x1, y1, x2, y2):
+    # The current triangle in the for loop can be accessed from here
+    pygame.draw.line(screen, zp.TriGetColour(tri), (x1, y1), (x2, y2))
+
+def PixelDraw(x, y):
     pygame.draw.line(screen, zp.TriGetColour(tri), (x, y), (x + 1, y))
 
-for tri in zp.RenderMeshList([myMesh]):
-    zp.TriToPixels(tri, MyDraw)
+# For now, The only way to load textures from an image is to utilize Pygame.
+myTexture = zp.PgLoadTexture("path/to/texture.img", pygame)
 
+def TexelDraw(x, y, u, v):
+    # UVs are normalized so you'll need to multiply by the size of the texture
+    scaleX = len(myTexture[0])
+    scaleY = len(myTexture)
+    u2 = u * scaleX
+    v2 = v * scaleY
+    # You'll also have to account for UVs going outside the texture, either through mirroring or wrapping.
+    # Wrapping
+    while u2 < 0: u2 += scaleX
+    while v2 < 0: v2 += scaleY
+    u2 %= scaleX
+    v2 %= scaleY
+
+    # Mirroring
+    u2 = abs(u2)
+    v2 = abs(v2)
+    while u2 >= scaleX: u2 = abs((scaleX - u2) + scaleX)
+    while v2 >= scaleY: v2 = abs((scaleY - v2) + scaleY)
+    
+
+for tri in zp.RenderMeshList([myMesh]):
+    zp.TriToLines(tri, PixelDraw)
+    # or
+    zp.TriToPixels(tri, PixelDraw)
+    # or
+    zp.TriToTexels(tri, TexelDraw)
 ```
 
 <br>
