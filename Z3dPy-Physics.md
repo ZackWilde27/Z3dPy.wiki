@@ -5,9 +5,9 @@ Say we have a Thing object for our character, and a basic draw loop:
 myCharacter = z3dpy.Thing([charBody, charSword], 0, 0, 0)
 
 while True:
-    for tri in z3dpy.Raster():
+    for tri in z3dpy.RenderThings([myCharacter]):
         normal = z3dpy.TriGetNormal(tri)
-        z3dpy.PgDrawTriF(tri, normal[2], screen, pygame)
+        pygame.draw.polygon(screen, normal[2], z3dpy.FormatTri(tri, False))
 
     pygame.display.flip()
 ```
@@ -15,7 +15,7 @@ while True:
 To enable physics, we need to add a physics body to our character, then add the HandlePhysicsFloor() function to our loop.
 
 ```python
-z3dpy.ThingSetupPhysics(myCharacter)
+myCharacter.physics = z3dpy.PhysicsBody()
 
 while True:
 
@@ -34,13 +34,13 @@ Now we can add a jump button for our character.
 keys = pygame.key.get_pressed()
 
 if keys[pygame.K_e]:
-    z3dpy.ThingSetVelocityY(myCharacter, -12)
+    myCharacter.physics.velocity[1] = -12
 
 # or
 import keyboard
 
 if keyboard.is_pressed("e"):
-    z3dpy.ThingSetVelocityY(myCharacter, -12)
+    myCharacter.physics.velocity[1] = -12
 
 ```
 
@@ -75,50 +75,3 @@ z3dpy.gravity = (0, 9.8, 0)
 The physics collision system is on the <a href="https://github.com/ZackWilde27/Z3dPy/wiki/Collisions">collisions</a> page
 
 <br>
-
-
-
-Physics Functions:
-<br>
- - ThingSetVelocity()
-
-<br>
-
- - ThingSetVelocityX()
- - ThingSetVelocityY()
- - ThingSetVelocityZ()
-
-<br>
-
- - ThingGetVelocity()
-
-<br>
-
- - ThingGetVelocityX()
- - ThingGetVelocityY()
- - ThingGetVelocityZ()
-
-<br>
-
- - ThingAddVelocity()
- - ThingSubVelocity()
-
-<br>
-
- - ThingSetAcceleration()
- - ThingGetAcceleration()
-
-<br>
-
- - ThingSetMass()
- - ThingGetMass()
-
-<br>
-
- - ThingSetFriction()
- - ThingGetFriction()
-
-<br>
-
- - ThingSetBounciness()
- - ThingGetBounciness()
